@@ -6,6 +6,7 @@ import { describeAccess } from '../background/access-facts.js';
 import { PERMISSION_FACTS } from '../background/constants.js';
 import { getAllSitesWarning, getWarnings } from '../libs/chrome-api.js';
 import { generateCSV } from '../libs/csv.js';
+import { disableAll, forgetRestore, getRestorable, restoreAll } from '../libs/disable-all.js';
 import { isWithinDomain, parsePatternHost } from '../libs/domains.js';
 
 const readJSON = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf-8'));
@@ -167,4 +168,101 @@ test('CSV export escapes quotes and formulas', () => {
   const csv = generateCSV([{ name: '=HYPERLINK("x")', version: '1.0', enabled: true, allSites: false, facts: [{ text: 'A, b' }] }]);
   assert.equal(csv.split('\n')[1], '"\'=HYPERLINK(""x"")","1.0","On","No","A, b"');
   assert.doesNotMatch(csv, /score|grade/i);
+});
+
+// A small stand-in for Chrome. storage outlives it, as it does a real restart.
+function fakeChrome(t, extensions, storage = {}) {
+  globalThis.chrome = {
+    runtime: { id: 'self' },
+    management: {
+      getAll: async () => extensions.map(ext => ({ type: 'extension', mayDisable: true, name: ext.id, ...ext })),
+      setEnabled: async (id, enabled) => {
+        const ext = extensions.find(e => e.id === id);
+        if (ext.refuses) throw new Error('refused');
+        ext.enabled = enabled;
+      }
+    },
+    storage: {
+      local: {
+        get: async () => ({ ...storage }),
+        set: async items => { Object.assign(storage, items); },
+        remove: async key => { delete storage[key]; }
+      }
+    }
+  };
+  t.after(() => delete globalThis.chrome);
+  return storage;
+}
+const on = extensions => extensions.filter(ext => ext.enabled).map(ext => ext.id);
+
+test('turn all off, restart, restore: exactly the same extensions are on', async (t) => {
+  const extensions = [
+    { id: 'self', enabled: true },
+    { id: 'a', enabled: true },
+    { id: 'was-off', enabled: false },
+    { id: 'b', enabled: true }
+  ];
+  const storage = fakeChrome(t, extensions);
+
+  assert.equal((await disableAll()).changed, 2);
+  assert.deepEqual(on(extensions), ['self']);
+
+  fakeChrome(t, extensions, storage); // restart
+  assert.equal((await restoreAll()).changed, 2);
+  assert.deepEqual(on(extensions), ['self', 'a', 'b']);
+  assert.deepEqual(storage, {});
+});
+
+test('turn all off skips locked extensions and themes, and names the locked ones', async (t) => {
+  const extensions = [
+    { id: 'locked', enabled: true, mayDisable: false },
+    { id: 'theme', enabled: true, type: 'theme' },
+    { id: 'a', enabled: true }
+  ];
+  fakeChrome(t, extensions);
+
+  const { changed, locked } = await disableAll();
+  assert.equal(changed, 1);
+  assert.deepEqual(locked.map(ext => ext.id), ['locked']);
+  assert.deepEqual(on(extensions), ['locked', 'theme']);
+});
+
+test('the list is saved before anything is switched off', async (t) => {
+  const extensions = [{ id: 'a', enabled: true }, { id: 'b', enabled: true }];
+  const storage = fakeChrome(t, extensions);
+  let savedAtFirstSwitch;
+  const { setEnabled } = chrome.management;
+  chrome.management.setEnabled = (...args) => {
+    savedAtFirstSwitch ??= Object.keys(storage).length;
+    return setEnabled(...args);
+  };
+
+  await disableAll();
+  assert.equal(savedAtFirstSwitch, 2);
+});
+
+test('an extension that refuses is reported and not left waiting to be restored', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const extensions = [{ id: 'a', enabled: true }, { id: 'stubborn', enabled: true, refuses: true }];
+  fakeChrome(t, extensions);
+
+  assert.deepEqual((await disableAll()).failed.map(ext => ext.id), ['stubborn']);
+  assert.deepEqual((await getRestorable()).map(ext => ext.id), ['a']);
+
+  extensions[0].refuses = true;
+  assert.deepEqual((await restoreAll()).failed.map(ext => ext.id), ['a']);
+  assert.deepEqual(await getRestorable(), []);
+});
+
+test('an extension switched on by hand is no longer restored', async (t) => {
+  const extensions = [{ id: 'a', enabled: true }, { id: 'b', enabled: true }];
+  fakeChrome(t, extensions);
+  await disableAll();
+
+  extensions[0].enabled = true;
+  await forgetRestore('a'); // the service worker does this
+  extensions[0].enabled = false; // later switched off by hand
+
+  await restoreAll();
+  assert.deepEqual(on(extensions), ['b']);
 });

@@ -1,5 +1,6 @@
 import { scanExtensions } from './scanner.js';
 import { saveScan, getAllScans } from '../libs/storage.js';
+import { forgetRestore } from '../libs/disable-all.js';
 
 // Initial scan on install
 chrome.runtime.onInstalled.addListener(async () => {
@@ -33,14 +34,17 @@ const debounceScanAndNotify = (_label) => {
   stateChangeTimeout = setTimeout(async () => {
     try {
       await scanExtensions();
-      chrome.runtime.sendMessage({ action: 'extension-state-changed' });
     } catch (error) {
       console.error('Debounced rescan failed:', error);
+      return;
     }
+    // Rejects when the popup is closed, which is normal
+    chrome.runtime.sendMessage({ action: 'extension-state-changed' }).catch(() => {});
   }, 500);
 };
 
 chrome.management.onEnabled.addListener(async (info) => {
+  await forgetRestore(info.id);
   await updateExtensionState(info.id, true);
   debounceScanAndNotify('onEnabled');
 });
@@ -54,7 +58,8 @@ chrome.management.onInstalled.addListener(async (_info) => {
   debounceScanAndNotify('onInstalled');
 });
 
-chrome.management.onUninstalled.addListener(async (_id) => {
+chrome.management.onUninstalled.addListener(async (id) => {
+  await forgetRestore(id);
   debounceScanAndNotify('onUninstalled');
 });
 

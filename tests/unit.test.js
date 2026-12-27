@@ -9,6 +9,7 @@ import { getAllSitesWarning, getWarnings } from '../libs/chrome-api.js';
 import { generateCSV } from '../libs/csv.js';
 import { disableAll, forgetRestore, getRestorable, restoreAll } from '../libs/disable-all.js';
 import { isWithinDomain, parsePatternHost } from '../libs/domains.js';
+import { deleteGroup, findEmoji, getGroups, removeFromGroups, saveGroup, switchGroup } from '../libs/groups.js';
 import { matchesName } from '../libs/search.js';
 import { describeChange } from '../libs/text.js';
 
@@ -277,6 +278,64 @@ test('an extension switched on by hand is no longer restored', async (t) => {
 
   await restoreAll();
   assert.deepEqual(on(extensions), ['b']);
+});
+
+test('groups are saved, renamed and deleted, and leave other storage alone', async (t) => {
+  const storage = fakeChrome(t, [], { 'restore:x': true });
+  await saveGroup({ name: 'Work', extensionIds: ['a', 'b'] });
+  await saveGroup({ name: 'Shopping', extensionIds: ['b'] });
+  const [shopping, work] = await getGroups();
+  assert.deepEqual([shopping.name, work.name], ['Shopping', 'Work']);
+
+  await saveGroup({ ...work, name: 'Office' });
+  assert.deepEqual((await getGroups()).map(group => group.name), ['Office', 'Shopping']);
+
+  await removeFromGroups('b');
+  assert.deepEqual((await getGroups()).map(group => group.extensionIds), [['a'], []]);
+
+  await deleteGroup(shopping.id);
+  await deleteGroup(work.id);
+  assert.deepEqual(storage, { 'restore:x': true });
+});
+
+test('a group keeps its emoji, and any emoji can be pasted', async (t) => {
+  fakeChrome(t, []);
+  await saveGroup({ id: '1', name: 'A', extensionIds: ['a'] });
+  await saveGroup({ id: '2', name: 'B', emoji: '🚀', extensionIds: ['a', 'b'] });
+  await removeFromGroups('b');
+  assert.deepEqual((await getGroups()).map(group => group.emoji), ['📁', '🚀']);
+
+  for (const emoji of ['🤖', '👩‍💻', '🇮🇳', '👍🏽', '❤️', '1️⃣']) assert.equal(findEmoji(`my ${emoji}!`), emoji);
+  for (const text of ['', 'work', '12#*', 'काम']) assert.equal(findEmoji(text), null, text);
+});
+
+test('a group switches only its own extensions, and never SafeExtensions', async (t) => {
+  const extensions = [{ id: 'self', enabled: true }, { id: 'a', enabled: true }, { id: 'b', enabled: false }, { id: 'c', enabled: true }];
+  fakeChrome(t, extensions);
+  const group = { extensionIds: ['self', 'a', 'b', 'uninstalled'] };
+
+  assert.equal((await switchGroup(group, false)).changed, 1);
+  assert.deepEqual(on(extensions), ['self', 'c']);
+  assert.equal((await switchGroup(group, true)).changed, 2);
+  assert.deepEqual(on(extensions), ['self', 'a', 'b', 'c']);
+  assert.equal((await switchGroup(group, true)).changed, 0);
+});
+
+test('a group skips locked extensions and reports those that refuse', async (t) => {
+  t.mock.method(console, 'error', () => {});
+  const extensions = [
+    { id: 'forced on', enabled: true, mayDisable: false },
+    { id: 'blocked', enabled: false, mayEnable: false },
+    { id: 'stubborn', enabled: true, refuses: true },
+    { id: 'a', enabled: true }
+  ];
+  fakeChrome(t, extensions);
+  const group = { extensionIds: extensions.map(ext => ext.id) };
+
+  const off = await switchGroup(group, false);
+  assert.deepEqual([off.changed, off.locked.map(e => e.id), off.failed.map(e => e.id)], [1, ['forced on'], ['stubborn']]);
+  const back = await switchGroup(group, true);
+  assert.deepEqual([back.changed, back.locked.map(e => e.id)], [1, ['blocked']]);
 });
 
 // Same shape as the records the scanner saves

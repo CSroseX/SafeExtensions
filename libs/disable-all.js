@@ -3,7 +3,7 @@
 // storage key, so the popup and service worker can't overwrite each other.
 const PREFIX = 'restore:';
 
-const inOrder = async (items, action) => {
+export const inOrder = async (items, action) => {
   const failed = [];
   for (const item of items) {
     try {
@@ -15,6 +15,12 @@ const inOrder = async (items, action) => {
   }
   return failed;
 };
+
+// Chrome asks the user before switching these on, which can close the popup, so do them last
+export function putAsksFirstLast(extensions) {
+  const asksFirst = ext => Number(ext.disabledReason === 'permissions_increase');
+  return [...extensions].sort((a, b) => asksFirst(a) - asksFirst(b));
+}
 
 // Extensions still off since the last "Turn all off"
 export async function getRestorable() {
@@ -43,11 +49,7 @@ export async function disableAll() {
 }
 
 export async function restoreAll() {
-  const targets = await getRestorable();
-
-  // Chrome asks about these, which can close the popup, so do them last
-  const asksFirst = ext => Number(ext.disabledReason === 'permissions_increase');
-  targets.sort((a, b) => asksFirst(a) - asksFirst(b));
+  const targets = putAsksFirstLast(await getRestorable());
 
   const failed = await inOrder(targets, async (ext) => {
     // Forgotten even if Chrome refuses, or "Restore" would never go away

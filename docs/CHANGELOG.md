@@ -1,7 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+
+## [1.2.1] - 2026-12-28
 ### Added
+- Groups switch several extensions on or off together. Each one can have its own emoji, and a button above the list that shows only its extensions
 - A search box finds extensions by name, together with the filters and sort
 - "Turn all off" switches off every other extension, and "Restore" switches the same ones back on, even after a browser restart
 - A bell shows an alert when an update gives an extension more access, or when its homepage moves to another site
@@ -14,6 +17,7 @@
 - The popup shows the saved list straight away, then scans and refreshes it
 
 ### Fixed
+- An alert count could come back for a moment just after the alerts were read
 - If the first scan fails, the popup says so instead of "No extensions installed"
 - Escape closes the details and disclaimer windows
 - The background worker no longer logs an error when the popup is closed

@@ -4,10 +4,12 @@ import {
 } from '../libs/alerts.js';
 import { generateCSV } from '../libs/csv.js';
 import { disableAll, getRestorable, restoreAll } from '../libs/disable-all.js';
+import { DEFAULT_EMOJI, getGroups, switchGroup } from '../libs/groups.js';
 import { matchesName } from '../libs/search.js';
 
-import { renderAlert, renderHistory } from './components/change-list.js';
+import { element, renderAlert, renderHistory } from './components/change-list.js';
 import { getExtensionCard } from './components/extension-card.js';
+import { escapeGroups, initGroupsWindow, refreshGroups } from './groups-window.js';
 
 const TOUR_COMPLETED_KEY = 'tourCompleted';
 const OFF_NOTICE_KEY = 'offNoticeShown';
@@ -33,6 +35,9 @@ let restorable = [];
 let allExtensions = [];
 let changes = [];
 let mutedIds = new Set();
+let groups = [];
+let selectedGroupId = null; // Shows only this group's extensions
+const readIds = new Set(); // Alerts read since the popup opened
 let scanState = 'scanning'; // 'scanning' | 'done' | 'failed', for the scan on open
 let switching = 0; // Changes to extensions still in progress
 
@@ -72,16 +77,19 @@ async function rescan() {
 
 async function loadAndDisplay() {
   const loaded = await Promise.all([
-    getAllScans(), getRestorable(), getChanges(), getMutedIds()
+    getAllScans(), getRestorable(), getChanges(), getMutedIds(), getGroups()
   ]);
   // These results may be from before the change, which would flip its switch
   // back for a moment. The list is loaded again once the change is done.
   if (switching > 0) return;
 
-  [allExtensions, restorable, changes, mutedIds] = loaded;
+  [allExtensions, restorable, changes, mutedIds, groups] = loaded;
+  markReadHere(); // They can also be from before the alerts were read
+  if (!selectedGroup()) selectedGroupId = null; // It was deleted
   updateAllOffButton();
   updateBell();
   applyFilterAndSort();
+  await refreshGroups();
 }
 
 // Runs a change to extensions, then shows the result
@@ -104,6 +112,10 @@ function updateAllOffButton() {
     ? 'Turn back on what "Turn all off" switched off'
     : 'Turn off every extension except this one. You can undo it.';
   button.disabled = restorable.length === 0 && !othersOn;
+}
+
+function markReadHere() {
+  changes.forEach((change) => { if (readIds.has(change.id)) change.read = true; });
 }
 
 const unreadAlerts = () => changes.filter(change => change.alert && !change.read);
@@ -138,9 +150,10 @@ async function openAlerts() {
   // The list keeps its "New" labels until it is opened again
   const read = unreadAlerts();
   if (read.length === 0) return;
-  await markChangesRead(read.map(alert => alert.id));
-  read.forEach((alert) => { alert.read = true; });
+  read.forEach(alert => readIds.add(alert.id));
+  markReadHere();
   updateBell();
+  await markChangesRead(read.map(alert => alert.id));
   await updateBadge();
 }
 
@@ -176,7 +189,42 @@ async function changeDesktopChannel(checkbox) {
   }
 }
 
-const searchExtensions = () => allExtensions.filter(ext => matchesName(ext.name, searchText));
+const selectedGroup = () => groups.find(({ id }) => id === selectedGroupId);
+const inGroup = group => allExtensions.filter(ext => group.extensionIds.includes(ext.extensionId));
+
+// Extensions in the selected group that match the search
+function searchExtensions() {
+  const group = selectedGroup();
+  return (group ? inGroup(group) : allExtensions).filter(ext => matchesName(ext.name, searchText));
+}
+
+function renderGroupBar() {
+  const chips = document.getElementById('group-chips');
+  const strip = document.getElementById('group-strip');
+  const countOn = group => `${inGroup(group).filter(ext => ext.enabled).length} of ${inGroup(group).length} on`;
+
+  const focusedId = document.activeElement?.id;
+  chips.replaceChildren(...groups.map((group) => {
+    const chip = element('button', 'group-chip');
+    chip.type = 'button';
+    chip.id = `group-chip-${group.id}`;
+    chip.setAttribute('aria-pressed', String(group.id === selectedGroupId));
+    chip.title = `${group.name}: ${countOn(group)}`;
+    chip.append(element('span', '', group.emoji || DEFAULT_EMOJI), element('span', 'truncate', group.name));
+    chip.addEventListener('click', () => {
+      selectedGroupId = group.id === selectedGroupId ? null : group.id;
+      applyFilterAndSort();
+      document.getElementById('extensions-list').scrollTop = 0;
+    });
+    return chip;
+  }));
+  chips.hidden = groups.length === 0;
+
+  const group = selectedGroup();
+  strip.hidden = !group;
+  if (group) document.getElementById('group-strip-text').textContent = `${group.name}: ${countOn(group)}`;
+  if (focusedId?.startsWith('group-chip-')) document.getElementById(focusedId)?.focus({ preventScroll: true });
+}
 
 function updateFilterButtons(found) {
   document.querySelectorAll('[data-filter]').forEach((button) => {
@@ -227,6 +275,7 @@ function sortExtensions(extensions, sortBy) {
 
 function applyFilterAndSort() {
   const found = searchExtensions();
+  renderGroupBar();
   updateFilterButtons(found);
   renderExtensions(sortExtensions(filterExtensions(found, currentFilter), currentSort));
 }
@@ -274,6 +323,10 @@ function attachListeners() {
 
   document.getElementById('all-off').addEventListener('click', toggleAll);
 
+  initGroupsWindow({ getExtensions: () => allExtensions, onSwitch: toggleGroup, onChange: loadAndDisplay });
+  document.getElementById('group-strip-on').addEventListener('click', () => toggleGroup(selectedGroup(), true));
+  document.getElementById('group-strip-off').addEventListener('click', () => toggleGroup(selectedGroup(), false));
+
   document.getElementById('alerts-btn').addEventListener('click', openAlerts);
   document.getElementById('channel-badge').addEventListener('change', event => setBadgeChannel(event.target.checked));
   document.getElementById('channel-desktop').addEventListener('change', event => changeDesktopChannel(event.target));
@@ -316,6 +369,7 @@ function attachListeners() {
     window.closeDetailsModal();
     closeDisclaimerModal();
     closeAlerts();
+    escapeGroups();
   });
 
   // Close modal buttons
@@ -399,11 +453,12 @@ function getEmptyMessage() {
   if (allExtensions.length === 0) {
     return scanState === 'failed' ? 'Couldn\'t scan. Click Scan to try again.' : 'Scanning…';
   }
+  const group = selectedGroup();
   if (searchText.trim()) {
-    return searchExtensions().length > 0
-      ? 'No match in this list. Try All.'
-      : `No extensions match "${searchText.trim()}"`;
+    if (searchExtensions().length > 0) return 'No match in this list. Try All.';
+    return `No extensions ${group ? `in ${group.name} ` : ''}match "${searchText.trim()}"`;
   }
+  if (group && currentFilter === 'all') return 'No extensions left in this group';
   const messages = {
     active: 'No extensions are on',
     disabled: 'No extensions are off',
@@ -627,14 +682,25 @@ async function toggleAll() {
 
   await changeExtensions(async () => {
     const restoring = restorable.length > 0;
-    const { changed, failed, locked = [] } = restoring ? await restoreAll() : await disableAll();
-
-    let message = `${countExtensions(changed)} turned ${restoring ? 'back on' : 'off'}.`;
-    if (locked.length > 0) message += ` Locked by your administrator: ${names(locked)}.`;
-    if (failed.length > 0) message += ` Couldn't change: ${names(failed)}.`;
-    if (!restoring && changed > 0) message += await takeOffNotice();
-    showToast(message, failed.length > 0 ? 'error' : 'info', 5000);
+    const result = restoring ? await restoreAll() : await disableAll();
+    await showSwitchResult(result, restoring ? 'back on' : 'off');
   });
+}
+
+async function toggleGroup(group, enabled) {
+  if (switching > 0) return; // For example a double click
+
+  await changeExtensions(async () => {
+    await showSwitchResult(await switchGroup(group, enabled), enabled ? 'on' : 'off', `${group.name}: `);
+  });
+}
+
+async function showSwitchResult({ changed, failed, locked = [] }, state, prefix = '') {
+  let message = `${prefix}${countExtensions(changed)} turned ${state}.`;
+  if (locked.length > 0) message += ` Locked by your administrator: ${names(locked)}.`;
+  if (failed.length > 0) message += ` Couldn't change: ${names(failed)}.`;
+  if (state === 'off' && changed > 0) message += await takeOffNotice();
+  showToast(message, failed.length > 0 ? 'error' : 'info', 5000);
 }
 
 // Never use confirm() or alert() here: Chrome draws them inside the popup,

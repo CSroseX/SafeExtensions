@@ -26,6 +26,7 @@
 
   <div class="search-bar">
     <input id="search" type="search" placeholder="Search by name" aria-label="Search extensions by name" maxlength="100" autocomplete="off" spellcheck="false" autofocus />
+    <button id="groups-btn" type="button" class="plain-button">Groups</button>
   </div>
 
   <!-- Counts, filter and sort -->
@@ -39,6 +40,14 @@
       <option value="name">Name</option>
     </select>
   </section>
+
+  <!-- Shown once there is a group -->
+  <div id="group-chips" role="group" aria-label="Your groups" hidden></div>
+  <div id="group-strip" hidden>
+    <span id="group-strip-text" class="truncate"></span>
+    <button id="group-strip-on" type="button" class="plain-button">Turn on</button>
+    <button id="group-strip-off" type="button" class="plain-button">Turn off</button>
+  </div>
 
   <!-- Dynamically populated -->
   <div id="extensions-list"></div>
@@ -98,6 +107,44 @@
         <label><input type="checkbox" id="channel-badge" /> A number on the toolbar icon</label>
         <label><input type="checkbox" id="channel-desktop" /> A desktop notification</label>
       </fieldset>
+    </div>
+  </div>
+
+  <!-- Groups -->
+  <div id="groups-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="groups-title">
+    <div class="modal-content">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="groups-title" class="text-lg">Your groups</h2>
+        <button type="button" data-close-groups class="modal-close-btn" aria-label="Close groups">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="groups-view">
+        <p id="groups-empty" class="text-sm text-slate-600">No groups yet. Make one to switch several extensions on or off together.</p>
+        <ul id="groups-list"></ul>
+        <button id="group-new" type="button" class="scan-button">+ Add group</button>
+      </div>
+      <form id="group-form" hidden>
+        <label for="group-name">Name</label>
+        <div class="group-name-row">
+          <button id="group-emoji" type="button" class="group-icon" aria-label="Choose an emoji" title="Choose an emoji" aria-expanded="false" aria-controls="emoji-picker"></button>
+          <input id="group-name" type="text" maxlength="40" autocomplete="off" />
+        </div>
+        <div id="emoji-picker" class="channels" hidden>
+          <div id="emoji-grid"></div>
+          <label for="emoji-own">Or type any emoji (Windows key + .)</label>
+          <input id="emoji-own" type="text" autocomplete="off" />
+        </div>
+        <fieldset id="group-extensions" class="channels">
+          <legend>Extensions</legend>
+          <div id="group-choices"></div>
+        </fieldset>
+        <p id="group-error" role="alert"></p>
+        <button type="submit" class="scan-button">Save</button>
+        <button id="group-cancel" type="button" class="plain-button">Cancel</button>
+      </form>
     </div>
   </div>
 

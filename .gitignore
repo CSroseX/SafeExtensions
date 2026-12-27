@@ -52,6 +52,8 @@ ci_fix/
 # Web extension artifacts
 web-ext-artifacts/
 check_yaml.py
+release/
+store-assets/
 
 #----
 COMPREHENSIVE_RISK_ANALYSIS_TEST_PLAN.md
@@ -60,3 +62,4 @@ TEST_RESULTS_ANALYSIS_REPORT.md
 PRODUCTION_READINESS_AUDIT.md
 PROJECT_DEEP_SCAN_SUMMARY.md
 TEMP/
+CLAUDE.md

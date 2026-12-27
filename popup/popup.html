@@ -9,142 +9,35 @@
   <link rel="stylesheet" href="./popup.css" />
 </head>
 
-<body style="width: 400px; height: 700px; display: flex; flex-direction: column;" class="bg-gradient-to-br from-slate-50 to-slate-100">
-  
-  <!-- Header -->
-  <header id="header-bar" class="bg-white border-b border-slate-200 px-5 py-4 collapsible-section" style="margin-bottom: 8px;">
-    <div style="display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 12px;">
-      <div class="flex items-center gap-3">
-        <img src="../assets/icons/icon-48.png" alt="SafeExtensions" style="width: 40px; height: 40px; border-radius: 8px;" />
-        <div class="flex flex-col gap-2">
-          <div>
-            <h1 class="text-lg font-bold text-slate-800">SafeExtensions</h1>
-            <p class="text-xs text-slate-500">Privacy Monitor</p>
-          </div>
-          <button id="scan-now" class="scan-button group" style="padding-top: 10px; padding-bottom: 10px; width: fit-content;">
-            <svg style="width: 14px; height: 14px;" class="group-hover:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span class="text-sm font-medium">Scan</span>
-          </button>
-        </div>
-      </div>
-      <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
-        <button id="disclaimer-btn" class="text-slate-500 hover:text-slate-700 transition-colors" style="background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; gap: 4px;">
-          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-          <span class="text-xs">Disclaimer</span>
-        </button>
-        <a href="https://safe-extensions.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-500 hover:text-slate-700 transition-colors">About</a>
-        <a href="https://github.com/CSroseX/SafeExtensions/blob/main/docs/PRIVACY_POLICY.md" target="_blank" rel="noopener noreferrer" class="text-xs text-slate-500 hover:text-slate-700 transition-colors">Privacy Policy</a>
-      </div>
-    </div>
+<body>
+
+  <header class="top-bar">
+    <img src="../assets/icons/icon-48.png" alt="" class="ext-icon" />
+    <h1>SafeExtensions</h1>
+    <button id="scan-now" type="button" class="scan-button">Scan</button>
   </header>
 
-  <!-- Stats Dashboard -->
-  <section id="stats-bar" class="px-5 py-4 bg-white border-b border-slate-200 collapsible-section">
-    <div style="display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 12px;">
-      <!-- Total -->
-      <div class="stat-card group hover:border-slate-300" style="flex: auto;">
-        <div class="stat-icon bg-slate-100 text-slate-600">
-          <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-          </svg>
-        </div>
-        <div id="total-extensions" class="stat-number text-slate-800">0</div>
-        <div class="stat-label text-slate-600">Total</div>
-      </div>
-      
-      <!-- On -->
-      <div class="stat-card group hover:border-slate-300">
-        <div class="stat-icon bg-slate-100 text-slate-600">
-          <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-        <div id="active-count" class="stat-number text-slate-800">0</div>
-        <div class="stat-label text-slate-600">On</div>
-      </div>
-      
-      <!-- All sites -->
-      <button type="button" class="stat-card group hover:border-slate-300" id="all-sites-card" style="cursor: pointer; font: inherit;" title="Show extensions that can access all sites">
-        <div class="stat-icon bg-slate-100 text-slate-600">
-          <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.500-3.500 9c-2.500-2.500-3.500-5.500-3.500-9s1-6.500 3.500-9z" />
-          </svg>
-        </div>
-        <div id="all-sites-count" class="stat-number text-slate-800">0</div>
-        <div class="stat-label text-slate-600">All sites</div>
-      </button>
-    </div>
+  <!-- Counts, filter and sort -->
+  <section class="filter-bar" aria-label="Filter and sort">
+    <button type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">0</span></button>
+    <button type="button" data-filter="active" aria-pressed="false">On <span class="filter-count">0</span></button>
+    <button type="button" data-filter="disabled" aria-pressed="false">Off <span class="filter-count">0</span></button>
+    <button type="button" data-filter="all-sites" aria-pressed="false" title="Can access all sites">All sites <span class="filter-count">0</span></button>
+    <select id="sort-select" aria-label="Sort by">
+      <option value="access" selected>Most access</option>
+      <option value="name">Name</option>
+    </select>
   </section>
 
-  <!-- Filter & Sort Bar -->
-  <section class="filter-bar">
-    <div class="filter-group">
-      <label for="filter-select">Filter by</label>
-      <div class="select-wrapper">
-        <select id="filter-select">
-          <option value="all">All (<span id="filter-count-all">0</span>)</option>
-          <option value="active" selected>Active (<span id="filter-count-active">0</span>)</option>
-          <option value="disabled">Disabled (<span id="filter-count-disabled">0</span>)</option>
-          <option value="all-sites">Can access all sites</option>
-        </select>
-      </div>
-      <p class="helper-text" id="filter-helper">Showing active extensions</p>
-    </div>
+  <!-- Dynamically populated -->
+  <div id="extensions-list"></div>
+  <div id="empty-state" style="display: none;"></div>
 
-    <div class="filter-group">
-      <label for="sort-select">Sort by</label>
-      <div class="select-wrapper">
-        <select id="sort-select">
-          <option value="access" selected>Most access first</option>
-          <option value="name">Name</option>
-        </select>
-      </div>
-      <p class="helper-text">Applies to current filter</p>
-    </div>
-  </section>
-
-  <!-- Loading State -->
-  <!-- Extensions List -->
-  <div id="extensions-list" style="flex: 1; overflow-y: auto; padding: 16px 20px; gap: 12px; display: flex; flex-direction: column; background-color: #f8fafc;">
-    <!-- Loading State (inside extensions-list) -->
-    <div id="loading" class="hidden flex flex-col items-center justify-center" style="flex: 1; justify-content: center;">
-      <div class="relative">
-        <div class="w-16 h-16 border-4 border-slate-200 border-t-blue-500 rounded-full animate-spin"></div>
-        <div class="absolute inset-0 flex items-center justify-center">
-          <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-        </div>
-      </div>
-      <p class="mt-4 text-sm text-slate-600 font-medium">Scanning extensions...</p>
-      <p class="text-xs text-slate-400">Checking what each one can do</p>
-    </div>
-    <!-- Dynamically populated -->
-  </div>
-
-  <!-- Empty State -->
-  <div id="empty-state" style="display: none; flex: 1; justify-content: center; align-items: center; flex-direction: column; padding: 48px 20px;">
-    <div style="width: 60px; height: 60px; background: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
-      <svg style="width: 32px; height: 32px;" class="text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-      </svg>
-    </div>
-    <p class="text-sm font-medium text-slate-700">No extensions installed</p>
-    <p class="text-xs text-slate-500 mt-1">Install extensions from Chrome Web Store</p>
-  </div>
-
-  <!-- Footer -->
-  <footer style="border-top: 1px solid #e2e8f0; padding: 12px 20px; background: white;">
-    <button id="export-report" class="export-button">
-      <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-      </svg>
-      <span>Export Report</span>
-    </button>
+  <footer class="bottom-bar">
+    <button id="export-report" type="button">Export report</button>
+    <button id="disclaimer-btn" type="button">Disclaimer</button>
+    <a href="https://safe-extensions.netlify.app/" target="_blank" rel="noopener noreferrer">About</a>
+    <a href="https://github.com/CSroseX/SafeExtensions/blob/main/docs/PRIVACY_POLICY.md" target="_blank" rel="noopener noreferrer">Privacy</a>
   </footer>
 
   <!-- Details Modal -->

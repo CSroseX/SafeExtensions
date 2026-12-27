@@ -1,90 +1,59 @@
-import { renderActionButtons } from './action-buttons.js';
+import { renderToggle, renderUninstallButton } from './action-buttons.js';
 
 const MAX_CARD_FACTS = 3;
+const iconUrls = new Map();
 
-export function getExtensionCard(ext) {
-  const card = document.createElement('div');
-  card.className = 'extension-card';
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
 
-  const header = document.createElement('div');
-  header.className = 'flex items-start justify-between mb-3';
+export function getExtensionCard(ext, { expanded = false } = {}) {
+  const card = element('div', 'extension-card');
+  card.classList.toggle('is-off', ext.enabled !== true);
 
-  const headerLeft = document.createElement('div');
-  headerLeft.className = 'flex items-start gap-3 flex-1 mr-3 min-w-0';
+  const row = element('div', 'ext-row');
+  const panelId = `panel-${ext.extensionId}`;
 
-  const icon = document.createElement('img');
-  icon.id = `icon-${ext.extensionId}`;
-  icon.className = 'ext-icon';
-  icon.src = '';
+  const expand = element('button', 'ext-expand');
+  expand.type = 'button';
+  expand.id = `expand-${ext.extensionId}`;
+  expand.dataset.extensionId = ext.extensionId;
+  expand.setAttribute('aria-expanded', String(expanded));
+  expand.setAttribute('aria-controls', panelId);
+
+  const icon = element('img', 'ext-icon');
   icon.alt = '';
-  icon.style.width = '48px';
-  icon.style.height = '48px';
-  icon.style.borderRadius = '8px';
-  icon.style.flexShrink = '0';
-  icon.style.background = '#f1f5f9';
+  loadExtensionIcon(ext.extensionId, icon);
 
-  const titleWrap = document.createElement('div');
-  titleWrap.className = 'flex-1 min-w-0';
+  const name = element('span', 'ext-name', ext.name || '');
+  name.title = ext.name || '';
+  expand.append(icon, name);
+  if (ext.allSites) expand.appendChild(element('span', 'ext-tag', 'All sites'));
 
-  const titleRow = document.createElement('div');
-  titleRow.className = 'flex items-center gap-1 mb-1';
+  row.append(expand, renderToggle(ext));
 
-  const title = document.createElement('h3');
-  title.className = 'font-semibold text-slate-800 text-sm truncate';
-  title.textContent = ext.name || '';
-  titleRow.appendChild(title);
+  const panel = element('div', 'ext-panel');
+  panel.id = panelId;
+  panel.hidden = !expanded;
 
-  const version = document.createElement('p');
-  version.className = 'text-xs text-slate-500';
-  version.textContent = `Version ${ext.version || ''}`;
-
-  titleWrap.appendChild(titleRow);
-  titleWrap.appendChild(version);
-
-  headerLeft.appendChild(icon);
-  headerLeft.appendChild(titleWrap);
-  header.appendChild(headerLeft);
-
-  card.appendChild(header);
-
-  card.appendChild(renderFacts(ext.facts));
-
-  const footer = document.createElement('div');
-  footer.className = 'flex items-center justify-between pt-3 border-t border-slate-100 gap-2 flex-wrap';
-
-  const viewDetails = document.createElement('button');
-  viewDetails.className = 'btn-view view-details-btn';
+  const viewDetails = element('button', 'btn-view view-details-btn', 'View Details →');
   viewDetails.dataset.extensionId = ext.extensionId;
   viewDetails.type = 'button';
-  viewDetails.style.flex = '1 1 auto';
-  viewDetails.style.minWidth = 'fit-content';
-  viewDetails.style.whiteSpace = 'nowrap';
-  viewDetails.textContent = 'View Details →';
 
-  const actionsWrap = document.createElement('div');
-  actionsWrap.style.flex = '0 0 auto';
-  actionsWrap.style.display = 'flex';
-  actionsWrap.style.gap = '8px';
-  actionsWrap.appendChild(renderActionButtons(ext.extensionId, ext.enabled));
+  const actions = element('div', 'ext-actions');
+  actions.append(viewDetails, renderUninstallButton(ext.extensionId));
+  panel.append(renderFacts(ext.facts), actions);
 
-  footer.appendChild(viewDetails);
-  footer.appendChild(actionsWrap);
-  card.appendChild(footer);
-
-  // Load extension icon asynchronously
-  setTimeout(() => {
-    const iconImg = card.querySelector(`#icon-${ext.extensionId}`);
-    if (iconImg && ext.extensionId) {
-      loadExtensionIcon(ext.extensionId, iconImg);
-    }
-  }, 0);
-
+  card.append(row, panel);
   return card;
 }
 
 function renderFacts(facts) {
   const wrap = document.createElement('ul');
-  wrap.className = 'fact-list mb-3 space-y-1.5';
+  wrap.className = 'fact-list space-y-1.5';
 
   const addLine = (text, className) => {
     const line = document.createElement('li');
@@ -108,19 +77,16 @@ function renderFacts(facts) {
   return wrap;
 }
 
-export function loadExtensionIcon(extensionId, imgElement) {
-  // Try to get icon from chrome.management API
-  if (chrome && chrome.management) {
-    chrome.management.get(extensionId, (ext) => {
-      if (ext && ext.icons && ext.icons.length > 0) {
-        // Get the largest icon available
-        const icon = ext.icons[ext.icons.length - 1];
-        imgElement.src = icon.url;
-        imgElement.style.background = 'transparent';
-      } else {
-        // Fallback: gradient background
-        imgElement.style.background = 'linear-gradient(135deg, #3b82f6 0%, #4f46e5 100%)';
-      }
-    });
+async function loadExtensionIcon(extensionId, img) {
+  if (!iconUrls.has(extensionId)) {
+    try {
+      const { icons } = await chrome.management.get(extensionId);
+      iconUrls.set(extensionId, icons?.at(-1)?.url ?? null); // The last one is the largest
+    } catch (_error) {
+      return; // Uninstalled since the last scan
+    }
   }
+
+  const url = iconUrls.get(extensionId);
+  if (url) img.src = url;
 }

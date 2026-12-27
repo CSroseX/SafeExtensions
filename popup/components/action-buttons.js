@@ -1,34 +1,34 @@
-export function renderActionButtons(extensionId, isEnabled) {
-  const wrapper = document.createElement('div');
-  wrapper.className = 'flex gap-2 items-center';
+export function renderToggle(ext) {
+  const container = document.createElement('div');
+  container.className = 'toggle-switch-container';
 
-  const toggleContainer = document.createElement('div');
-  toggleContainer.className = 'toggle-switch-container';
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.id = `toggle-${ext.extensionId}`;
+  input.className = 'toggle-switch-input toggle-disable-btn';
+  input.dataset.extensionId = ext.extensionId;
+  input.checked = ext.enabled === true;
+  input.setAttribute('aria-label', `Turn ${ext.name} on or off`);
 
-  const toggleInput = document.createElement('input');
-  toggleInput.type = 'checkbox';
-  toggleInput.id = `toggle-${extensionId}`;
-  toggleInput.className = 'toggle-switch-input toggle-disable-btn';
-  toggleInput.dataset.extensionId = extensionId;
-  toggleInput.checked = isEnabled === true;
-  toggleInput.setAttribute('aria-label', 'Toggle extension');
+  const label = document.createElement('label');
+  label.className = 'toggle-switch-label';
+  label.htmlFor = input.id;
 
-  const toggleLabel = document.createElement('label');
-  toggleLabel.className = 'toggle-switch-label';
-  toggleLabel.htmlFor = `toggle-${extensionId}`;
+  // Switching ourselves off would close the popup with no way back
+  if (ext.extensionId === chrome.runtime.id) {
+    input.disabled = true;
+    label.title = 'SafeExtensions can\'t turn itself off';
+  }
 
-  toggleContainer.appendChild(toggleInput);
-  toggleContainer.appendChild(toggleLabel);
+  container.append(input, label);
+  return container;
+}
 
-  const uninstallButton = document.createElement('button');
-  uninstallButton.className = 'btn-uninstall uninstall-btn';
-  uninstallButton.dataset.extensionId = extensionId;
-  uninstallButton.title = 'Uninstall this extension';
-  uninstallButton.type = 'button';
-  uninstallButton.textContent = 'Uninstall';
-
-  wrapper.appendChild(toggleContainer);
-  wrapper.appendChild(uninstallButton);
-
-  return wrapper;
+export function renderUninstallButton(extensionId) {
+  const button = document.createElement('button');
+  button.className = 'btn-uninstall uninstall-btn';
+  button.dataset.extensionId = extensionId;
+  button.type = 'button';
+  button.textContent = 'Uninstall';
+  return button;
 }

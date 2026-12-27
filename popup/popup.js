@@ -4,10 +4,10 @@ import { generateCSV } from '../libs/csv.js';
 import { getExtensionCard } from './components/extension-card.js';
 
 const TOUR_COMPLETED_KEY = 'tourCompleted';
+const OFF_NOTICE_KEY = 'offNoticeShown';
 const TOUR_STEPS = [
-  { selector: '#scan-now', text: 'Click Scan to check what your installed extensions can do.' },
-  { selector: '#stats-bar', text: 'See how many extensions you have, how many are on, and how many can access all sites.' },
-  { selector: '.filter-bar', text: 'Use filters and sorting to find the extensions you want to look at.' },
+  { selector: '.filter-bar', text: 'See how many extensions you have. Click a button to show only those.' },
+  { selector: '.extension-card', text: 'Click an extension to see what it can do. Use its switch to turn it on or off.' },
   { selector: null, text: 'Please note: we do not encourage deleting extensions. Our goal is to make you aware of permissions. For more info, please use the About link.' }
 ];
 
@@ -18,87 +18,50 @@ let tourHighlightContainer = null;
 let tourHighlightContainerPrev = null;
 let tourCutout = null;
 
-const MIN_LOADING_MS = 1000;
-let loadingStart = 0;
-let loadingHideTimeout;
 let toastTimeout;
-let currentFilter = 'active'; // 'all' | 'active' | 'disabled' | 'all-sites'
+let currentFilter = 'all'; // 'all' | 'active' | 'disabled' | 'all-sites'
 let currentSort = 'access'; // 'access' | 'name'
+let expandedId = null;
 let allExtensions = [];
-let isRendering = false;
-let scrollInitialized = false;
-let scrollTicking = false;
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // CRITICAL: Force a fresh scan from the background to sync with Chrome's latest extension state
-  chrome.runtime.sendMessage({ action: 'rescan' }, async (_response) => {
-    if (chrome.runtime.lastError) {
-      await loadAndDisplay();
-      attachListeners();
-      attachDelegatedActions();
-      attachScrollBehavior();
-      initializeOnboardingTour();
-      showToast('Unable to sync with background scan. Showing last saved results.', 'error');
-      return;
-    }
+  attachListeners();
+  attachDelegatedActions();
 
-    await loadAndDisplay();
-    attachListeners();
-    attachDelegatedActions();
-    attachScrollBehavior();
-    initializeOnboardingTour();
-  });
+  const scanned = await rescan();
+  await loadAndDisplay();
+  if (!scanned) showToast('Couldn\'t scan. Showing the last saved results.', 'error');
+  initializeOnboardingTour();
 });
 
 // Refresh when background reports extension state changes
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg?.action === 'extension-state-changed') {
-    loadAndDisplay({ skipLoading: true });
+    loadAndDisplay();
   }
 });
 
-async function loadAndDisplay(options = {}) {
-  const { showCompleteToast = false, skipLoading = false } = options;
-
-  if (!skipLoading) {
-    showLoading(true);
+// Asks the background to scan again. Returns false if that failed.
+async function rescan() {
+  try {
+    const response = await chrome.runtime.sendMessage({ action: 'rescan' });
+    return response?.success === true;
+  } catch (error) {
+    console.error('Rescan failed:', error);
+    return false;
   }
+}
 
+async function loadAndDisplay() {
   allExtensions = await getAllScans();
-
-  updateTabCounts(allExtensions);
-
   applyFilterAndSort();
-
-  if (showCompleteToast) {
-    showToast('Completed scan');
-  }
-
-  if (!skipLoading) {
-    showLoading(false);
-  }
 }
 
-function updateStats(extensions) {
-  document.getElementById('total-extensions').textContent = extensions.length;
-  document.getElementById('active-count').textContent = extensions.filter(e => e.enabled).length;
-  document.getElementById('all-sites-count').textContent = extensions.filter(e => e.allSites).length;
-}
-
-function updateTabCounts(results) {
-  const allCount = results.length || 0;
-  const activeCount = results.filter(r => r.enabled === true).length || 0;
-  const disabledCount = results.filter(r => r.enabled !== true).length || 0; // Catch both false and undefined
-
-  const counts = {
-    all: allCount,
-    active: activeCount,
-    disabled: disabledCount
-  };
-
-  Object.entries(counts).forEach(([key, value]) => {
-    const el = document.getElementById(`filter-count-${key}`);
-    if (el) el.textContent = value;
+function updateFilterButtons() {
+  document.querySelectorAll('[data-filter]').forEach((button) => {
+    const { filter } = button.dataset;
+    button.querySelector('.filter-count').textContent = filterExtensions(allExtensions, filter).length;
+    button.setAttribute('aria-pressed', String(filter === currentFilter));
   });
 }
 
@@ -142,20 +105,8 @@ function sortExtensions(extensions, sortBy) {
 }
 
 function applyFilterAndSort() {
-  const filteredResults = filterExtensions(allExtensions, currentFilter);
-  const sortedResults = sortExtensions(filteredResults, currentSort);
-  updateStats(allExtensions);
-  renderExtensions(sortedResults);
-  const helper = document.getElementById('filter-helper');
-  if (helper) {
-    const labels = {
-      all: 'Showing all extensions',
-      active: 'Showing active extensions',
-      disabled: 'Showing disabled extensions',
-      'all-sites': 'Showing extensions that can access all sites'
-    };
-    helper.textContent = labels[currentFilter];
-  }
+  updateFilterButtons();
+  renderExtensions(sortExtensions(filterExtensions(allExtensions, currentFilter), currentSort));
 }
 
 // Modal control functions (declared early for event listeners)
@@ -182,35 +133,33 @@ function closeDisclaimerModal() {
 }
 
 function attachListeners() {
-  document.getElementById('scan-now').addEventListener('click', async () => {
-    showLoading(true);
-
-    chrome.runtime.sendMessage({ action: 'rescan' }, async (response) => {
-      try {
-        if (chrome.runtime.lastError || response?.success === false) {
-          const message = response?.error || chrome.runtime.lastError?.message || 'Scan failed';
-          showToast(`Scan failed: ${message}`, 'error');
-          return;
-        }
-        await loadAndDisplay({ showCompleteToast: true, skipLoading: true });
-      } finally {
-        showLoading(false);
-      }
-    });
+  const scanButton = document.getElementById('scan-now');
+  scanButton.addEventListener('click', async () => {
+    scanButton.disabled = true;
+    const scanned = await rescan();
+    await loadAndDisplay();
+    scanButton.disabled = false;
+    if (scanned) showToast('Scan complete', 'success');
+    else showToast('Scan failed', 'error');
   });
 
   document
     .getElementById('export-report')
     .addEventListener('click', exportReport);
 
-  document.getElementById('all-sites-card').addEventListener('click', () => {
-    currentFilter = 'all-sites';
-    document.getElementById('filter-select').value = currentFilter;
-    applyFilterAndSort();
+  document.querySelectorAll('[data-filter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      currentFilter = button.dataset.filter;
+      applyFilterAndSort();
+    });
   });
 
-  // Filter & sort controls
-  attachFilterControls();
+  const sortSelect = document.getElementById('sort-select');
+  sortSelect.value = currentSort;
+  sortSelect.addEventListener('change', () => {
+    currentSort = sortSelect.value;
+    applyFilterAndSort();
+  });
 
   // Close modal buttons
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
@@ -246,13 +195,20 @@ function attachListeners() {
 }
 
 function attachDelegatedActions() {
-  // Handle button clicks (uninstall, view details)
+  // Handle button clicks (expand, uninstall, view details)
   document.addEventListener('click', async (event) => {
     const target = event.target.closest('button');
     if (!target) return;
 
     const extensionId = target.dataset.extensionId;
     if (!extensionId) return;
+
+    if (target.classList.contains('ext-expand')) {
+      // One open at a time keeps the list short
+      expandedId = expandedId === extensionId ? null : extensionId;
+      applyFilterAndSort();
+      return;
+    }
 
     if (target.classList.contains('uninstall-btn')) {
       await window.uninstallExtension(extensionId);
@@ -272,199 +228,35 @@ function attachDelegatedActions() {
     const extensionId = target.dataset.extensionId;
     if (!extensionId) return;
 
-    // If toggling ON (checked), enable the extension
-    if (target.checked) {
-      await window.enableExtension(extensionId);
-    } else {
-      // If toggling OFF (unchecked), disable the extension
-      await window.disableExtension(extensionId);
-    }
+    await setExtensionEnabled(extensionId, target.checked);
   });
-}
-
-function attachScrollBehavior() {
-  if (scrollInitialized) return;
-  
-  const list = document.getElementById('extensions-list');
-  const header = document.getElementById('header-bar');
-  const stats = document.getElementById('stats-bar');
-  const filterBar = document.querySelector('.filter-bar');
-  
-  if (!list || !header || !stats || !filterBar) return;
-  
-  scrollInitialized = true;
-  
-  let collapsed = false;
-  const COLLAPSE_START = 40;  // Start fading out
-  const COLLAPSE_END = 80;    // Fully collapsed
-  const EXPAND_THRESHOLD = 30; // Start expanding back
-  
-  list.addEventListener('scroll', () => {
-    if (scrollTicking) return;
-    
-    scrollTicking = true;
-    
-    requestAnimationFrame(() => {
-      const scrollTop = list.scrollTop;
-      
-      // Gradual fade on scroll down
-      if (scrollTop >= COLLAPSE_START && !collapsed) {
-        const progress = Math.min((scrollTop - COLLAPSE_START) / (COLLAPSE_END - COLLAPSE_START), 1);
-        
-        // Fade out gradually
-        header.style.opacity = 1 - progress;
-        stats.style.opacity = 1 - progress;
-        header.style.transform = `translateY(${-progress * 20}px)`;
-        stats.style.transform = `translateY(${-progress * 20}px)`;
-        
-        // Fully collapse at end of range
-        if (scrollTop >= COLLAPSE_END) {
-          header.classList.add('collapsed');
-          stats.classList.add('collapsed');
-          filterBar.classList.add('stuck');
-          collapsed = true;
-        }
-      }
-      
-      // Expand on scroll up
-      else if (scrollTop < EXPAND_THRESHOLD && collapsed) {
-        header.classList.remove('collapsed');
-        stats.classList.remove('collapsed');
-        filterBar.classList.remove('stuck');
-        collapsed = false;
-        
-        // Reset inline styles
-        header.style.opacity = '';
-        stats.style.opacity = '';
-        header.style.transform = '';
-        stats.style.transform = '';
-      }
-      
-      // In-between zone (expanding back up)
-      else if (scrollTop < COLLAPSE_START && scrollTop > 0 && !collapsed) {
-        const progress = scrollTop / COLLAPSE_START;
-        header.style.opacity = 1 - (progress * 0.2); // Subtle fade hint
-        stats.style.opacity = 1 - (progress * 0.2);
-      }
-      
-      scrollTicking = false;
-    });
-  }, { passive: true });
-}
-
-function showLoading(show) {
-  const loading = document.getElementById('loading');
-  const list = document.getElementById('extensions-list');
-  const empty = document.getElementById('empty-state');
-  
-  // Guard against missing elements
-  if (!loading || !list || !empty) {
-    return;
-  }
-  
-  if (show) {
-    if (loadingHideTimeout) {
-      clearTimeout(loadingHideTimeout);
-    }
-
-    loadingStart = Date.now();
-    loading.style.display = 'flex';
-    list.style.display = 'flex';
-    empty.style.display = 'none';
-    return;
-  } else {
-    const elapsed = loadingStart ? Date.now() - loadingStart : MIN_LOADING_MS;
-    const waitTime = Math.max(MIN_LOADING_MS - elapsed, 0);
-
-    if (loadingHideTimeout) {
-      clearTimeout(loadingHideTimeout);
-    }
-
-    loadingHideTimeout = setTimeout(() => {
-      loading.style.display = 'none';
-    }, waitTime);
-  }
 }
 
 function renderExtensions(results) {
   const container = document.getElementById('extensions-list');
   const emptyState = document.getElementById('empty-state');
-  
-  // Guard against missing elements
-  if (!container || !emptyState) {
-    return;
-  }
-  
-  // Remove only extension cards, preserve loading element
-  const cards = container.querySelectorAll('.extension-card');
-  cards.forEach(card => card.remove());
+
+  container.style.display = results.length > 0 ? 'block' : 'none';
+  emptyState.style.display = results.length > 0 ? 'none' : 'flex';
 
   if (results.length === 0) {
-    container.style.display = 'none';
-    emptyState.style.display = 'flex';
-
-    const emptyMessage = emptyState.querySelector('p.text-sm');
-    if (emptyMessage) {
-      if (currentFilter === 'active') {
-        emptyMessage.textContent = 'No active extensions';
-      } else if (currentFilter === 'disabled') {
-        emptyMessage.textContent = 'No disabled extensions';
-      } else if (currentFilter === 'all-sites') {
-        emptyMessage.textContent = 'No extensions can access all sites';
-      } else {
-        emptyMessage.textContent = 'No extensions installed';
-      }
-    }
-    return;
+    const messages = {
+      all: 'No extensions installed',
+      active: 'No extensions are on',
+      disabled: 'No extensions are off',
+      'all-sites': 'No extensions can access all sites'
+    };
+    emptyState.textContent = messages[currentFilter];
   }
 
-  container.style.display = 'flex';
-  emptyState.style.display = 'none';
-
-  // Create document fragment for batch rendering (prevents multiple reflows)
-  const fragment = document.createDocumentFragment();
-  
-  results.forEach(ext => {
-    const card = getExtensionCard(ext);
-    fragment.appendChild(card);
-  });
-  
-  // Append cards to container (preserving loading element)
-  const loadingEl = container.querySelector('#loading');
-  if (loadingEl && loadingEl.nextSibling) {
-    // Insert after loading element
-    container.insertBefore(fragment, loadingEl.nextSibling);
-  } else {
-    // No loading element or it's the last child, just append
-    container.appendChild(fragment);
-  }
-}
-
-function attachFilterControls() {
-  const filterSelect = document.getElementById('filter-select');
-  const sortSelect = document.getElementById('sort-select');
-
-  if (filterSelect) {
-    filterSelect.value = currentFilter;
-    filterSelect.addEventListener('change', (e) => {
-      currentFilter = e.target.value;
-      if (isRendering) return;
-      isRendering = true;
-      applyFilterAndSort();
-      setTimeout(() => { isRendering = false; }, 150);
-    });
-  }
-
-  if (sortSelect) {
-    sortSelect.value = currentSort;
-    sortSelect.addEventListener('change', (e) => {
-      currentSort = e.target.value;
-      if (isRendering) return;
-      isRendering = true;
-      applyFilterAndSort();
-      setTimeout(() => { isRendering = false; }, 150);
-    });
-  }
+  // Rendering replaces every row, so keep the user's place
+  const focusedId = document.activeElement?.id;
+  const { scrollTop } = container;
+  container.replaceChildren(...results.map(ext =>
+    getExtensionCard(ext, { expanded: ext.extensionId === expandedId })
+  ));
+  container.scrollTop = scrollTop;
+  if (focusedId) document.getElementById(focusedId)?.focus({ preventScroll: true });
 }
 
 async function exportReport() {
@@ -487,7 +279,7 @@ async function exportReport() {
   showToast('✅ Report exported', 'success');
 }
 
-function showToast(message, variant = 'info') {
+function showToast(message, variant = 'info', duration = 2400) {
   const toast = document.getElementById('toast');
   if (!toast) return;
 
@@ -511,7 +303,7 @@ function showToast(message, variant = 'info') {
 
   toastTimeout = setTimeout(() => {
     toast.classList.remove('show');
-  }, 2400);
+  }, duration);
 }
 
 function createElement(tag, className, text) {
@@ -631,152 +423,44 @@ window.viewDetails = async (extensionId) => {
 
 /* ---------- Global Actions ---------- */
 
-// Enable a disabled extension
-window.enableExtension = async (extensionId) => {
-  showLoading(true);
+// Chrome labels extensions we switch off as "disabled by another extension", and
+// the API has no way to avoid it. Explain that once.
+async function explainChromeLabel(extensionId) {
+  const stored = await chrome.storage.local.get({ [OFF_NOTICE_KEY]: false });
+  if (stored[OFF_NOTICE_KEY]) return;
 
+  const name = allExtensions.find(ext => ext.extensionId === extensionId)?.name || 'This extension';
+  showToast(`${name} is off. Chrome will show it as "disabled by another extension". That's us.`, 'info', 7000);
+  await chrome.storage.local.set({ [OFF_NOTICE_KEY]: true });
+}
+
+// Never use confirm() or alert() here: Chrome draws them inside the popup,
+// where they don't fit and block every click.
+async function setExtensionEnabled(extensionId, enabled) {
   try {
-    // Step 1: Enable the extension
-    await new Promise((resolve, reject) => {
-      chrome.management.setEnabled(extensionId, true, () => {
-        if (chrome.runtime.lastError) {
-          reject(chrome.runtime.lastError);
-        } else {
-          resolve();
-        }
-      });
-    });
-
-    // Step 2: Wait for rescan to complete (with timeout)
-    await new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => {
-        reject(new Error('Rescan timeout'));
-      }, 5000); // 5 second timeout
-
-      chrome.runtime.sendMessage({ action: 'rescan' }, (_response) => {
-        clearTimeout(timeout);
-        if (chrome.runtime.lastError) {
-          reject(chrome.runtime.lastError);
-        } else {
-          resolve();
-        }
-      });
-    });
-
-    // Step 3: Small delay to ensure IndexedDB writes are flushed
-    await new Promise(resolve => setTimeout(resolve, 100));
-
-    // Step 4: Reload UI with fresh data (extension will move to Active filter)
-    await loadAndDisplay({ skipLoading: true });
-    
-    showToast('✅ Extension enabled successfully', 'success');
+    await chrome.management.setEnabled(extensionId, enabled);
+    if (!enabled) await explainChromeLabel(extensionId);
   } catch (error) {
-    const msg = error && error.message ? error.message : String(error);
-    console.error('❌ Enable failed:', error);
-    showToast('❌ Failed to enable: ' + msg, 'error');
-  } finally {
-    showLoading(false);
+    console.error('Switching failed:', error);
+    showToast(`Couldn't turn it ${enabled ? 'on' : 'off'}: ${error.message}`, 'error');
   }
-};
 
-// Disable an extension (requires management permission)
-window.disableExtension = async (extensionId) => {
-  if (!confirm('Disable this extension? You can re-enable it later.')) return;
+  // Also puts the switch back if Chrome refused
+  await rescan();
+  await loadAndDisplay();
+}
 
-  showLoading(true);
-
-  try {
-    // Step 1: Disable the extension
-    await new Promise((resolve, reject) => {
-      chrome.management.setEnabled(extensionId, false, () => {
-        if (chrome.runtime.lastError) {
-          reject(chrome.runtime.lastError);
-        } else {
-          resolve();
-        }
-      });
-    });
-
-    // Step 2: Wait for rescan to complete (with timeout)
-    await new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => {
-        reject(new Error('Rescan timeout'));
-      }, 5000); // 5 second timeout
-
-      chrome.runtime.sendMessage({ action: 'rescan' }, (_response) => {
-        clearTimeout(timeout);
-        if (chrome.runtime.lastError) {
-          reject(chrome.runtime.lastError);
-        } else {
-          resolve();
-        }
-      });
-    });
-
-    // Step 3: Small delay to ensure IndexedDB writes are flushed
-    await new Promise(resolve => setTimeout(resolve, 100));
-
-    // Step 4: Reload UI with fresh data
-    await loadAndDisplay({ skipLoading: true });
-    
-    showToast('✅ Extension disabled successfully', 'success');
-  } catch (error) {
-    const msg = error && error.message ? error.message : String(error);
-    console.error('❌ Disable failed:', error);
-    showToast('❌ Failed to disable: ' + msg, 'error');
-  } finally {
-    showLoading(false);
-  }
-};
-
-// Uninstall an extension (Chrome shows confirmation dialog)
+// Chrome shows its own confirmation
 window.uninstallExtension = async (extensionId) => {
-  showLoading(true);
-
   try {
-    // Step 1: Uninstall the extension (Chrome shows confirmation)
-    await new Promise((resolve, reject) => {
-      chrome.management.uninstall(
-        extensionId,
-        { showConfirmDialog: true },
-        () => {
-          if (chrome.runtime.lastError) {
-            reject(chrome.runtime.lastError);
-          } else {
-            resolve();
-          }
-        }
-      );
-    });
-
-    // Step 2: Wait for rescan to complete (with timeout)
-    await new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => {
-        reject(new Error('Rescan timeout'));
-      }, 5000);
-
-      chrome.runtime.sendMessage({ action: 'rescan' }, (_response) => {
-        clearTimeout(timeout);
-        if (chrome.runtime.lastError) {
-          reject(chrome.runtime.lastError);
-        } else {
-          resolve();
-        }
-      });
-    });
-
-    // Step 3: Small delay to ensure IndexedDB writes are flushed
-    await new Promise(resolve => setTimeout(resolve, 100));
-
-    // Step 4: Reload UI with fresh data
-    await loadAndDisplay({ skipLoading: true });
-    
-    showToast('✅ Extension uninstalled', 'success');
+    await chrome.management.uninstall(extensionId, { showConfirmDialog: true });
   } catch (_error) {
-    return;
-  } finally {
-    showLoading(false);
+    return; // The user cancelled
   }
+
+  await rescan();
+  await loadAndDisplay();
+  showToast('Extension uninstalled', 'success');
 };
 
 /* ---------- Onboarding Tour ---------- */

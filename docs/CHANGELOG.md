@@ -1,9 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [1.2.0] - 2026-12-27
 ### Changed
 - Replaced the 0-10 score and grades with plain facts, such as "Can read and change data on all sites"
-- The popup can now show only extensions that can access all sites, and sorts by most access or by name
+- The popup shows a compact list that opens each extension on click, with buttons to filter by on, off or access to all sites
+- Switching an extension on or off is immediate, with no confirmation
 - The CSV report lists facts instead of scores
 
 ### Fixed
@@ -13,6 +14,10 @@
 - Sites are matched by their whole domain, so `myfacebook.com` no longer counts as Facebook
 - Extensions updated from Microsoft's Edge store are no longer flagged
 - The counts at the top of the popup no longer change with the filter
+- The confirmation for switching an extension off could block the whole popup
+- The popup fits Chrome's 600px height limit, with one scroll area
+- SafeExtensions can no longer switch itself off
+- Each switch has its own screen reader label
 - The CSV report handles names with quotes, or that a spreadsheet would run as a formula
 
 ### Removed
@@ -20,6 +25,7 @@
 - The unused `risk-patterns.json` and `safe-developers.json`
 
 ### Added
+- A one-time message explaining why Chrome shows "disabled by another extension"
 - Unit tests for the access rules, using data recorded from Chromium
 
 ## [1.1.0] - 2026-03-09

@@ -22,6 +22,7 @@
 - **Permissions Required:**
 	- **management:** Access Chrome extension management API to enumerate, enable, disable, and uninstall extensions; retrieve extension metadata including permissions, host permissions, icons, version, install type
 	- **storage:** Access Chrome local storage API for onboarding tour completion state tracking
+	- **notifications (optional):** Desktop alerts, requested only when the user switches them on
 - **Background Service Worker:** Runs persistently via background/service-worker.js as ES6 module to handle rescan requests, extension state change events, and initial installation scan
 - **Action Popup:** Default popup at popup/popup.html with 400x700px dimensions; extension toolbar icon with 16x16, 48x48, 128x128 variants
 - **Icons:** Three sizes provided at assets/icons/ directory (icon-16.png, icon-48.png, icon-128.png) for different display contexts in Chrome UI

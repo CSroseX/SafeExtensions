@@ -23,6 +23,7 @@ SafeExtensions shows what your installed Chrome extensions can do, in plain lang
 | Tracker checks | Shows access to known tracking and analytics domains | ✅ |
 | Actions | Disable or uninstall from the popup | ✅ |
 | Turn all off | Switch off every other extension, then restore the same ones | ✅ |
+| Change alerts | Tells you when an update gives an extension more access, and keeps a history | ✅ |
 | CSV export | Download scan summaries | ✅ |
 | IndexedDB storage | Persists scan results locally | ✅ |
 | Onboarding tour | Guided first-run walkthrough in popup | ✅ |
@@ -30,7 +31,8 @@ SafeExtensions shows what your installed Chrome extensions can do, in plain lang
 
 ## Manifest Permissions
 - `management`: read installed extension metadata for local analysis
-- `storage`: save scan results and onboarding state locally
+- `storage`: save scan results, change history and settings locally
+- `notifications` (optional): show desktop notifications, only if you switch them on
 
 ## Future Work
 - More fingerprinting and network heuristics

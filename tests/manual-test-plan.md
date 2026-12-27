@@ -26,6 +26,8 @@
 | TC-08 | Export report | Click Export report | CSV download (feature missing) | Not run (not implemented) |
 | TC-09 | Turn all off | Note what is on, click Turn all off, restart Chrome, click Restore | The same extensions are on as before | Not run |
 | TC-10 | Escape key | Open View Details or Disclaimer in the real popup, press Escape | Only the window closes; the popup stays open | Not run |
+| TC-11 | Desktop notifications | Open the bell, tick "A desktop notification" and block it, then tick it again and allow it | Blocked: the box is off. Allowed: the box is on, also after reopening the popup | Not run |
+| TC-12 | Mute | Mute an extension in its row, reopen the popup | The button says "Unmute alerts" | Not run |
 
 ## Edge Cases
 - Zero extensions installed: list shows friendly empty state.

@@ -16,6 +16,12 @@
     <h1>SafeExtensions</h1>
     <button id="all-off" type="button" class="plain-button">Turn all off</button>
     <button id="scan-now" type="button" class="scan-button">Scan</button>
+    <button id="alerts-btn" type="button" class="bell-button" aria-label="Alerts">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0m6 0H9" />
+      </svg>
+      <span id="alerts-count" class="bell-count" hidden></span>
+    </button>
   </header>
 
   <!-- Counts, filter and sort -->
@@ -66,6 +72,28 @@
           Close
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Alerts -->
+  <div id="alerts-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="alerts-title">
+    <div class="modal-content">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="alerts-title" class="text-lg">Alerts</h2>
+        <button type="button" data-close-alerts class="modal-close-btn" aria-label="Close alerts">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p id="alerts-empty" class="text-sm text-slate-600">No alerts. You'll see one here when an update gives an extension more access.</p>
+      <ul id="alerts-list" class="alert-list"></ul>
+      <fieldset class="channels">
+        <legend>Notify me by</legend>
+        <label><input type="checkbox" checked disabled /> The bell in this window (always on)</label>
+        <label><input type="checkbox" id="channel-badge" /> A number on the toolbar icon</label>
+        <label><input type="checkbox" id="channel-desktop" /> A desktop notification</label>
+      </fieldset>
     </div>
   </div>
 

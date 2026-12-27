@@ -1,5 +1,6 @@
 import { scanExtensions } from './scanner.js';
 import { forgetRestore } from '../libs/disable-all.js';
+import { removeFromGroups } from '../libs/groups.js';
 
 // Initial scan on install
 chrome.runtime.onInstalled.addListener(async () => {
@@ -66,5 +67,6 @@ chrome.management.onInstalled.addListener(async (_info) => {
 
 chrome.management.onUninstalled.addListener(async (id) => {
   await forgetRestore(id);
+  await removeFromGroups(id);
   debounceScanAndNotify('onUninstalled');
 });

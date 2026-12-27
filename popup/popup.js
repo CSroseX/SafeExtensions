@@ -4,6 +4,7 @@ import {
 } from '../libs/alerts.js';
 import { generateCSV } from '../libs/csv.js';
 import { disableAll, getRestorable, restoreAll } from '../libs/disable-all.js';
+import { matchesName } from '../libs/search.js';
 
 import { renderAlert, renderHistory } from './components/change-list.js';
 import { getExtensionCard } from './components/extension-card.js';
@@ -26,19 +27,28 @@ let tourCutout = null;
 let toastTimeout;
 let currentFilter = 'all'; // 'all' | 'active' | 'disabled' | 'all-sites'
 let currentSort = 'access'; // 'access' | 'name'
+let searchText = '';
 let expandedId = null;
 let restorable = [];
 let allExtensions = [];
 let changes = [];
 let mutedIds = new Set();
+let scanState = 'scanning'; // 'scanning' | 'done' | 'failed', for the scan on open
+let switching = 0; // Changes to extensions still in progress
 
 document.addEventListener('DOMContentLoaded', async () => {
   attachListeners();
   attachDelegatedActions();
 
-  const scanned = await rescan();
+  // Show the saved list first: a scan takes time
   await loadAndDisplay();
-  if (!scanned) showToast('Couldn\'t scan. Showing the last saved results.', 'error');
+  const scanned = await rescan();
+  scanState = scanned ? 'done' : 'failed';
+  await loadAndDisplay();
+  if (!scanned) {
+    const saved = allExtensions.length > 0 ? ' Showing the last saved results.' : '';
+    showToast(`Couldn't scan.${saved}`, 'error');
+  }
   initializeOnboardingTour();
 });
 
@@ -61,12 +71,29 @@ async function rescan() {
 }
 
 async function loadAndDisplay() {
-  [allExtensions, restorable, changes, mutedIds] = await Promise.all([
+  const loaded = await Promise.all([
     getAllScans(), getRestorable(), getChanges(), getMutedIds()
   ]);
+  // These results may be from before the change, which would flip its switch
+  // back for a moment. The list is loaded again once the change is done.
+  if (switching > 0) return;
+
+  [allExtensions, restorable, changes, mutedIds] = loaded;
   updateAllOffButton();
   updateBell();
   applyFilterAndSort();
+}
+
+// Runs a change to extensions, then shows the result
+async function changeExtensions(action) {
+  switching++;
+  try {
+    await action();
+    await rescan();
+  } finally {
+    switching--;
+  }
+  await loadAndDisplay();
 }
 
 function updateAllOffButton() {
@@ -149,10 +176,12 @@ async function changeDesktopChannel(checkbox) {
   }
 }
 
-function updateFilterButtons() {
+const searchExtensions = () => allExtensions.filter(ext => matchesName(ext.name, searchText));
+
+function updateFilterButtons(found) {
   document.querySelectorAll('[data-filter]').forEach((button) => {
     const { filter } = button.dataset;
-    button.querySelector('.filter-count').textContent = filterExtensions(allExtensions, filter).length;
+    button.querySelector('.filter-count').textContent = filterExtensions(found, filter).length;
     button.setAttribute('aria-pressed', String(filter === currentFilter));
   });
 }
@@ -197,8 +226,15 @@ function sortExtensions(extensions, sortBy) {
 }
 
 function applyFilterAndSort() {
-  updateFilterButtons();
-  renderExtensions(sortExtensions(filterExtensions(allExtensions, currentFilter), currentSort));
+  const found = searchExtensions();
+  updateFilterButtons(found);
+  renderExtensions(sortExtensions(filterExtensions(found, currentFilter), currentSort));
+}
+
+function search(text) {
+  searchText = text;
+  applyFilterAndSort();
+  document.getElementById('extensions-list').scrollTop = 0;
 }
 
 // Modal control functions (declared early for event listeners)
@@ -229,6 +265,7 @@ function attachListeners() {
   scanButton.addEventListener('click', async () => {
     scanButton.disabled = true;
     const scanned = await rescan();
+    scanState = scanned ? 'done' : 'failed';
     await loadAndDisplay();
     scanButton.disabled = false;
     if (scanned) showToast('Scan complete', 'success');
@@ -255,6 +292,9 @@ function attachListeners() {
     });
   });
 
+  const searchBox = document.getElementById('search');
+  searchBox.addEventListener('input', () => search(searchBox.value));
+
   const sortSelect = document.getElementById('sort-select');
   sortSelect.value = currentSort;
   sortSelect.addEventListener('change', () => {
@@ -262,9 +302,16 @@ function attachListeners() {
     applyFilterAndSort();
   });
 
-  // Escape closes an open window instead of the whole popup
+  // Escape closes an open window or clears the search, instead of closing the popup
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !document.querySelector('.modal-overlay.show')) return;
+    if (event.key !== 'Escape') return;
+    if (!document.querySelector('.modal-overlay.show')) {
+      if (event.target !== searchBox || !searchBox.value) return;
+      event.preventDefault();
+      searchBox.value = '';
+      search('');
+      return;
+    }
     event.preventDefault();
     window.closeDetailsModal();
     closeDisclaimerModal();
@@ -347,6 +394,24 @@ function attachDelegatedActions() {
   });
 }
 
+function getEmptyMessage() {
+  // SafeExtensions lists itself, so an empty list means no scan is saved yet
+  if (allExtensions.length === 0) {
+    return scanState === 'failed' ? 'Couldn\'t scan. Click Scan to try again.' : 'Scanning…';
+  }
+  if (searchText.trim()) {
+    return searchExtensions().length > 0
+      ? 'No match in this list. Try All.'
+      : `No extensions match "${searchText.trim()}"`;
+  }
+  const messages = {
+    active: 'No extensions are on',
+    disabled: 'No extensions are off',
+    'all-sites': 'No extensions can access all sites'
+  };
+  return messages[currentFilter];
+}
+
 function renderExtensions(results) {
   const container = document.getElementById('extensions-list');
   const emptyState = document.getElementById('empty-state');
@@ -355,13 +420,7 @@ function renderExtensions(results) {
   emptyState.style.display = results.length > 0 ? 'none' : 'flex';
 
   if (results.length === 0) {
-    const messages = {
-      all: 'No extensions installed',
-      active: 'No extensions are on',
-      disabled: 'No extensions are off',
-      'all-sites': 'No extensions can access all sites'
-    };
-    emptyState.textContent = messages[currentFilter];
+    emptyState.textContent = getEmptyMessage();
   }
 
   // Rendering replaces every row, so keep the user's place
@@ -566,37 +625,36 @@ async function toggleAll() {
   const button = document.getElementById('all-off');
   button.disabled = true;
 
-  const restoring = restorable.length > 0;
-  const { changed, failed, locked = [] } = restoring ? await restoreAll() : await disableAll();
+  await changeExtensions(async () => {
+    const restoring = restorable.length > 0;
+    const { changed, failed, locked = [] } = restoring ? await restoreAll() : await disableAll();
 
-  let message = `${countExtensions(changed)} turned ${restoring ? 'back on' : 'off'}.`;
-  if (locked.length > 0) message += ` Locked by your administrator: ${names(locked)}.`;
-  if (failed.length > 0) message += ` Couldn't change: ${names(failed)}.`;
-  if (!restoring && changed > 0) message += await takeOffNotice();
-  showToast(message, failed.length > 0 ? 'error' : 'info', 5000);
-
-  await rescan();
-  await loadAndDisplay();
+    let message = `${countExtensions(changed)} turned ${restoring ? 'back on' : 'off'}.`;
+    if (locked.length > 0) message += ` Locked by your administrator: ${names(locked)}.`;
+    if (failed.length > 0) message += ` Couldn't change: ${names(failed)}.`;
+    if (!restoring && changed > 0) message += await takeOffNotice();
+    showToast(message, failed.length > 0 ? 'error' : 'info', 5000);
+  });
 }
 
 // Never use confirm() or alert() here: Chrome draws them inside the popup,
 // where they don't fit and block every click.
 async function setExtensionEnabled(extensionId, enabled) {
-  try {
-    await chrome.management.setEnabled(extensionId, enabled);
-    const notice = enabled ? '' : await takeOffNotice();
-    if (notice) {
-      const name = allExtensions.find(ext => ext.extensionId === extensionId)?.name || 'This extension';
-      showToast(`${name} is off.${notice}`, 'info', 7000);
-    }
-  } catch (error) {
-    console.error('Switching failed:', error);
-    showToast(`Couldn't turn it ${enabled ? 'on' : 'off'}: ${error.message}`, 'error');
-  }
+  // The list can be redrawn before the change is saved, so remember it here.
+  // If Chrome refuses, loading the list again puts the switch back.
+  const extension = allExtensions.find(ext => ext.extensionId === extensionId);
+  if (extension) extension.enabled = enabled;
 
-  // Also puts the switch back if Chrome refused
-  await rescan();
-  await loadAndDisplay();
+  await changeExtensions(async () => {
+    try {
+      await chrome.management.setEnabled(extensionId, enabled);
+      const notice = enabled ? '' : await takeOffNotice();
+      if (notice) showToast(`${extension?.name || 'This extension'} is off.${notice}`, 'info', 7000);
+    } catch (error) {
+      console.error('Switching failed:', error);
+      showToast(`Couldn't turn it ${enabled ? 'on' : 'off'}: ${error.message}`, 'error');
+    }
+  });
 }
 
 // Chrome shows its own confirmation

@@ -456,6 +456,7 @@ body {
 }
 
 .top-bar,
+.search-bar,
 .filter-bar,
 .bottom-bar {
   display: flex;
@@ -504,6 +505,20 @@ body {
 .scan-button:hover { background: #1d4ed8; }
 .scan-button:disabled { opacity: 0.6; }
 
+.search-bar { height: 32px; }
+
+.search-bar input {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background: white;
+  color: #1e293b;
+  font: inherit;
+  font-size: 13px;
+}
+
 .filter-bar {
   height: 38px;
   gap: 4px;
@@ -541,6 +556,9 @@ body {
 
 #empty-state {
   flex: 1;
+  padding: 0 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
   align-items: center;
   justify-content: center;
   color: #64748b;

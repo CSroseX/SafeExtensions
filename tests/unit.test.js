@@ -9,6 +9,7 @@ import { getAllSitesWarning, getWarnings } from '../libs/chrome-api.js';
 import { generateCSV } from '../libs/csv.js';
 import { disableAll, forgetRestore, getRestorable, restoreAll } from '../libs/disable-all.js';
 import { isWithinDomain, parsePatternHost } from '../libs/domains.js';
+import { matchesName } from '../libs/search.js';
 import { describeChange } from '../libs/text.js';
 
 const readJSON = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf-8'));
@@ -164,6 +165,15 @@ test('if Chrome rejects the permission check, its warnings are shown as they are
   const ext = { id: 'x', permissions: [], hostPermissions: [] };
   const context = { ...await getWarnings(ext), allSitesWarning: await getAllSitesWarning() };
   assert.deepEqual(describeAccess(ext, context).facts.map(f => f.text), ['Chrome says: "Some warning"']);
+});
+
+test('search finds any part of a name', () => {
+  const found = [['Dark Reader', 'reader'], ['Dark Reader', '  DARK '], ['Dark Reader', 'k r'], ['ÉCLAIR', 'éclair'], ['C++ (beta)', '++ ('], ['अनुवाद सहायक', 'सहायक']];
+  for (const [name, query] of found) assert.ok(matchesName(name, query), `"${query}" in "${name}"`);
+
+  assert.ok(matchesName('Dark Reader', '   '), 'an empty search shows everything');
+  assert.ok(matchesName(undefined, ''));
+  for (const query of ['light', '.*', 'darkreader']) assert.ok(!matchesName('Dark Reader', query), query);
 });
 
 test('CSV export escapes quotes and formulas', () => {

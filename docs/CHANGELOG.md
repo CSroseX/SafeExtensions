@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Added
+- A search box finds extensions by name, together with the filters and sort
 - "Turn all off" switches off every other extension, and "Restore" switches the same ones back on, even after a browser restart
 - A bell shows an alert when an update gives an extension more access, or when its homepage moves to another site
 - Each extension has a history of what changed and when
@@ -9,7 +10,11 @@
 - Alerts can be muted for each extension
 - Changes made while Chrome was closed are found at the next start
 
+### Changed
+- The popup shows the saved list straight away, then scans and refreshes it
+
 ### Fixed
+- If the first scan fails, the popup says so instead of "No extensions installed"
 - Escape closes the details and disclaimer windows
 - The background worker no longer logs an error when the popup is closed
 - Saved results are kept if storage fills up

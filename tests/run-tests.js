@@ -1,6 +1,6 @@
 // Simple test runner for SafeExtensions
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 console.log('Running SafeExtensions tests...\n');
 
@@ -21,7 +21,7 @@ try {
 }
 
 // Test 2: Validate data files exist and parse
-const dataFiles = ['risk-patterns.json', 'safe-developers.json', 'tracker-domains.json'];
+const dataFiles = ['tracker-domains.json'];
 dataFiles.forEach(file => {
   try {
     const filePath = path.join('data', file);

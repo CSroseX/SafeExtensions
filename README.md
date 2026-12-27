@@ -7,25 +7,25 @@
 [![HTML/CSS](https://img.shields.io/badge/HTML-CSS-E34F26.svg?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
 
 
-SafeExtensions scans installed Chrome extensions locally to surface privacy risks. All analysis stays on-device with transparent, deterministic logic.
+SafeExtensions shows what your installed Chrome extensions can do, in plain language. All analysis stays on-device with transparent, deterministic logic.
 
 ## Quick Start
 1. Load unpacked: open chrome://extensions, enable Developer mode, choose this folder.
-2. Click the toolbar icon to run a scan and view scores.
-3. Disable or uninstall risky extensions directly from the popup.
+2. Click the toolbar icon to run a scan and see what each extension can do.
+3. Disable or uninstall extensions directly from the popup.
 
 ## Feature Overview
 | Feature | Description | Status |
 | --- | --- | --- |
 | Local scanning | Analyzes installed extensions without sending data out | ✅ |
-| Risk scoring | 0-10 score with severity badges | ✅ |
-| Permission and host review | Flags dangerous permissions and broad host access | ✅ |
-| Tracker checks | Detects known tracker domains | ✅ |
+| Plain facts | Says what each extension can do, such as "Can read and change data on all sites" | ✅ |
+| Full site access | Includes access through content scripts, which Chrome's extension list leaves out | ✅ |
+| Tracker checks | Shows access to known tracking and analytics domains | ✅ |
 | Actions | Disable or uninstall from the popup | ✅ |
 | CSV export | Download scan summaries | ✅ |
 | IndexedDB storage | Persists scan results locally | ✅ |
 | Onboarding tour | Guided first-run walkthrough in popup | ✅ |
-| Safety disclaimer | Built-in disclaimer modal for risk interpretation | ✅ |
+| Safety disclaimer | Built-in disclaimer modal on what the facts mean | ✅ |
 
 ## Manifest Permissions
 - `management`: read installed extension metadata for local analysis
@@ -33,7 +33,7 @@ SafeExtensions scans installed Chrome extensions locally to surface privacy risk
 
 ## Future Work
 - More fingerprinting and network heuristics
-- Automated tests for risk rules and UI
+- Automated tests for the UI
 - Store listing assets and release automation
 - Optional TypeScript and linting/formatting configs
 

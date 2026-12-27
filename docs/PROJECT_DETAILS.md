@@ -1,5 +1,7 @@
 # SafeExtensions - Complete Project Documentation
 
+> **This describes v1.1.0.** Version 1.2.0 replaces the scoring described here with plain facts. See [How SafeExtensions Describes Access](RISK_ANALYZER_DOCUMENTATION.md).
+
 ## Project Overview
 - **Name:** SafeExtensions
 - **Version:** 1.1.0

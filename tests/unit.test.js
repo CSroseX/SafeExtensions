@@ -1,0 +1,170 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+import { describeAccess } from '../background/access-facts.js';
+import { PERMISSION_FACTS } from '../background/constants.js';
+import { getAllSitesWarning, getWarnings } from '../libs/chrome-api.js';
+import { generateCSV } from '../libs/csv.js';
+import { isWithinDomain, parsePatternHost } from '../libs/domains.js';
+
+const readJSON = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf-8'));
+
+// Recorded from chrome.management in Chromium, so rules are tested on data in
+// the shape Chrome really returns.
+const { allSitesWarning, extensions } = readJSON('./test-data.json');
+const trackerDomains = readJSON('../data/tracker-domains.json').domains;
+
+function describe(name) {
+  const ext = extensions.find(e => e.name === name);
+  assert.ok(ext, `no recorded extension called "${name}"`);
+  return describeAccess(ext, { ...ext, allSitesWarning, trackerDomains });
+}
+const factIds = name => describe(name).facts.map(fact => fact.id);
+const factTexts = name => describe(name).facts.map(fact => fact.text);
+
+test('popular extensions show the expected facts', () => {
+  const expected = {
+    'AdBlock — block ads across the web': ['all-sites', 'webRequest', 'tabs', 'declarativeNetRequestWithHostAccess'],
+    'Adblock Plus - free ad blocker': ['all-sites', 'webRequest', 'tabs', 'declarativeNetRequestWithHostAccess'],
+    'Bitwarden Password Manager': ['all-sites', 'webRequest', 'tabs', 'clipboardRead', 'clipboardWrite'],
+    'ColorZilla': ['all-sites', 'tabs'],
+    'Dark Reader': ['all-sites'],
+    'Google Docs Offline': ['some-sites'],
+    'Google Translate': ['all-sites'],
+    'Grammarly: AI Writing Assistant and Grammar Checker App': ['all-sites', 'cookies', 'tabs'],
+    'Honey: Automated Coupons & Rewards': ['all-sites', 'cookies', 'webRequest'],
+    'Keepa - Amazon Price Tracker': ['some-sites', 'cookies', 'webRequest', 'declarativeNetRequestWithHostAccess'],
+    'LastPass: Free Password Manager': ['all-sites', 'cookies', 'webRequest', 'tabs', 'declarativeNetRequest'],
+    'Loom – Screen Recorder & Screen Capture': ['all-sites', 'cookies', 'webRequest', 'webNavigation', 'desktopCapture', 'tabCapture'],
+    'MetaMask': ['all-sites', 'cookies', 'webRequest'],
+    'Momentum': ['chrome-warning'],
+    'React Developer Tools': ['all-sites', 'tabs'],
+    'SafeExtensions': ['management'],
+    'Tampermonkey': ['all-sites', 'cookies', 'webRequest', 'userScripts', 'tabs', 'clipboardWrite', 'declarativeNetRequestWithHostAccess'],
+    'uBlock Origin Lite': ['all-sites', 'userScripts', 'declarativeNetRequest'],
+    'Volume Master': ['all-sites', 'tabs', 'tabCapture'],
+    'Wappalyzer - Technology profiler': ['all-sites', 'cookies', 'webRequest', 'tabs']
+  };
+  for (const [name, ids] of Object.entries(expected)) {
+    assert.deepEqual(factIds(name), ids, name);
+  }
+});
+
+test('R1: access through content scripts is found', () => {
+  assert.equal(describe('Google Translate').allSites, true);
+  assert.equal(describe('cs all + host').allSites, true);
+  assert.deepEqual(factTexts('cs one site'), ['Chrome says: "Read and change your data on www.youtube.com"']);
+  assert.equal(describe('cs four sites').facts.length, 1);
+});
+
+test('R2: results hold facts only, with no score or verdict', () => {
+  for (const { name } of extensions) {
+    const result = describe(name);
+    assert.deepEqual(Object.keys(result), ['allSites', 'facts']);
+    for (const fact of result.facts) {
+      assert.doesNotMatch(`${fact.text} ${fact.detail ?? ''}`, /\b(risk|risky|unsafe|dangerous|malicious|malware|steal)\b/i);
+    }
+  }
+});
+
+test('R3: every described permission produces its fact', () => {
+  for (const permission of Object.keys(PERMISSION_FACTS)) {
+    // Chrome only grants this one to extensions installed by policy
+    const texts = permission === 'webRequestBlocking'
+      ? describeAccess({ permissions: [permission] }).facts.map(fact => fact.text)
+      : factTexts(`perm ${permission}`);
+    assert.ok(texts.includes(PERMISSION_FACTS[permission].text), permission);
+  }
+});
+
+test('an extension without special access has no facts', () => {
+  for (const name of ['empty', 'perm storage', 'perm activeTab', 'perm notifications']) {
+    assert.deepEqual(factIds(name), [], name);
+  }
+});
+
+test('permissions we do not describe fall back to Chrome\'s warning', () => {
+  assert.deepEqual(factTexts('perm ttsEngine'), ['Chrome says: "Read all text spoken using synthesized speech"']);
+});
+
+test('R6: plain access to facebook.com or linkedin.com is not a tracker', () => {
+  for (const pattern of ['*://*.facebook.com/*', 'https://www.facebook.com/*', '*://*.linkedin.com/*', 'https://linkedin.com/*']) {
+    const { facts } = describeAccess({ hostPermissions: [pattern] }, { trackerDomains });
+    assert.ok(!facts.some(fact => fact.id === 'trackers'), pattern);
+  }
+  assert.ok(factIds('host tracker').includes('trackers'));
+});
+
+test('tracker list holds plain domains only, because Chrome drops paths', () => {
+  for (const domain of trackerDomains) assert.match(domain, /^[a-z0-9.-]+$/);
+});
+
+test('R7: account sites match whole domains', () => {
+  assert.ok(!factIds('host lookalike').includes('account-sites'));
+  assert.ok(factIds('host facebook star').includes('account-sites'));
+
+  const covers = pattern => describeAccess({ hostPermissions: [pattern] }).facts.some(fact => fact.id === 'account-sites');
+  assert.equal(covers('*://*.google.com/*'), true);
+  assert.equal(covers('https://google.com/*'), false);
+  assert.equal(covers('https://facebook.com.evil.example/*'), false);
+});
+
+test('R8: updates from the Chrome and Edge stores are not flagged', () => {
+  assert.deepEqual(factIds('update chrome'), []);
+  assert.deepEqual(factIds('update edge'), []);
+  // Its URL mentions clients2.google.com, but only as a parameter
+  assert.deepEqual(factIds('update other'), ['update-source', 'update-http']);
+});
+
+test('domain helpers', () => {
+  assert.equal(isWithinDomain('a.example.com', 'example.com'), true);
+  assert.equal(isWithinDomain('myexample.com', 'example.com'), false);
+  assert.deepEqual(parsePatternHost('*://*.example.com/*'), { host: 'example.com', includesSubdomains: true });
+  assert.deepEqual(parsePatternHost('http://localhost:8545/*'), { host: 'localhost', includesSubdomains: false });
+  for (const pattern of ['<all_urls>', 'file:///*', '*://*/*']) assert.equal(parsePatternHost(pattern), null);
+});
+
+test('warnings are compared in the browser\'s language', async (t) => {
+  const all = 'सभी वेबसाइटों पर आपका डेटा पढ़ और बदल सकेगा';
+  const youtube = 'www.youtube.com पर मौजूद आपका डेटा पढ़ और बदल सकता है';
+  const byId = { translate: [all], video: [youtube], declared: [all] };
+  globalThis.chrome = {
+    management: {
+      getPermissionWarningsById: async id => byId[id],
+      getPermissionWarningsByManifest: async json =>
+        JSON.parse(json).host_permissions.includes('<all_urls>') ? [all] : []
+    }
+  };
+  t.after(() => delete globalThis.chrome);
+
+  const context = async ext => ({ ...await getWarnings(ext), allSitesWarning: await getAllSitesWarning() });
+  const translate = { id: 'translate', permissions: ['storage'], hostPermissions: [] };
+  const video = { id: 'video', permissions: [], hostPermissions: [] };
+  const declared = { id: 'declared', permissions: [], hostPermissions: ['<all_urls>'] };
+
+  assert.equal(describeAccess(translate, await context(translate)).allSites, true);
+  assert.deepEqual(describeAccess(video, await context(video)).facts.map(f => f.text), [`Chrome says: "${youtube}"`]);
+  assert.deepEqual((await getWarnings(declared)).unexplainedWarnings, []);
+});
+
+test('if Chrome rejects the permission check, its warnings are shown as they are', async (t) => {
+  globalThis.chrome = {
+    management: {
+      getPermissionWarningsById: async () => ['Some warning'],
+      getPermissionWarningsByManifest: async () => { throw new Error('rejected'); }
+    }
+  };
+  t.mock.method(console, 'error', () => {});
+  t.after(() => delete globalThis.chrome);
+
+  const ext = { id: 'x', permissions: [], hostPermissions: [] };
+  const context = { ...await getWarnings(ext), allSitesWarning: await getAllSitesWarning() };
+  assert.deepEqual(describeAccess(ext, context).facts.map(f => f.text), ['Chrome says: "Some warning"']);
+});
+
+test('CSV export escapes quotes and formulas', () => {
+  const csv = generateCSV([{ name: '=HYPERLINK("x")', version: '1.0', enabled: true, allSites: false, facts: [{ text: 'A, b' }] }]);
+  assert.equal(csv.split('\n')[1], '"\'=HYPERLINK(""x"")","1.0","On","No","A, b"');
+  assert.doesNotMatch(csv, /score|grade/i);
+});

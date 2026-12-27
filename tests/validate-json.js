@@ -1,23 +1,21 @@
 // JSON validation script for CI
-const fs = require('fs');
-const glob = require('glob');
+import fs from 'node:fs';
 
-const patterns = ['manifest.json', 'data/*.json', 'tests/test-data.json'];
+const files = [
+  'manifest.json',
+  'tests/test-data.json',
+  ...fs.readdirSync('data').filter(name => name.endsWith('.json')).map(name => `data/${name}`)
+];
 let failed = false;
 
-patterns.forEach(pattern => {
-  const files = pattern.includes('*') ? glob.sync(pattern) : [pattern];
-  files.forEach(file => {
-    try {
-      if (fs.existsSync(file)) {
-        JSON.parse(fs.readFileSync(file, 'utf-8'));
-        console.log(`✓ ${file}`);
-      }
-    } catch (e) {
-      console.error(`✗ ${file}: ${e.message}`);
-      failed = true;
-    }
-  });
+files.forEach(file => {
+  try {
+    JSON.parse(fs.readFileSync(file, 'utf-8'));
+    console.log(`✓ ${file}`);
+  } catch (e) {
+    console.error(`✗ ${file}: ${e.message}`);
+    failed = true;
+  }
 });
 
 process.exit(failed ? 1 : 0);

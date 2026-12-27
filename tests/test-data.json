@@ -1,0 +1,988 @@
+{
+  "about": "What chrome.management returned in Chromium 156 for manifest-only copies of popular extensions and small probe extensions.",
+  "allSitesWarning": "Read and change all your data on all websites",
+  "extensions": [
+    {
+      "name": "AdBlock — block ads across the web",
+      "permissions": [
+        "alarms",
+        "contextMenus",
+        "declarativeNetRequestWithHostAccess",
+        "idle",
+        "notifications",
+        "scripting",
+        "storage",
+        "tabs",
+        "unlimitedStorage",
+        "webNavigation",
+        "webRequest"
+      ],
+      "hostPermissions": [
+        "<all_urls>"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites",
+        "Display notifications"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Adblock Plus - free ad blocker",
+      "permissions": [
+        "alarms",
+        "contextMenus",
+        "declarativeNetRequestWithHostAccess",
+        "notifications",
+        "scripting",
+        "storage",
+        "tabs",
+        "unlimitedStorage",
+        "webNavigation",
+        "webRequest"
+      ],
+      "hostPermissions": [
+        "<all_urls>"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites",
+        "Display notifications"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Bitwarden Password Manager",
+      "permissions": [
+        "activeTab",
+        "alarms",
+        "clipboardRead",
+        "clipboardWrite",
+        "contextMenus",
+        "idle",
+        "notifications",
+        "offscreen",
+        "scripting",
+        "sidePanel",
+        "storage",
+        "tabs",
+        "unlimitedStorage",
+        "webNavigation",
+        "webRequest",
+        "webRequestAuthProvider"
+      ],
+      "hostPermissions": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites",
+        "Display notifications",
+        "Read and modify data you copy and paste"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "ColorZilla",
+      "permissions": [
+        "offscreen",
+        "scripting",
+        "storage",
+        "tabs"
+      ],
+      "hostPermissions": [
+        "<all_urls>"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Dark Reader",
+      "permissions": [
+        "alarms",
+        "fontSettings",
+        "scripting",
+        "storage"
+      ],
+      "hostPermissions": [
+        "*://*/*"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Google Docs Offline",
+      "permissions": [
+        "alarms",
+        "offscreen",
+        "storage",
+        "unlimitedStorage"
+      ],
+      "hostPermissions": [
+        "https://docs.google.com/*",
+        "https://drive.google.com/*"
+      ],
+      "warnings": [
+        "Read and change your data on docs.google.com and drive.google.com"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Google Translate",
+      "permissions": [
+        "activeTab",
+        "contextMenus",
+        "offscreen",
+        "scripting",
+        "storage"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "name": "Grammarly: AI Writing Assistant and Grammar Checker App",
+      "permissions": [
+        "cookies",
+        "identity",
+        "notifications",
+        "offscreen",
+        "scripting",
+        "sidePanel",
+        "storage",
+        "tabs"
+      ],
+      "hostPermissions": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites",
+        "Display notifications"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Honey: Automated Coupons & Rewards",
+      "permissions": [
+        "alarms",
+        "cookies",
+        "offscreen",
+        "scripting",
+        "storage",
+        "unlimitedStorage",
+        "webRequest"
+      ],
+      "hostPermissions": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Keepa - Amazon Price Tracker",
+      "permissions": [
+        "alarms",
+        "contextMenus",
+        "cookies",
+        "declarativeNetRequestWithHostAccess",
+        "offscreen",
+        "storage",
+        "webRequest"
+      ],
+      "hostPermissions": [
+        "*://*.amazon.ca/*",
+        "*://*.amazon.co.jp/*",
+        "*://*.amazon.co.uk/*",
+        "*://*.amazon.com.au/*",
+        "*://*.amazon.com.br/*",
+        "*://*.amazon.com.mx/*",
+        "*://*.amazon.com/*",
+        "*://*.amazon.de/*",
+        "*://*.amazon.es/*",
+        "*://*.amazon.fr/*",
+        "*://*.amazon.in/*",
+        "*://*.amazon.it/*",
+        "*://*.amazon.nl/*",
+        "*://*.amzn.com/*",
+        "*://*.keepa.com/*"
+      ],
+      "warnings": [
+        "Read and change your data on all amazon.com sites, all amzn.com sites, and all keepa.com sites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "LastPass: Free Password Manager",
+      "permissions": [
+        "alarms",
+        "contextMenus",
+        "cookies",
+        "declarativeNetRequest",
+        "notifications",
+        "offscreen",
+        "scripting",
+        "storage",
+        "tabs",
+        "unlimitedStorage",
+        "webNavigation",
+        "webRequest",
+        "webRequestAuthProvider"
+      ],
+      "hostPermissions": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites",
+        "Display notifications"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Loom – Screen Recorder & Screen Capture",
+      "permissions": [
+        "activeTab",
+        "alarms",
+        "contextMenus",
+        "cookies",
+        "desktopCapture",
+        "offscreen",
+        "scripting",
+        "storage",
+        "system.cpu",
+        "system.display",
+        "system.memory",
+        "tabCapture",
+        "webNavigation",
+        "webRequest"
+      ],
+      "hostPermissions": [
+        "*://.loom.com/*",
+        "<all_urls>"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites",
+        "Capture content of your screen"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "MetaMask",
+      "permissions": [
+        "activeTab",
+        "alarms",
+        "cookies",
+        "identity",
+        "notifications",
+        "offscreen",
+        "scripting",
+        "sidePanel",
+        "storage",
+        "unlimitedStorage",
+        "webRequest"
+      ],
+      "hostPermissions": [
+        "file:///*",
+        "http://*/*",
+        "http://localhost:8545/*",
+        "https://*/*",
+        "ws://*/*",
+        "wss://*/*"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites",
+        "Display notifications"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Momentum",
+      "permissions": [
+        "idle",
+        "offscreen",
+        "unlimitedStorage"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change your data on all momentumdash.com sites"
+      ],
+      "unexplainedWarnings": [
+        "Read and change your data on all momentumdash.com sites"
+      ]
+    },
+    {
+      "name": "React Developer Tools",
+      "permissions": [
+        "scripting",
+        "storage",
+        "tabs"
+      ],
+      "hostPermissions": [
+        "<all_urls>"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "SafeExtensions",
+      "permissions": [
+        "management",
+        "storage"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Manage your apps, extensions, and themes"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Tampermonkey",
+      "permissions": [
+        "alarms",
+        "clipboardWrite",
+        "contextMenus",
+        "cookies",
+        "declarativeNetRequestWithHostAccess",
+        "idle",
+        "notifications",
+        "offscreen",
+        "scripting",
+        "storage",
+        "tabs",
+        "unlimitedStorage",
+        "userScripts",
+        "webNavigation",
+        "webRequest"
+      ],
+      "hostPermissions": [
+        "<all_urls>"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites",
+        "Display notifications",
+        "Modify data you copy and paste"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Volume Master",
+      "permissions": [
+        "activeTab",
+        "offscreen",
+        "storage",
+        "tabCapture",
+        "tabs"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "Wappalyzer - Technology profiler",
+      "permissions": [
+        "cookies",
+        "storage",
+        "tabs",
+        "webRequest"
+      ],
+      "hostPermissions": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "cs all + host",
+      "permissions": [],
+      "hostPermissions": [
+        "https://mail.google.com/*"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "name": "cs four sites",
+      "permissions": [],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change your data on a number of websites"
+      ],
+      "unexplainedWarnings": [
+        "Read and change your data on a number of websites"
+      ]
+    },
+    {
+      "name": "cs one site",
+      "permissions": [],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change your data on www.youtube.com"
+      ],
+      "unexplainedWarnings": [
+        "Read and change your data on www.youtube.com"
+      ]
+    },
+    {
+      "name": "cs site + host",
+      "permissions": [],
+      "hostPermissions": [
+        "https://mail.google.com/*"
+      ],
+      "warnings": [
+        "Read and change your data on mail.google.com and www.youtube.com"
+      ],
+      "unexplainedWarnings": [
+        "Read and change your data on mail.google.com and www.youtube.com"
+      ]
+    },
+    {
+      "name": "empty",
+      "permissions": [],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "host facebook path",
+      "permissions": [],
+      "hostPermissions": [
+        "https://www.facebook.com/*"
+      ],
+      "warnings": [
+        "Read and change your data on www.facebook.com"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "host facebook star",
+      "permissions": [],
+      "hostPermissions": [
+        "*://*.facebook.com/*"
+      ],
+      "warnings": [
+        "Read and change your data on all facebook.com sites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "host https all",
+      "permissions": [],
+      "hostPermissions": [
+        "https://*/*"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "host lookalike",
+      "permissions": [],
+      "hostPermissions": [
+        "https://myfacebook.com/*"
+      ],
+      "warnings": [
+        "Read and change your data on myfacebook.com"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "host tld",
+      "permissions": [],
+      "hostPermissions": [
+        "*://*.com/*"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "host tracker",
+      "permissions": [],
+      "hostPermissions": [
+        "*://*.google-analytics.com/*",
+        "https://stats.hotjar.com/*"
+      ],
+      "warnings": [
+        "Read and change your data on all google-analytics.com sites and stats.hotjar.com"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm activeTab",
+      "permissions": [
+        "activeTab"
+      ],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm bookmarks",
+      "permissions": [
+        "bookmarks"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change your bookmarks"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm browsingData",
+      "permissions": [
+        "browsingData"
+      ],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm clipboardRead",
+      "permissions": [
+        "clipboardRead"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read data you copy and paste"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm clipboardWrite",
+      "permissions": [
+        "clipboardWrite"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Modify data you copy and paste"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm contentSettings",
+      "permissions": [
+        "contentSettings"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Change and grant access to features such as geolocation, microphone, camera, cookies, etc., for all your websites and extensions, including this extension."
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm cookies",
+      "permissions": [
+        "cookies"
+      ],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm debugger",
+      "permissions": [
+        "debugger"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Access the page debugger backend",
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm declarativeNetRequest",
+      "permissions": [
+        "declarativeNetRequest"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Block content on any page"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm declarativeNetRequestFeedback",
+      "permissions": [
+        "declarativeNetRequestFeedback"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read your browsing history"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm declarativeNetRequestWithHostAccess",
+      "permissions": [
+        "declarativeNetRequestWithHostAccess"
+      ],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm desktopCapture",
+      "permissions": [
+        "desktopCapture"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Capture content of your screen"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm downloads",
+      "permissions": [
+        "downloads"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Manage your downloads"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm favicon",
+      "permissions": [
+        "favicon"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read the icons of the websites you visit"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm geolocation",
+      "permissions": [
+        "geolocation"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Detect your physical location"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm history",
+      "permissions": [
+        "history"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change your browsing history on all your signed-in devices"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm identity",
+      "permissions": [
+        "identity"
+      ],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm identity.email",
+      "permissions": [
+        "identity.email"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Know your email address"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm management",
+      "permissions": [
+        "management"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Manage your apps, extensions, and themes"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm nativeMessaging",
+      "permissions": [
+        "nativeMessaging"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Communicate with cooperating native applications"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm notifications",
+      "permissions": [
+        "notifications"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Display notifications"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm pageCapture",
+      "permissions": [
+        "pageCapture"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm privacy",
+      "permissions": [
+        "privacy"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Change your privacy-related settings"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm proxy",
+      "permissions": [
+        "proxy"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm readingList",
+      "permissions": [
+        "readingList"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change entries in the reading list"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm scripting",
+      "permissions": [
+        "scripting"
+      ],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm sessions",
+      "permissions": [
+        "sessions"
+      ],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm storage",
+      "permissions": [
+        "storage"
+      ],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm system.storage",
+      "permissions": [
+        "system.storage"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Identify and eject storage devices"
+      ],
+      "unexplainedWarnings": [
+        "Identify and eject storage devices"
+      ]
+    },
+    {
+      "name": "perm tabCapture",
+      "permissions": [
+        "tabCapture"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm tabGroups",
+      "permissions": [
+        "tabGroups"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "View and manage your tab groups"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm tabs",
+      "permissions": [
+        "tabs"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read your browsing history"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm topSites",
+      "permissions": [
+        "topSites"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read a list of your most frequently visited websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm ttsEngine",
+      "permissions": [
+        "ttsEngine"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read all text spoken using synthesized speech"
+      ],
+      "unexplainedWarnings": [
+        "Read all text spoken using synthesized speech"
+      ]
+    },
+    {
+      "name": "perm userScripts",
+      "permissions": [
+        "userScripts"
+      ],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm webAuthenticationProxy",
+      "permissions": [
+        "webAuthenticationProxy"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm webNavigation",
+      "permissions": [
+        "webNavigation"
+      ],
+      "hostPermissions": [],
+      "warnings": [
+        "Read your browsing history"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm webRequest",
+      "permissions": [
+        "webRequest"
+      ],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "perm webRequestBlocking",
+      "permissions": [],
+      "hostPermissions": [],
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "uBlock Origin Lite",
+      "permissions": [
+        "activeTab",
+        "alarms",
+        "declarativeNetRequest",
+        "offscreen",
+        "scripting",
+        "storage",
+        "unlimitedStorage",
+        "userScripts"
+      ],
+      "hostPermissions": [
+        "<all_urls>"
+      ],
+      "warnings": [
+        "Read and change all your data on all websites"
+      ],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "update chrome",
+      "permissions": [],
+      "hostPermissions": [],
+      "updateUrl": "https://clients2.google.com/service/update2/crx",
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "update edge",
+      "permissions": [],
+      "hostPermissions": [],
+      "updateUrl": "https://edge.microsoft.com/extensionwebstorebase/v1/crx",
+      "warnings": [],
+      "unexplainedWarnings": []
+    },
+    {
+      "name": "update other",
+      "permissions": [],
+      "hostPermissions": [],
+      "updateUrl": "http://updates.example.com/u.xml?x=clients2.google.com",
+      "warnings": [],
+      "unexplainedWarnings": []
+    }
+  ]
+}

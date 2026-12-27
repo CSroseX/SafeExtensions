@@ -7,20 +7,19 @@
 
 ## How to Use
 1. Click extension icon in toolbar
-2. View privacy scores for all extensions
+2. See what each extension can do
 3. Click "View Details" for more info
-4. Click "Disable" for risky extensions
+4. Use the switch to turn off extensions you don't need
 
-## Understanding Scores
-- 9-10 (A+/A): Safe to use
-- 7-8 (A): Low risk
-- 5-6 (B): Moderate caution
-- 3-4 (C): High risk
-- 0-2 (D/F): Dangerous - disable immediately
+## Understanding the Facts
+- Each line says what an extension **can** do, not what it does.
+- "Can read and change data on all sites" is normal for ad blockers, password managers and similar tools.
+- Ask yourself whether the access fits the extension's purpose. A calculator that can access all sites deserves a closer look.
+- "Chrome says" lines are Chrome's own wording, shown when we have no simpler description.
 
 ## FAQ
-**Q: Why is my favorite extension flagged?**
-A: We flag risky permissions, not malicious intent. Some legitimate extensions need broad permissions to function.
+**Q: Does broad access mean an extension is bad?**
+A: No. Many extensions need it to work. SafeExtensions can't tell whether an extension is malicious.
 
 **Q: Can I whitelist extensions?**
 A: Coming in v2.0!

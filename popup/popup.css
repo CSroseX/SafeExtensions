@@ -410,7 +410,7 @@ h6 { font-size: 12px; }
 /* ==================== TOAST ==================== */
 .toast {
   position: fixed;
-  top: 12px;
+  bottom: 40px;
   right: 12px;
   max-width: 320px;
   padding: 10px 14px;
@@ -421,7 +421,7 @@ h6 { font-size: 12px; }
   font-size: 13px;
   font-weight: 600;
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(6px);
   pointer-events: none;
   transition: opacity 150ms ease-out, transform 150ms ease-out;
   z-index: 60;
@@ -485,6 +485,21 @@ body {
   font-weight: 500;
   cursor: pointer;
 }
+
+.plain-button {
+  padding: 3px 10px;
+  background: white;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.plain-button:hover { background: #f8fafc; }
+.plain-button:disabled { opacity: 0.6; cursor: default; }
 
 .scan-button:hover { background: #1d4ed8; }
 .scan-button:disabled { opacity: 0.6; }

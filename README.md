@@ -22,6 +22,7 @@ SafeExtensions shows what your installed Chrome extensions can do, in plain lang
 | Full site access | Includes access through content scripts, which Chrome's extension list leaves out | ✅ |
 | Tracker checks | Shows access to known tracking and analytics domains | ✅ |
 | Actions | Disable or uninstall from the popup | ✅ |
+| Turn all off | Switch off every other extension, then restore the same ones | ✅ |
 | CSV export | Download scan summaries | ✅ |
 | IndexedDB storage | Persists scan results locally | ✅ |
 | Onboarding tour | Guided first-run walkthrough in popup | ✅ |

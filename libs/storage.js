@@ -2,12 +2,6 @@ const DB_NAME = 'privacy_guardian_db';
 const STORE_NAME = 'scans';
 const DB_VERSION = 1;
 
-function isQuotaError(error) {
-  const name = error?.name || '';
-  const message = String(error?.message || '').toLowerCase();
-  return name === 'QuotaExceededError' || message.includes('quota');
-}
-
 function putScan(db, scan) {
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readwrite');
@@ -36,18 +30,9 @@ function openDB() {
   });
 }
 
+// If storage is full this rejects and keeps the previous record
 export async function saveScan(scan) {
-  const db = await openDB();
-
-  try {
-    await putScan(db, scan);
-    return;
-  } catch (error) {
-    if (!isQuotaError(error)) throw error;
-  }
-
-  await clearScans();
-  await putScan(db, scan);
+  await putScan(await openDB(), scan);
 }
 
 export async function getAllScans() {
@@ -59,22 +44,6 @@ export async function getAllScans() {
     const request = store.getAll();
     request.onsuccess = () => resolve(request.result || []);
     request.onerror = () => reject(request.error);
-  });
-}
-
-export async function clearScans() {
-  const db = await openDB();
-  
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    const request = store.clear();
-    
-    request.onsuccess = () => resolve();
-    request.onerror = () => reject(request.error);
-    
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
   });
 }
 

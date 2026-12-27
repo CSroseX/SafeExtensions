@@ -24,6 +24,8 @@
 | TC-06 | Uninstall risky | Click Uninstall on risky | Extension removed after Chrome confirmation | Not run |
 | TC-07 | View details | Click View details on each | Details modal opens with permissions/risks | Not run (modal missing in HTML) |
 | TC-08 | Export report | Click Export report | CSV download (feature missing) | Not run (not implemented) |
+| TC-09 | Turn all off | Note what is on, click Turn all off, restart Chrome, click Restore | The same extensions are on as before | Not run |
+| TC-10 | Escape key | Open View Details or Disclaimer in the real popup, press Escape | Only the window closes; the popup stays open | Not run |
 
 ## Edge Cases
 - Zero extensions installed: list shows friendly empty state.

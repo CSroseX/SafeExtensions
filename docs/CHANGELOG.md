@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+### Added
+- "Turn all off" switches off every other extension, and "Restore" switches the same ones back on, even after a browser restart
+
+### Fixed
+- Escape closes the details and disclaimer windows
+- The background worker no longer logs an error when the popup is closed
+- Saved results are kept if storage fills up
+- The privacy policy uses the right product name
+- Removed "Automatic daily rescans" from the 1.0.0 notes, because it never existed
+
 ## [1.2.0] - 2026-12-27
 ### Changed
 - Replaced the 0-10 score and grades with plain facts, such as "Can read and change data on all sites"
@@ -68,7 +79,6 @@
 - Privacy scoring (0-10 scale)
 - One-click disable/uninstall
 - Export reports (CSV)
-- Automatic daily rescans
 
 ### Security
 - 100% local processing

@@ -1,5 +1,6 @@
 import { getAllScans } from '../libs/storage.js';
 import { generateCSV } from '../libs/csv.js';
+import { disableAll, getRestorable, restoreAll } from '../libs/disable-all.js';
 
 import { getExtensionCard } from './components/extension-card.js';
 
@@ -22,6 +23,7 @@ let toastTimeout;
 let currentFilter = 'all'; // 'all' | 'active' | 'disabled' | 'all-sites'
 let currentSort = 'access'; // 'access' | 'name'
 let expandedId = null;
+let restorable = [];
 let allExtensions = [];
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -53,8 +55,19 @@ async function rescan() {
 }
 
 async function loadAndDisplay() {
-  allExtensions = await getAllScans();
+  [allExtensions, restorable] = await Promise.all([getAllScans(), getRestorable()]);
+  updateAllOffButton();
   applyFilterAndSort();
+}
+
+function updateAllOffButton() {
+  const button = document.getElementById('all-off');
+  const othersOn = allExtensions.some(ext => ext.enabled && ext.extensionId !== chrome.runtime.id);
+  button.textContent = restorable.length > 0 ? `Restore ${restorable.length}` : 'Turn all off';
+  button.title = restorable.length > 0
+    ? 'Turn back on what "Turn all off" switched off'
+    : 'Turn off every extension except this one. You can undo it.';
+  button.disabled = restorable.length === 0 && !othersOn;
 }
 
 function updateFilterButtons() {
@@ -143,6 +156,8 @@ function attachListeners() {
     else showToast('Scan failed', 'error');
   });
 
+  document.getElementById('all-off').addEventListener('click', toggleAll);
+
   document
     .getElementById('export-report')
     .addEventListener('click', exportReport);
@@ -159,6 +174,14 @@ function attachListeners() {
   sortSelect.addEventListener('change', () => {
     currentSort = sortSelect.value;
     applyFilterAndSort();
+  });
+
+  // Escape closes an open window instead of the whole popup
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !document.querySelector('.modal-overlay.show')) return;
+    event.preventDefault();
+    window.closeDetailsModal();
+    closeDisclaimerModal();
   });
 
   // Close modal buttons
@@ -424,14 +447,33 @@ window.viewDetails = async (extensionId) => {
 /* ---------- Global Actions ---------- */
 
 // Chrome labels extensions we switch off as "disabled by another extension", and
-// the API has no way to avoid it. Explain that once.
-async function explainChromeLabel(extensionId) {
+// the API has no way to avoid it. Returns an explanation the first time only.
+async function takeOffNotice() {
   const stored = await chrome.storage.local.get({ [OFF_NOTICE_KEY]: false });
-  if (stored[OFF_NOTICE_KEY]) return;
+  if (stored[OFF_NOTICE_KEY]) return '';
 
-  const name = allExtensions.find(ext => ext.extensionId === extensionId)?.name || 'This extension';
-  showToast(`${name} is off. Chrome will show it as "disabled by another extension". That's us.`, 'info', 7000);
   await chrome.storage.local.set({ [OFF_NOTICE_KEY]: true });
+  return ' Chrome will say "disabled by another extension". That\'s us.';
+}
+
+const countExtensions = n => `${n} extension${n === 1 ? '' : 's'}`;
+const names = extensions => extensions.map(ext => ext.name).join(', ');
+
+async function toggleAll() {
+  const button = document.getElementById('all-off');
+  button.disabled = true;
+
+  const restoring = restorable.length > 0;
+  const { changed, failed, locked = [] } = restoring ? await restoreAll() : await disableAll();
+
+  let message = `${countExtensions(changed)} turned ${restoring ? 'back on' : 'off'}.`;
+  if (locked.length > 0) message += ` Locked by your administrator: ${names(locked)}.`;
+  if (failed.length > 0) message += ` Couldn't change: ${names(failed)}.`;
+  if (!restoring && changed > 0) message += await takeOffNotice();
+  showToast(message, failed.length > 0 ? 'error' : 'info', 5000);
+
+  await rescan();
+  await loadAndDisplay();
 }
 
 // Never use confirm() or alert() here: Chrome draws them inside the popup,
@@ -439,7 +481,11 @@ async function explainChromeLabel(extensionId) {
 async function setExtensionEnabled(extensionId, enabled) {
   try {
     await chrome.management.setEnabled(extensionId, enabled);
-    if (!enabled) await explainChromeLabel(extensionId);
+    const notice = enabled ? '' : await takeOffNotice();
+    if (notice) {
+      const name = allExtensions.find(ext => ext.extensionId === extensionId)?.name || 'This extension';
+      showToast(`${name} is off.${notice}`, 'info', 7000);
+    }
   } catch (error) {
     console.error('Switching failed:', error);
     showToast(`Couldn't turn it ${enabled ? 'on' : 'off'}: ${error.message}`, 'error');

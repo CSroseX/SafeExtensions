@@ -9,6 +9,10 @@
     "storage"
   ],
 
+  "optional_permissions": [
+    "notifications"
+  ],
+
   "homepage_url": "https://safe-extensions.netlify.app/",
 
   "background": {

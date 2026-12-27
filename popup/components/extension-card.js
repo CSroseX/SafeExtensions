@@ -1,16 +1,11 @@
 import { renderToggle, renderUninstallButton } from './action-buttons.js';
+import { element, renderHistory, renderMuteButton } from './change-list.js';
 
 const MAX_CARD_FACTS = 3;
+const MAX_CARD_CHANGES = 3;
 const iconUrls = new Map();
 
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-export function getExtensionCard(ext, { expanded = false } = {}) {
+export function getExtensionCard(ext, { expanded = false, changes = [], muted = false } = {}) {
   const card = element('div', 'extension-card');
   card.classList.toggle('is-off', ext.enabled !== true);
 
@@ -44,8 +39,12 @@ export function getExtensionCard(ext, { expanded = false } = {}) {
   viewDetails.type = 'button';
 
   const actions = element('div', 'ext-actions');
-  actions.append(viewDetails, renderUninstallButton(ext.extensionId));
-  panel.append(renderFacts(ext.facts), actions);
+  actions.append(viewDetails, renderMuteButton(ext, muted), renderUninstallButton(ext.extensionId));
+  panel.append(renderFacts(ext.facts));
+  if (changes.length > 0) {
+    panel.append(element('p', 'history-title', 'What changed'), renderHistory(changes.slice(0, MAX_CARD_CHANGES)));
+  }
+  panel.append(actions);
 
   card.append(row, panel);
   return card;

@@ -1,7 +1,11 @@
-import { getAllScans } from '../libs/storage.js';
+import { getAllScans, getChanges, markChangesRead } from '../libs/storage.js';
+import {
+  getChannels, getMutedIds, setBadgeChannel, setDesktopChannel, setMuted, updateBadge
+} from '../libs/alerts.js';
 import { generateCSV } from '../libs/csv.js';
 import { disableAll, getRestorable, restoreAll } from '../libs/disable-all.js';
 
+import { renderAlert, renderHistory } from './components/change-list.js';
 import { getExtensionCard } from './components/extension-card.js';
 
 const TOUR_COMPLETED_KEY = 'tourCompleted';
@@ -25,6 +29,8 @@ let currentSort = 'access'; // 'access' | 'name'
 let expandedId = null;
 let restorable = [];
 let allExtensions = [];
+let changes = [];
+let mutedIds = new Set();
 
 document.addEventListener('DOMContentLoaded', async () => {
   attachListeners();
@@ -55,8 +61,11 @@ async function rescan() {
 }
 
 async function loadAndDisplay() {
-  [allExtensions, restorable] = await Promise.all([getAllScans(), getRestorable()]);
+  [allExtensions, restorable, changes, mutedIds] = await Promise.all([
+    getAllScans(), getRestorable(), getChanges(), getMutedIds()
+  ]);
   updateAllOffButton();
+  updateBell();
   applyFilterAndSort();
 }
 
@@ -68,6 +77,76 @@ function updateAllOffButton() {
     ? 'Turn back on what "Turn all off" switched off'
     : 'Turn off every extension except this one. You can undo it.';
   button.disabled = restorable.length === 0 && !othersOn;
+}
+
+const unreadAlerts = () => changes.filter(change => change.alert && !change.read);
+
+function updateBell() {
+  const unread = unreadAlerts().length;
+  const count = document.getElementById('alerts-count');
+  count.textContent = unread;
+  count.hidden = unread === 0;
+  document.getElementById('alerts-btn')
+    .setAttribute('aria-label', unread > 0 ? `Alerts, ${unread} unread` : 'Alerts');
+}
+
+function renderAlerts() {
+  const alerts = changes.filter(change => change.alert);
+  document.getElementById('alerts-empty').hidden = alerts.length > 0;
+  document.getElementById('alerts-list').replaceChildren(
+    ...alerts.map(alert => renderAlert(alert, mutedIds.has(alert.extensionId)))
+  );
+}
+
+async function openAlerts() {
+  renderAlerts();
+  const { badge, desktop } = await getChannels();
+  document.getElementById('channel-badge').checked = badge;
+  document.getElementById('channel-desktop').checked = desktop;
+
+  const modal = document.getElementById('alerts-modal');
+  modal.classList.add('show');
+  modal.querySelector('[data-close-alerts]').focus();
+
+  // The list keeps its "New" labels until it is opened again
+  const read = unreadAlerts();
+  if (read.length === 0) return;
+  await markChangesRead(read.map(alert => alert.id));
+  read.forEach((alert) => { alert.read = true; });
+  updateBell();
+  await updateBadge();
+}
+
+function closeAlerts() {
+  const modal = document.getElementById('alerts-modal');
+  if (!modal.classList.contains('show')) return;
+  modal.classList.remove('show');
+  document.getElementById('alerts-btn').focus();
+}
+
+async function toggleMute(extensionId, muted) {
+  await setMuted(extensionId, muted);
+  mutedIds = await getMutedIds();
+
+  // Only the buttons change, so focus and "New" labels stay
+  document.querySelectorAll(`.mute-btn[data-extension-id="${extensionId}"]`).forEach((button) => {
+    button.dataset.muted = String(muted);
+    button.textContent = muted ? 'Unmute alerts' : 'Mute alerts';
+    const name = allExtensions.find(ext => ext.extensionId === extensionId)?.name || '';
+    button.setAttribute('aria-label', `${button.textContent} for ${name}`);
+  });
+}
+
+async function changeDesktopChannel(checkbox) {
+  try {
+    const on = await setDesktopChannel(checkbox.checked);
+    if (checkbox.checked && !on) showToast('Permission wasn\'t given, so this stays off.', 'info', 4000);
+    checkbox.checked = on;
+  } catch (error) {
+    console.error('Changing desktop notifications failed:', error);
+    checkbox.checked = (await getChannels()).desktop;
+    showToast(`Couldn't change it: ${error.message}`, 'error');
+  }
 }
 
 function updateFilterButtons() {
@@ -158,6 +237,13 @@ function attachListeners() {
 
   document.getElementById('all-off').addEventListener('click', toggleAll);
 
+  document.getElementById('alerts-btn').addEventListener('click', openAlerts);
+  document.getElementById('channel-badge').addEventListener('change', event => setBadgeChannel(event.target.checked));
+  document.getElementById('channel-desktop').addEventListener('change', event => changeDesktopChannel(event.target));
+  document.getElementById('alerts-modal').addEventListener('click', (event) => {
+    if (event.target.id === 'alerts-modal' || event.target.closest('[data-close-alerts]')) closeAlerts();
+  });
+
   document
     .getElementById('export-report')
     .addEventListener('click', exportReport);
@@ -182,6 +268,7 @@ function attachListeners() {
     event.preventDefault();
     window.closeDetailsModal();
     closeDisclaimerModal();
+    closeAlerts();
   });
 
   // Close modal buttons
@@ -233,6 +320,11 @@ function attachDelegatedActions() {
       return;
     }
 
+    if (target.classList.contains('mute-btn')) {
+      await toggleMute(extensionId, target.dataset.muted !== 'true');
+      return;
+    }
+
     if (target.classList.contains('uninstall-btn')) {
       await window.uninstallExtension(extensionId);
       return;
@@ -276,7 +368,11 @@ function renderExtensions(results) {
   const focusedId = document.activeElement?.id;
   const { scrollTop } = container;
   container.replaceChildren(...results.map(ext =>
-    getExtensionCard(ext, { expanded: ext.extensionId === expandedId })
+    getExtensionCard(ext, {
+      expanded: ext.extensionId === expandedId,
+      changes: changes.filter(change => change.extensionId === ext.extensionId),
+      muted: mutedIds.has(ext.extensionId)
+    })
   ));
   container.scrollTop = scrollTop;
   if (focusedId) document.getElementById(focusedId)?.focus({ preventScroll: true });
@@ -393,6 +489,13 @@ window.viewDetails = async (extensionId) => {
       warningSection.appendChild(createElement('p', 'text-sm text-slate-600', warning));
     });
     root.appendChild(warningSection);
+  }
+
+  const history = changes.filter(change => change.extensionId === extensionId);
+  if (history.length > 0) {
+    const historySection = createModalSection('What changed');
+    historySection.appendChild(renderHistory(history));
+    root.appendChild(historySection);
   }
 
   const versionSection = createModalSection('Version');

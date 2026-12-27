@@ -3,6 +3,11 @@
 ## [Unreleased]
 ### Added
 - "Turn all off" switches off every other extension, and "Restore" switches the same ones back on, even after a browser restart
+- A bell shows an alert when an update gives an extension more access, or when its homepage moves to another site
+- Each extension has a history of what changed and when
+- Alerts can also show as a number on the toolbar icon (on by default) or a desktop notification (off by default)
+- Alerts can be muted for each extension
+- Changes made while Chrome was closed are found at the next start
 
 ### Fixed
 - Escape closes the details and disclaimer windows

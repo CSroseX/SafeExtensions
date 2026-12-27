@@ -5,14 +5,7 @@ import {
   STORE_UPDATE_HOSTS
 } from './constants.js';
 import { isWithinDomain, parsePatternHost } from '../libs/domains.js';
-
-const MAX_NAMES = 3;
-
-function listNames(names) {
-  const shown = names.slice(0, MAX_NAMES).join(', ');
-  const hidden = names.length - MAX_NAMES;
-  return hidden > 0 ? `${shown} and ${hidden} more` : shown;
-}
+import { listNames } from '../libs/text.js';
 
 function siteFacts(hosts, trackerDomains) {
   if (hosts.length === 0) return [];

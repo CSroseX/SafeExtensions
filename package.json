@@ -7,7 +7,7 @@
   "scripts": {
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test": "node tests/run-tests.js && node --test tests/unit.test.js",
+    "test": "node tests/run-tests.js && node --test tests/unit.test.js tests/scanner.test.js",
     "validate": "node tests/validate-json.js"
   },
   "repository": {
@@ -23,7 +23,8 @@
   "author": "Chitransh Saxena <chitransh.saxena.contact@gmail.com>",
   "license": "MPL-2.0",
   "devDependencies": {
-    "eslint": "^8.57.0"
+    "eslint": "^8.57.0",
+    "fake-indexeddb": "^6.2.9"
   },
   "eslintConfig": {
     "env": {

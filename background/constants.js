@@ -102,8 +102,14 @@ export const PERMISSION_FACTS = {
 };
 
 // Chrome warns about these, but they reveal little. They are listed in the
-// details view through Chrome's own warnings instead of as facts.
-export const MINOR_PERMISSIONS = ['notifications', 'favicon', 'tabGroups', 'readingList'];
+// details view through Chrome's own warnings instead of as facts. The wording
+// is for the change history.
+export const MINOR_PERMISSIONS = {
+  notifications: 'Can show notifications',
+  favicon: 'Can read the icons of websites you visit',
+  tabGroups: 'Can view and manage your tab groups',
+  readingList: 'Can read and change your reading list'
+};
 
 // Sites where most people have a private account
 export const ACCOUNT_SITES = [
@@ -118,6 +124,13 @@ export const ACCOUNT_SITES = [
   'github.com',
   'paypal.com',
   'stripe.com'
+];
+
+// Homepages of extensions that don't set their own
+export const STORE_PAGE_HOSTS = [
+  'chromewebstore.google.com',
+  'chrome.google.com',
+  'microsoftedge.microsoft.com'
 ];
 
 // Hosts that the Chrome Web Store and Microsoft's Edge store update from

@@ -30,7 +30,7 @@ export async function getAllSitesWarning() {
 export async function getWarnings(ext) {
   const warnings = await chrome.management.getPermissionWarningsById(ext.id);
   const known = (ext.permissions || []).filter(permission =>
-    permission in PERMISSION_FACTS || MINOR_PERMISSIONS.includes(permission)
+    permission in PERMISSION_FACTS || permission in MINOR_PERMISSIONS
   );
   const explained = await warningsFor(known, ext.hostPermissions || []) || [];
 

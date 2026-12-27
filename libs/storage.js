@@ -1,18 +1,7 @@
 const DB_NAME = 'privacy_guardian_db';
-const STORE_NAME = 'scans';
-const DB_VERSION = 1;
-
-function putScan(db, scan) {
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    store.put(scan);
-
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-    tx.onabort = () => reject(tx.error || new Error('IndexedDB write aborted'));
-  });
-}
+const SCANS = 'scans';
+const CHANGES = 'changes';
+const DB_VERSION = 2;
 
 function openDB() {
   return new Promise((resolve, reject) => {
@@ -20,8 +9,12 @@ function openDB() {
 
     request.onupgradeneeded = () => {
       const db = request.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: 'extensionId' });
+      if (!db.objectStoreNames.contains(SCANS)) {
+        db.createObjectStore(SCANS, { keyPath: 'extensionId' });
+      }
+      if (!db.objectStoreNames.contains(CHANGES)) {
+        db.createObjectStore(CHANGES, { keyPath: 'id', autoIncrement: true })
+          .createIndex('extensionId', 'extensionId');
       }
     };
 
@@ -30,36 +23,62 @@ function openDB() {
   });
 }
 
-// If storage is full this rejects and keeps the previous record
-export async function saveScan(scan) {
-  await putScan(await openDB(), scan);
+// Runs `action` in one transaction: either all of its writes are saved or none
+async function transact(stores, mode, action) {
+  const db = await openDB();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(stores, mode);
+      const request = action(tx);
+      tx.oncomplete = () => resolve(request?.result);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('IndexedDB transaction aborted'));
+    });
+  } finally {
+    db.close();
+  }
 }
 
-export async function getAllScans() {
-  const db = await openDB();
-  const tx = db.transaction(STORE_NAME, 'readonly');
-  const store = tx.objectStore(STORE_NAME);
+// Calls `action` with a cursor for each record
+function eachRecord(source, range, action) {
+  source.openCursor(range).onsuccess = ({ target }) => {
+    if (!target.result) return;
+    action(target.result);
+    target.result.continue();
+  };
+}
 
-  return new Promise((resolve, reject) => {
-    const request = store.getAll();
-    request.onsuccess = () => resolve(request.result || []);
-    request.onerror = () => reject(request.error);
+// Saves a scan together with what changed since the last one, so a change is
+// never lost or recorded twice. If storage is full, both keep their old state.
+export async function saveScan(scan, change = null) {
+  await transact([SCANS, CHANGES], 'readwrite', (tx) => {
+    tx.objectStore(SCANS).put(scan);
+    if (change) tx.objectStore(CHANGES).add(change);
   });
 }
 
+export function getAllScans() {
+  return transact(SCANS, 'readonly', tx => tx.objectStore(SCANS).getAll());
+}
+
+// Also deletes the extension's history
 export async function deleteScan(extensionId) {
-  const db = await openDB();
-  
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    const request = store.delete(extensionId);
-    
-    request.onsuccess = () => resolve();
-    request.onerror = () => reject(request.error);
-    
-    // Wait for transaction to complete
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
+  await transact([SCANS, CHANGES], 'readwrite', (tx) => {
+    tx.objectStore(SCANS).delete(extensionId);
+    eachRecord(tx.objectStore(CHANGES).index('extensionId'), extensionId, cursor => cursor.delete());
+  });
+}
+
+// Newest first
+export async function getChanges() {
+  const changes = await transact(CHANGES, 'readonly', tx => tx.objectStore(CHANGES).getAll());
+  return changes.reverse();
+}
+
+export async function markChangesRead(ids) {
+  await transact(CHANGES, 'readwrite', (tx) => {
+    eachRecord(tx.objectStore(CHANGES), null, (cursor) => {
+      if (ids.includes(cursor.value.id)) cursor.update({ ...cursor.value, read: true });
+    });
   });
 }

@@ -9,6 +9,8 @@ All extension scans are performed locally on your device. No data is sent to ext
 ## Storage
 These are stored in your browser and never leave your device:
 - Scan results
+- A history of how each extension's version, name, homepage and access changed. It is deleted when you uninstall that extension
+- Your alert settings, and which extensions you muted
 - Which extensions "Turn all off" switched off, so they can be restored
 - Which introductory messages you have seen
 
@@ -16,6 +18,9 @@ These are stored in your browser and never leave your device:
 We request only these permissions:
 - management: To list your extensions, switch them on or off, and uninstall them when you ask
 - storage: To save your settings locally
+
+This one is optional. Chrome asks you only if you switch on desktop notifications, and we give it back when you switch them off:
+- notifications: To tell you when an extension gains access
 
 ## Contact
 Questions? Open an issue on GitHub: https://github.com/CSroseX/SafeExtensions/issues

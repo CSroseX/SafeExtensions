@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { describeAccess } from '../background/access-facts.js';
+import { compareRecords } from '../background/changes.js';
 import { PERMISSION_FACTS } from '../background/constants.js';
 import { getAllSitesWarning, getWarnings } from '../libs/chrome-api.js';
 import { generateCSV } from '../libs/csv.js';
 import { disableAll, forgetRestore, getRestorable, restoreAll } from '../libs/disable-all.js';
 import { isWithinDomain, parsePatternHost } from '../libs/domains.js';
+import { describeChange } from '../libs/text.js';
 
 const readJSON = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf-8'));
 
@@ -265,4 +267,94 @@ test('an extension switched on by hand is no longer restored', async (t) => {
 
   await restoreAll();
   assert.deepEqual(on(extensions), ['b']);
+});
+
+// Same shape as the records the scanner saves
+const record = changes => ({
+  extensionId: 'a', name: 'G2 Dummy', version: '1.0', enabled: true, disabledReason: null,
+  permissions: ['storage'], hostPermissions: [], homepageUrl: '', warnings: [], otherWarnings: [],
+  language: 'en-US', allSites: false, scannedAt: 1, ...changes
+});
+const EXAMPLE = 'Read and change your data on example.com';
+const v1 = record({ warnings: [EXAMPLE], otherWarnings: [EXAMPLE] });
+const v2 = { ...v1, version: '2.0', permissions: ['cookies', 'storage', 'webRequest'] };
+const v3 = {
+  ...v2, version: '3.0', enabled: false, disabledReason: 'permissions_increase',
+  allSites: true, warnings: [allSitesWarning], otherWarnings: []
+};
+
+test('the updates recorded in the G2 test give one clear alert each', () => {
+  const quiet = compareRecords(v1, v2);
+  assert.equal(quiet.alert, true);
+  assert.equal(describeChange(quiet), 'Updated from 1.0 to 2.0: it can now also read and change cookies on sites it can access, and see network requests on sites it can access.');
+
+  const blocked = compareRecords(v2, v3);
+  assert.equal(blocked.alert, true);
+  assert.equal(describeChange(blocked), 'Updated from 2.0 to 3.0: it can now also read and change data on all sites (before: example.com). Chrome switched it off until you approve.');
+});
+
+test('G5: no entry without a complete earlier record', () => {
+  assert.equal(compareRecords(undefined, v2), null);
+  const fromV1 = { extensionId: 'a', name: 'G2 Dummy', version: '1.0', permissions: [], hostPermissions: [], riskScore: 3 };
+  assert.equal(compareRecords(fromV1, v3), null);
+});
+
+test('version, name and lost access go to the history without an alert', () => {
+  assert.equal(compareRecords(v2, { ...v2, scannedAt: 2, enabled: false }), null);
+  for (const after of [
+    { ...v2, version: '2.1' },
+    { ...v2, version: '2.1', name: 'New name' },
+    { ...v2, version: '2.1', permissions: ['storage'] },
+    { ...v2, version: '2.1', warnings: [], otherWarnings: [] }
+  ]) {
+    assert.equal(compareRecords(v2, after).alert, false);
+  }
+  assert.equal(compareRecords(v3, { ...v2, version: '4.0' }).alert, false);
+  assert.equal(describeChange(compareRecords(v2, v1)), 'Updated from 2.0 to 1.0: it can no longer read and change cookies on sites it can access, and see network requests on sites it can access.');
+});
+
+test('access changed without an update never alerts', () => {
+  const change = compareRecords(v1, { ...v1, permissions: ['storage', 'history'] });
+  assert.equal(change.alert, false);
+  assert.match(describeChange(change), /^Changed without an update: it can now also read and change your browsing history/);
+});
+
+test('a new browser language is not a change', () => {
+  const hindi = { ...v1, language: 'hi', warnings: ['example.com पर मौजूद डेटा'], otherWarnings: ['example.com पर मौजूद डेटा'] };
+  assert.equal(compareRecords(v1, hindi), null);
+  assert.equal(compareRecords(v1, { ...hindi, version: '1.1' }).alert, false);
+});
+
+test('only sites that were not covered before count as new', () => {
+  const gained = (before, after) => compareRecords(
+    record({ hostPermissions: before }), record({ version: '2.0', hostPermissions: after })
+  ).gained.can;
+
+  assert.deepEqual(gained(['*://*.a.com/*'], ['https://www.a.com/*']), []);
+  assert.deepEqual(gained(['https://a.com/*'], ['*://*.a.com/*']), ['read and change data on a.com']);
+  assert.deepEqual(gained(['https://a.com/*'], ['https://a.com/*', 'https://b.com/*']), ['read and change data on b.com']);
+
+  // Losing one of two content script sites changes Chrome's wording too
+  const two = 'Read and change your data on a.com and example.com';
+  const before = record({ warnings: [two], otherWarnings: [two] });
+  assert.equal(compareRecords(before, { ...v1, version: '2.0' }).alert, false);
+  assert.deepEqual(compareRecords(v1, { ...before, version: '2.0' }).gained.warnings, [two]);
+});
+
+test('a homepage on another site hints at a new owner, a store page does not', () => {
+  const move = (from, to) => compareRecords(
+    record({ homepageUrl: from }), record({ version: '2.0', homepageUrl: to })
+  );
+  assert.equal(describeChange(move('https://www.old.com/a', 'https://new.io/')), 'Updated from 1.0 to 2.0: it may have a new owner, because its homepage moved from old.com to new.io.');
+  assert.equal(move('https://www.old.com/a', 'https://new.io/').alert, true);
+  assert.equal(move('https://old.com/', 'https://help.old.com/').alert, false);
+  assert.equal(move('https://chromewebstore.google.com/detail/a', 'https://new.io/').alert, false);
+  assert.equal(move('', 'https://new.io/').alert, false);
+});
+
+test('P2 and P3: required permissions are the same as in v1, and notifications are optional', () => {
+  const manifest = readJSON('../manifest.json');
+  assert.deepEqual(manifest.permissions, ['management', 'storage']);
+  assert.equal(manifest.host_permissions, undefined);
+  assert.deepEqual(manifest.optional_permissions, ['notifications']);
 });

@@ -19,7 +19,7 @@
 | TC-01 | Install safe extension | Load unpacked safe extension | Installs without errors | Not run |
 | TC-02 | Install risky extension | Load unpacked risky extension | Installs; warns about broad permissions | Not run |
 | TC-03 | Initial scan | Open popup → Scan | Risky test extension shows "Can read and change data on all sites"; safe one shows "No special access" | Not run |
-| TC-04 | Stats counters | Check All, On, Off and All sites, then click each one | Counts match the installed extensions and don't change with the filter | Not run |
+| TC-04 | Stats counters | Check All, On, Off and All sites, then click each one | Counts match the installed extensions, or the matches while searching, and don't change with the filter | Not run |
 | TC-05 | Disable risky | Switch risky off, then on again | Changes at once with no confirmation; the row and the On and Off counts update | Not run |
 | TC-06 | Uninstall risky | Click Uninstall on risky | Extension removed after Chrome confirmation | Not run |
 | TC-07 | View details | Click View details on each | Details window opens with facts, version and permissions | Not run |
@@ -28,6 +28,8 @@
 | TC-10 | Escape key | Open View Details or Disclaimer in the real popup, press Escape | Only the window closes; the popup stays open | Not run |
 | TC-11 | Desktop notifications | Open the bell, tick "A desktop notification" and block it, then tick it again and allow it | Blocked: the box is off. Allowed: the box is on, also after reopening the popup | Not run |
 | TC-12 | Mute | Mute an extension in its row, reopen the popup | The button says "Unmute alerts" | Not run |
+| TC-13 | Search | Open the popup and type part of a name without clicking, switch the match off and on, then press Escape twice | Only matches show; the switch works and the search stays; the first Escape clears the text, the second closes the popup | Not run |
+| TC-14 | Instant list | With about 30 extensions, close and reopen the popup | The list is there at once, with no empty screen first | Not run |
 
 ## Edge Cases
 - Zero extensions installed: list shows friendly empty state.

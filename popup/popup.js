@@ -1,13 +1,13 @@
 import { getAllScans } from '../libs/storage.js';
-import '../libs/chrome-api.js';
+import { generateCSV } from '../libs/csv.js';
 
 import { getExtensionCard } from './components/extension-card.js';
 
 const TOUR_COMPLETED_KEY = 'tourCompleted';
 const TOUR_STEPS = [
-  { selector: '#scan-now', text: 'Click Scan to analyze your installed extensions for privacy risks.' },
-  { selector: '#stats-bar', text: 'The dashboard summarizes total, safe, and risky extensions at a glance.' },
-  { selector: '.filter-bar', text: 'Use filters and sorting to focus on active, disabled, or high-access extensions.' },
+  { selector: '#scan-now', text: 'Click Scan to check what your installed extensions can do.' },
+  { selector: '#stats-bar', text: 'See how many extensions you have, how many are on, and how many can access all sites.' },
+  { selector: '.filter-bar', text: 'Use filters and sorting to find the extensions you want to look at.' },
   { selector: null, text: 'Please note: we do not encourage deleting extensions. Our goal is to make you aware of permissions. For more info, please use the About link.' }
 ];
 
@@ -22,8 +22,8 @@ const MIN_LOADING_MS = 1000;
 let loadingStart = 0;
 let loadingHideTimeout;
 let toastTimeout;
-let currentFilter = 'active'; // 'all' | 'active' | 'disabled' | 'broad' | 'access'
-let currentSort = 'risky'; // 'risky' | 'medium' | 'safe'
+let currentFilter = 'active'; // 'all' | 'active' | 'disabled' | 'all-sites'
+let currentSort = 'access'; // 'access' | 'name'
 let allExtensions = [];
 let isRendering = false;
 let scrollInitialized = false;
@@ -79,19 +79,10 @@ async function loadAndDisplay(options = {}) {
   }
 }
 
-function updateStats(results) {
-  const total = results.length;
-  const safe = results.filter(r => r.score >= 7).length;
-  const risky = results.filter(r => r.score < 5).length;
-
-  document.getElementById('total-extensions').textContent = total;
-  document.getElementById('safe-count').textContent = safe;
-  document.getElementById('risky-count').textContent = risky;
-}
-
-function hasBroadHostAccess(ext) {
-  const hosts = ext.hostPermissions || [];
-  return hosts.some(p => p === '<all_urls>' || p === '*://*/*' || p === 'http://*/*' || p === 'https://*/*');
+function updateStats(extensions) {
+  document.getElementById('total-extensions').textContent = extensions.length;
+  document.getElementById('active-count').textContent = extensions.filter(e => e.enabled).length;
+  document.getElementById('all-sites-count').textContent = extensions.filter(e => e.allSites).length;
 }
 
 function updateTabCounts(results) {
@@ -117,6 +108,8 @@ function filterExtensions(extensions, filter) {
       return extensions.filter(ext => ext.enabled === true);
     case 'disabled':
       return extensions.filter(ext => ext.enabled !== true);
+    case 'all-sites':
+      return extensions.filter(ext => ext.allSites);
     case 'all':
     default:
       return extensions;
@@ -137,50 +130,31 @@ function buildStoreUrl(name, id) {
 }
 
 function sortExtensions(extensions, sortBy) {
-  const bucket = (score) => {
-    if (score >= 7) return 'safe';
-    if (score >= 5) return 'medium';
-    return 'risky';
-  };
+  const byName = (a, b) => (a.name || '').localeCompare(b.name || '');
+  if (sortBy === 'name') return [...extensions].sort(byName);
 
-  const orderMaps = {
-    risky: ['risky', 'medium', 'safe'],
-    medium: ['medium', 'risky', 'safe'],
-    safe: ['safe', 'medium', 'risky']
-  };
-
-  const order = orderMaps[sortBy] || orderMaps.risky;
-
-  return [...extensions].sort((a, b) => {
-    const bucketA = bucket(a.score || 0);
-    const bucketB = bucket(b.score || 0);
-    
-    // Primary sort: by bucket order
-    if (bucketA !== bucketB) {
-      return order.indexOf(bucketA) - order.indexOf(bucketB);
-    }
-    
-    // Secondary sort: within same bucket
-    // For risky first (ascending): show lowest scores first (riskiest first)
-    if (sortBy === 'risky') {
-      return (a.score || 0) - (b.score || 0);
-    }
-    // For safe first or medium first (descending): show highest scores first
-    else {
-      return (b.score || 0) - (a.score || 0);
-    }
-  });
+  // Most access first
+  return [...extensions].sort((a, b) =>
+    Number(b.allSites === true) - Number(a.allSites === true) ||
+    (b.facts?.length || 0) - (a.facts?.length || 0) ||
+    byName(a, b)
+  );
 }
 
 function applyFilterAndSort() {
   const filteredResults = filterExtensions(allExtensions, currentFilter);
   const sortedResults = sortExtensions(filteredResults, currentSort);
-  updateStats(sortedResults);
+  updateStats(allExtensions);
   renderExtensions(sortedResults);
   const helper = document.getElementById('filter-helper');
   if (helper) {
-    const label = currentFilter.charAt(0).toUpperCase() + currentFilter.slice(1);
-    helper.textContent = `Showing ${label} extensions`;
+    const labels = {
+      all: 'Showing all extensions',
+      active: 'Showing active extensions',
+      disabled: 'Showing disabled extensions',
+      'all-sites': 'Showing extensions that can access all sites'
+    };
+    helper.textContent = labels[currentFilter];
   }
 }
 
@@ -229,8 +203,11 @@ function attachListeners() {
     .getElementById('export-report')
     .addEventListener('click', exportReport);
 
-  // Risky stat card click handler
-  document.getElementById('risky-stat-card').addEventListener('click', scrollToFirstRisky);
+  document.getElementById('all-sites-card').addEventListener('click', () => {
+    currentFilter = 'all-sites';
+    document.getElementById('filter-select').value = currentFilter;
+    applyFilterAndSort();
+  });
 
   // Filter & sort controls
   attachFilterControls();
@@ -432,6 +409,8 @@ function renderExtensions(results) {
         emptyMessage.textContent = 'No active extensions';
       } else if (currentFilter === 'disabled') {
         emptyMessage.textContent = 'No disabled extensions';
+      } else if (currentFilter === 'all-sites') {
+        emptyMessage.textContent = 'No extensions can access all sites';
       } else {
         emptyMessage.textContent = 'No extensions installed';
       }
@@ -508,27 +487,6 @@ async function exportReport() {
   showToast('✅ Report exported', 'success');
 }
 
-function generateCSV(results) {
-  const headers = ['Extension Name', 'Version', 'Privacy Score', 'Grade', 'Risk Count', 'Top Risks'];
-  const rows = results.map((ext) => {
-    const topRisks = ext.risks?.slice(0, 3).map(r => r.title).join('; ') || 'None';
-    const grade = ext.grade || '';
-    return [
-      `"${ext.name}"`,
-      ext.version,
-      ext.score,
-      grade,
-      ext.risks?.length || 0,
-      `"${topRisks}"`
-    ];
-  });
-
-  return [
-    headers.join(','),
-    ...rows.map(row => row.join(','))
-  ].join('\n');
-}
-
 function showToast(message, variant = 'info') {
   const toast = document.getElementById('toast');
   if (!toast) return;
@@ -556,13 +514,6 @@ function showToast(message, variant = 'info') {
   }, 2400);
 }
 
-// Update modal display
-
-function safeSeverityClass(severity) {
-  const allowed = new Set(['critical', 'high', 'medium', 'low']);
-  return allowed.has(severity) ? severity : 'low';
-}
-
 function createElement(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -577,6 +528,32 @@ function createModalSection(titleText) {
 }
 
 
+function createFactsSection(ext) {
+  const section = createModalSection('What it can do');
+
+  // Records saved by v1 have no facts until the next scan
+  if (!ext.facts) {
+    section.appendChild(createElement('p', 'text-sm text-slate-600', 'Not checked yet. Click Scan.'));
+    return section;
+  }
+  if (ext.facts.length === 0) {
+    section.appendChild(createElement('p', 'text-sm text-slate-600', 'No special access'));
+    return section;
+  }
+
+  const list = createElement('div', 'space-y-2');
+  ext.facts.forEach((fact) => {
+    const row = createElement('div', 'fact-row');
+    row.appendChild(createElement('p', 'text-sm font-medium text-slate-800', fact.text));
+    if (fact.detail) {
+      row.appendChild(createElement('p', 'text-xs text-slate-600 mt-0.5', fact.detail));
+    }
+    list.appendChild(row);
+  });
+  section.appendChild(list);
+  return section;
+}
+
 /* ---------- Global Actions ---------- */
 
 window.viewDetails = async (extensionId) => {
@@ -584,7 +561,6 @@ window.viewDetails = async (extensionId) => {
   const ext = scans.find(s => s.extensionId === extensionId);
   if (!ext) return;
 
-  const riskLevel = ext.score >= 7 ? 'safe' : ext.score >= 5 ? 'medium' : ext.score >= 3 ? 'high' : 'critical';
   const safeStoreUrl = buildStoreUrl(ext.name, ext.extensionId);
 
   const modalTitle = document.getElementById('modal-title');
@@ -594,21 +570,15 @@ window.viewDetails = async (extensionId) => {
 
   const root = createElement('div', 'space-y-4');
 
-  const scoreSection = createModalSection('Privacy Score');
-  const scoreRow = createElement('div', 'flex items-center justify-between');
-  const scoreValueClass = riskLevel === 'critical'
-    ? 'text-red-600'
-    : riskLevel === 'high'
-      ? 'text-orange-600'
-      : riskLevel === 'medium'
-        ? 'text-blue-600'
-        : 'text-emerald-600';
-  const scoreValue = createElement('span', `text-2xl font-bold ${scoreValueClass}`, `${ext.score}/10`);
-  const scoreBadge = createElement('span', `score-badge ${riskLevel}`, ext.score >= 7 ? 'Safe' : ext.score >= 5 ? 'Caution' : 'Risky');
-  scoreRow.appendChild(scoreValue);
-  scoreRow.appendChild(scoreBadge);
-  scoreSection.appendChild(scoreRow);
-  root.appendChild(scoreSection);
+  root.appendChild(createFactsSection(ext));
+
+  if (ext.warnings?.length > 0) {
+    const warningSection = createModalSection('Chrome\'s own warnings');
+    ext.warnings.forEach((warning) => {
+      warningSection.appendChild(createElement('p', 'text-sm text-slate-600', warning));
+    });
+    root.appendChild(warningSection);
+  }
 
   const versionSection = createModalSection('Version');
   versionSection.appendChild(createElement('p', 'text-sm text-slate-700', ext.version || ''));
@@ -639,73 +609,18 @@ window.viewDetails = async (extensionId) => {
   }
 
   if (ext.hostPermissions && ext.hostPermissions.length > 0) {
-    const hostSection = createElement('div', 'modal-section');
-    const hostTitle = createElement('div', 'modal-section-title flex items-center gap-2');
-    hostTitle.appendChild(createElement('span', '', `Host Permissions (${ext.hostPermissions.length})`));
-    if (hasBroadHostAccess(ext)) {
-      const broad = createElement('span', 'pill pill-warning', 'Broad access');
-      broad.title = 'Has access to all sites via host permissions like <all_urls>';
-      hostTitle.appendChild(broad);
-    }
-    hostSection.appendChild(hostTitle);
+    const hostSection = createModalSection(`Host Permissions (${ext.hostPermissions.length})`);
 
     const hostList = createElement('div', 'space-y-1 max-h-32 overflow-y-auto');
     ext.hostPermissions.forEach((hostPermission) => {
       const row = createElement('div', 'flex items-center gap-2 text-sm text-slate-600');
-      row.appendChild(createElement('span', 'text-amber-500', '•'));
-      const text = createElement('span', '', hostPermission);
-      if (hostPermission === '<all_urls>') {
-        text.title = 'Has access to all websites';
-      }
-      row.appendChild(text);
+      row.appendChild(createElement('span', 'text-blue-500', '•'));
+      row.appendChild(createElement('span', '', hostPermission));
       hostList.appendChild(row);
     });
 
-    if (hasBroadHostAccess(ext)) {
-      const note = createElement(
-        'p',
-        'text-xs text-amber-600 mt-2',
-        'This extension can access every site you visit (<all_urls>). It may read or modify content on any page, including banking or email.'
-      );
-      note.style.lineHeight = '1.4';
-      hostList.appendChild(note);
-    }
-
     hostSection.appendChild(hostList);
     root.appendChild(hostSection);
-  }
-
-  if (ext.risks && ext.risks.length > 0) {
-    const riskSection = createModalSection(`Detected Risks (${ext.risks.length})`);
-    const riskList = createElement('div', 'space-y-2');
-
-    ext.risks.forEach((risk) => {
-      const riskRow = createElement('div', `risk-indicator ${safeSeverityClass(risk.severity)}`);
-      const riskIcon = createElement('span', '', risk.severity === 'critical' ? '🚨' : risk.severity === 'high' ? '⚠️' : '⚡');
-      const body = createElement('div', 'flex-1');
-      body.appendChild(createElement('p', 'text-sm font-medium text-slate-800', risk.title || ''));
-
-      if (risk.description) {
-        body.appendChild(createElement('p', 'text-xs text-slate-600 mt-0.5', risk.description));
-      }
-
-      if (risk.type === 'reputation') {
-        const info = createElement('span', 'text-xs text-slate-400', 'ⓘ');
-        info.title = 'Low rating < 3.0 or few reviews < 10 may indicate poor quality or newness.';
-        body.appendChild(info);
-      }
-
-      riskRow.appendChild(riskIcon);
-      riskRow.appendChild(body);
-      riskList.appendChild(riskRow);
-    });
-
-    riskSection.appendChild(riskList);
-    root.appendChild(riskSection);
-  } else {
-    const noRiskSection = createElement('div', 'modal-section');
-    noRiskSection.appendChild(createElement('p', 'text-sm text-slate-600', '✅ No major risks detected'));
-    root.appendChild(noRiskSection);
   }
 
   modalContent.appendChild(root);
@@ -863,54 +778,6 @@ window.uninstallExtension = async (extensionId) => {
     showLoading(false);
   }
 };
-
-function scrollToFirstRisky() {
-  // Find first extension with score < 7 (risky)
-  const riskyExt = allExtensions.find(ext => ext.score < 7);
-  
-  if (!riskyExt) {
-    showToast('ℹ️ No risky extensions found', 'info');
-    return;
-  }
-
-  // Find the extension card in the DOM
-  const extensionsList = document.getElementById('extensions-list');
-  const cards = extensionsList.querySelectorAll('.extension-card');
-  
-  let targetCard = null;
-  cards.forEach(card => {
-    const title = card.querySelector('h3')?.textContent;
-    if (title === riskyExt.name) {
-      targetCard = card;
-    }
-  });
-
-  if (!targetCard) {
-    showToast('❌ Risky extension not found', 'error');
-    return;
-  }
-
-  // Remove any previous glow effect
-  cards.forEach(card => card.classList.remove('glow-highlight'));
-
-  // Add glow effect to the card
-  targetCard.classList.add('glow-highlight');
-
-  // SMOOTH SCROLL: Use manual scrolling instead of scrollIntoView
-  const list = document.getElementById('extensions-list');
-  const targetPosition = targetCard.offsetTop - 100; // 100px offset from top
-
-  // Smooth scroll with easing
-  list.scrollTo({
-    top: targetPosition,
-    behavior: 'smooth'
-  });
-
-  // Remove glow effect after animation completes (3 cycles of 2s = 6s)
-  setTimeout(() => {
-    targetCard.classList.remove('glow-highlight');
-  }, 6000);
-}
 
 /* ---------- Onboarding Tour ---------- */
 

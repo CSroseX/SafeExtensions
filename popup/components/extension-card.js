@@ -1,17 +1,11 @@
-import { renderPrivacyScore } from './privacy-score.js';
 import { renderActionButtons } from './action-buttons.js';
 
-function safeSeverityClass(severity) {
-  const allowed = new Set(['critical', 'high', 'medium', 'low']);
-  return allowed.has(severity) ? severity : 'low';
-}
+const MAX_CARD_FACTS = 3;
 
 export function getExtensionCard(ext) {
   const card = document.createElement('div');
   card.className = 'extension-card';
 
-  const grade = getGrade(ext.score);
-  const riskLevel = getRiskLevel(ext.score);
   const header = document.createElement('div');
   header.className = 'flex items-start justify-between mb-3';
 
@@ -40,14 +34,6 @@ export function getExtensionCard(ext) {
   title.textContent = ext.name || '';
   titleRow.appendChild(title);
 
-  if (hasBroadHostAccess(ext)) {
-    const broad = document.createElement('span');
-    broad.className = 'pill pill-warning';
-    broad.title = 'Has access to all sites via host permissions like <all_urls>';
-    broad.textContent = 'Broad access';
-    titleRow.appendChild(broad);
-  }
-
   const version = document.createElement('p');
   version.className = 'text-xs text-slate-500';
   version.textContent = `Version ${ext.version || ''}`;
@@ -58,40 +44,10 @@ export function getExtensionCard(ext) {
   headerLeft.appendChild(icon);
   headerLeft.appendChild(titleWrap);
   header.appendChild(headerLeft);
-  header.appendChild(renderPrivacyScore(ext.score, grade, riskLevel));
 
   card.appendChild(header);
 
-  if (ext.risks && ext.risks.length > 0) {
-    const risksWrap = document.createElement('div');
-    risksWrap.className = 'mb-3 space-y-1.5';
-
-    ext.risks.slice(0, 2).forEach((risk) => {
-      const row = document.createElement('div');
-      row.className = 'flex items-start gap-2 text-xs';
-
-      const iconNode = document.createElement('span');
-      iconNode.className = 'mt-0.5';
-      iconNode.textContent = getRiskIcon(risk.severity);
-
-      const text = document.createElement('span');
-      text.className = 'text-slate-600 flex-1';
-      text.textContent = risk.title || '';
-
-      row.appendChild(iconNode);
-      row.appendChild(text);
-      risksWrap.appendChild(row);
-    });
-
-    if (ext.risks.length > 2) {
-      const more = document.createElement('p');
-      more.className = 'text-xs text-slate-400 pl-5';
-      more.textContent = `+${ext.risks.length - 2} more risks`;
-      risksWrap.appendChild(more);
-    }
-
-    card.appendChild(risksWrap);
-  }
+  card.appendChild(renderFacts(ext.facts));
 
   const footer = document.createElement('div');
   footer.className = 'flex items-center justify-between pt-3 border-t border-slate-100 gap-2 flex-wrap';
@@ -126,30 +82,30 @@ export function getExtensionCard(ext) {
   return card;
 }
 
-function getGrade(score) {
-  if (score >= 9) return 'A+';
-  if (score >= 7) return 'A';
-  if (score >= 5) return 'B';
-  if (score >= 3) return 'C';
-  return 'F';
-}
+function renderFacts(facts) {
+  const wrap = document.createElement('ul');
+  wrap.className = 'fact-list mb-3 space-y-1.5';
 
-function getRiskLevel(score) {
-  if (score >= 7) return 'safe';
-  if (score >= 5) return 'medium';
-  if (score >= 3) return 'high';
-  return 'critical';
-}
-
-function getRiskIcon(severity) {
-  const normalized = safeSeverityClass(severity);
-  const icons = {
-    critical: '🚨',
-    high: '⚠️',
-    medium: '⚡',
-    low: 'ℹ️'
+  const addLine = (text, className) => {
+    const line = document.createElement('li');
+    line.className = className;
+    line.textContent = text;
+    wrap.appendChild(line);
   };
-  return icons[normalized] || 'ℹ️';
+
+  if (!facts) {
+    // Records saved by v1 have no facts until the next scan
+    addLine('Not checked yet', 'text-xs text-slate-500');
+  } else if (facts.length === 0) {
+    addLine('No special access', 'text-xs text-slate-500');
+  } else {
+    facts.slice(0, MAX_CARD_FACTS).forEach(fact => addLine(fact.text, 'text-xs text-slate-600'));
+    if (facts.length > MAX_CARD_FACTS) {
+      addLine(`+${facts.length - MAX_CARD_FACTS} more`, 'text-xs text-slate-500');
+    }
+  }
+
+  return wrap;
 }
 
 export function loadExtensionIcon(extensionId, imgElement) {
@@ -167,9 +123,4 @@ export function loadExtensionIcon(extensionId, imgElement) {
       }
     });
   }
-}
-
-function hasBroadHostAccess(ext) {
-  const hosts = ext.hostPermissions || [];
-  return hosts.some(p => p === '<all_urls>' || p === '*://*/*' || p === 'http://*/*' || p === 'https://*/*');
 }

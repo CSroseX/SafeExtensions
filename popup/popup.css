@@ -68,31 +68,6 @@ h6 { font-size: 12px; }
   transform-origin: top;
 }
 
-/* ==================== RISK COLORS ==================== */
-.risk-critical { color: #dc2626; }
-.risk-high { color: #f59e0b; }
-.risk-medium { color: #3b82f6; }
-.risk-safe { color: #10b981; }
-
-/* ==================== PILLS ==================== */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 6px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.pill-warning {
-  background: #fef3c7;
-  color: #b45309;
-  border: 1px solid #fcd34d;
-}
-
 /* ==================== STATS CARDS ==================== */
 .stat-card {
   background: white;
@@ -115,14 +90,6 @@ h6 { font-size: 12px; }
   border-color: #2788ff;
 }
 
-.stat-card.hover\:border-emerald-200:hover {
-  border-color: #2cf999;
-}
-
-.stat-card.hover\:border-red-200:hover {
-  border-color: #f63131;
-}
-
 .stat-icon {
   width: 32px;
   height: 32px;
@@ -140,26 +107,8 @@ h6 { font-size: 12px; }
   color: #64748b;
 }
 
-.stat-icon.bg-emerald-50 {
-  background-color: #f0fdf4;
-  color: #059669;
-}
-
-.stat-icon.bg-red-50 {
-  background-color: #fef2f2;
-  color: #dc2626;
-}
-
 .stat-icon.text-slate-600 {
   color: #475569;
-}
-
-.stat-icon.text-emerald-600 {
-  color: #059669;
-}
-
-.stat-icon.text-red-600 {
-  color: #dc2626;
 }
 
 .stat-number {
@@ -172,14 +121,6 @@ h6 { font-size: 12px; }
 
 .stat-number.text-slate-800 {
   color: #1e293b;
-}
-
-.stat-number.text-emerald-600 {
-  color: #059669;
-}
-
-.stat-number.text-red-600 {
-  color: #dc2626;
 }
 
 .stat-label {
@@ -254,41 +195,6 @@ h6 { font-size: 12px; }
 .extension-card:hover {
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
   transform: translateY(-2px);
-}
-
-/* Score Badge */
-.score-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 12px;
-  border-radius: 9999px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.score-badge.critical {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
-}
-
-.score-badge.high {
-  background: #fed7aa;
-  color: #92400e;
-  border: 1px solid #fdba74;
-}
-
-.score-badge.medium {
-  background: #dbeafe;
-  color: #1e40af;
-  border: 1px solid #93c5fd;
-}
-
-.score-badge.safe {
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #86efac;
 }
 
 /* ==================== MODAL ==================== */
@@ -719,33 +625,17 @@ h6 { font-size: 12px; }
   margin-bottom: 8px;
 }
 
-/* ==================== RISK INDICATOR ==================== */
-.risk-indicator {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px;
+/* ==================== FACTS ==================== */
+.fact-row {
+  padding: 8px 12px;
   border-radius: 8px;
-}
-
-.risk-indicator.critical {
-  background: #fee2e2;
-  border: 1px solid #fecaca;
-}
-
-.risk-indicator.high {
-  background: #fed7aa;
-  border: 1px solid #fdba74;
-}
-
-.risk-indicator.medium {
-  background: #dbeafe;
-  border: 1px solid #93c5fd;
-}
-
-.risk-indicator.low {
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
+}
+
+.fact-list {
+  list-style: none;
+  padding: 0;
 }
 
 /* ==================== TOAST ==================== */
@@ -873,19 +763,4 @@ h6 { font-size: 12px; }
 /* Instant collapse without animation (for loading state) */
 .collapsible-section.no-transition {
   transition: none !important;
-}
-
-/* ==================== GLOW EFFECT ==================== */
-@keyframes glow-red {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 8px 4px rgba(220, 38, 38, 0.2);
-  }
-}
-
-.extension-card.glow-highlight {
-  animation: glow-red 2s ease-in-out 3;
-  border-color: #dc2626;
 }

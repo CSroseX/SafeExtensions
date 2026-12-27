@@ -44,7 +44,7 @@
 
   <!-- Stats Dashboard -->
   <section id="stats-bar" class="px-5 py-4 bg-white border-b border-slate-200 collapsible-section">
-    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 12px;">
       <!-- Total -->
       <div class="stat-card group hover:border-slate-300" style="flex: auto;">
         <div class="stat-icon bg-slate-100 text-slate-600">
@@ -56,27 +56,27 @@
         <div class="stat-label text-slate-600">Total</div>
       </div>
       
-      <!-- Safe -->
-      <div class="stat-card group hover:border-emerald-200">
-        <div class="stat-icon bg-emerald-50 text-emerald-600">
+      <!-- On -->
+      <div class="stat-card group hover:border-slate-300">
+        <div class="stat-icon bg-slate-100 text-slate-600">
           <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <div id="safe-count" class="stat-number text-emerald-600">0</div>
-        <div class="stat-label text-slate-600">Safe</div>
+        <div id="active-count" class="stat-number text-slate-800">0</div>
+        <div class="stat-label text-slate-600">On</div>
       </div>
       
-      <!-- Risky -->
-      <div class="stat-card group hover:border-red-200" id="risky-stat-card" style="cursor: pointer;">
-        <div class="stat-icon bg-red-50 text-red-600">
+      <!-- All sites -->
+      <button type="button" class="stat-card group hover:border-slate-300" id="all-sites-card" style="cursor: pointer; font: inherit;" title="Show extensions that can access all sites">
+        <div class="stat-icon bg-slate-100 text-slate-600">
           <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.500-3.500 9c-2.500-2.500-3.500-5.500-3.500-9s1-6.500 3.500-9z" />
           </svg>
         </div>
-        <div id="risky-count" class="stat-number text-red-600">0</div>
-        <div class="stat-label text-slate-600">Risky</div>
-      </div>
+        <div id="all-sites-count" class="stat-number text-slate-800">0</div>
+        <div class="stat-label text-slate-600">All sites</div>
+      </button>
     </div>
   </section>
 
@@ -89,18 +89,18 @@
           <option value="all">All (<span id="filter-count-all">0</span>)</option>
           <option value="active" selected>Active (<span id="filter-count-active">0</span>)</option>
           <option value="disabled">Disabled (<span id="filter-count-disabled">0</span>)</option>
+          <option value="all-sites">Can access all sites</option>
         </select>
       </div>
-      <p class="helper-text" id="filter-helper">Showing Active extensions</p>
+      <p class="helper-text" id="filter-helper">Showing active extensions</p>
     </div>
 
     <div class="filter-group">
       <label for="sort-select">Sort by</label>
       <div class="select-wrapper">
         <select id="sort-select">
-          <option value="risky" selected>Risky first</option>
-          <option value="medium">Medium first</option>
-          <option value="safe">Safe first</option>
+          <option value="access" selected>Most access first</option>
+          <option value="name">Name</option>
         </select>
       </div>
       <p class="helper-text">Applies to current filter</p>
@@ -121,7 +121,7 @@
         </div>
       </div>
       <p class="mt-4 text-sm text-slate-600 font-medium">Scanning extensions...</p>
-      <p class="text-xs text-slate-400">Analyzing permissions and risks</p>
+      <p class="text-xs text-slate-400">Checking what each one can do</p>
     </div>
     <!-- Dynamically populated -->
   </div>
@@ -143,7 +143,7 @@
       <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
       </svg>
-      <span>Export Privacy Report</span>
+      <span>Export Report</span>
     </button>
   </footer>
 
@@ -200,7 +200,7 @@
             </svg>
             <div>
               <p class="text-sm font-semibold text-amber-900 mb-2">This is NOT a virus or malware scanner</p>
-              <p class="text-sm text-amber-800">SafeExtensions is a privacy analysis tool that helps you understand the permissions and potential privacy risks of your installed Chrome extensions.</p>
+              <p class="text-sm text-amber-800">SafeExtensions shows what your installed Chrome extensions are able to do. It cannot see what they actually do.</p>
             </div>
           </div>
         </div>
@@ -209,9 +209,8 @@
           <div>
             <h3 class="font-semibold text-slate-800 mb-1">What this tool does:</h3>
             <ul class="list-disc list-inside space-y-1 ml-2 text-slate-600">
-              <li>Analyzes extension permissions and access patterns</li>
-              <li>Identifies potential privacy risks based on permission combinations</li>
-              <li>Provides transparency about what your extensions can access</li>
+              <li>Shows which sites and browser features each extension can access</li>
+              <li>Includes access that Chrome's permission list leaves out</li>
               <li>Helps you make informed decisions about your extensions</li>
             </ul>
           </div>
@@ -228,7 +227,7 @@
           
           <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-4">
             <p class="text-sm text-blue-900">
-              <strong>Note:</strong> A "risky" rating indicates that an extension has broad permissions that <em>could</em> be misused. This doesn't mean the extension is malicious. Always install extensions from trusted developers and the official Chrome Web Store.
+              <strong>Note:</strong> Broad access is normal for many extensions, such as ad blockers and password managers. It doesn't mean an extension is malicious. Always install extensions from trusted developers and the official Chrome Web Store.
             </p>
           </div>
         </div>

@@ -77,3 +77,6 @@ jobs:
           echo "Running tests..."
           npm test --if-present
           echo "✅ Tests passed!"
+
+      - name: Validate
+        run: npm run validate

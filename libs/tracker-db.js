@@ -9,16 +9,9 @@ export async function loadTrackerDB() {
     const json = await res.json();
     trackerDomains = json.domains || [];
   } catch (err) {
+    console.error('Failed to load tracker list:', err);
     trackerDomains = [];
   }
 
   return trackerDomains;
-}
-
-export function isTrackerDomain(domain) {
-  if (!domain) return false;
-
-  return trackerDomains.some(tracker =>
-    domain.includes(tracker) || tracker.includes(domain)
-  );
 }

@@ -18,12 +18,14 @@ function openDB() {
       }
     };
 
+    // Restarts SafeExtensions if its old version still has the database open
+    request.onblocked = () => chrome.runtime.reload();
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
 }
 
-// Runs `action` in one transaction: either all of its writes are saved or none
+// Runs `action` in one transaction and returns its result
 async function transact(stores, mode, action) {
   const db = await openDB();
   try {
@@ -48,8 +50,7 @@ function eachRecord(source, range, action) {
   };
 }
 
-// Saves a scan together with what changed since the last one, so a change is
-// never lost or recorded twice. If storage is full, both keep their old state.
+// Saves a scan and its changes together
 export async function saveScan(scan, changes = []) {
   await transact([SCANS, CHANGES], 'readwrite', (tx) => {
     tx.objectStore(SCANS).put(scan);
@@ -61,7 +62,7 @@ export function getAllScans() {
   return transact(SCANS, 'readonly', tx => tx.objectStore(SCANS).getAll());
 }
 
-// Also deletes the extension's history
+// Deletes an extension's scan and history
 export async function deleteScan(extensionId) {
   await transact([SCANS, CHANGES], 'readwrite', (tx) => {
     tx.objectStore(SCANS).delete(extensionId);
@@ -69,7 +70,7 @@ export async function deleteScan(extensionId) {
   });
 }
 
-// Newest first
+// Returns all changes, newest first
 export async function getChanges() {
   const changes = await transact(CHANGES, 'readonly', tx => tx.objectStore(CHANGES).getAll());
   return changes.reverse();

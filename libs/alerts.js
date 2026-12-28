@@ -1,7 +1,7 @@
 import { getChanges } from './storage.js';
 import { describeChange } from './text.js';
 
-// Separate storage keys, so the popup and service worker can't overwrite each other
+// Keys in chrome.storage.local, with one mute key per extension
 const MUTE_PREFIX = 'mute:';
 const BADGE_KEY = 'alertBadge';
 const DESKTOP_KEY = 'alertDesktop';
@@ -19,12 +19,11 @@ export function setMuted(id, muted) {
   return muted ? chrome.storage.local.set({ [key]: true }) : chrome.storage.local.remove(key);
 }
 
-// The bell in the popup is always on. These are the channels users can choose.
+// Returns which optional alert channels are on
 export async function getChannels() {
   const stored = await chrome.storage.local.get({ [BADGE_KEY]: true, [DESKTOP_KEY]: false });
   return {
     badge: stored[BADGE_KEY],
-    // The permission can also be taken back in Chrome's own settings
     desktop: stored[DESKTOP_KEY] && await chrome.permissions.contains(DESKTOP_PERMISSION)
   };
 }
@@ -34,10 +33,9 @@ export async function setBadgeChannel(on) {
   await updateBadge();
 }
 
-// Returns whether desktop notifications are on afterwards
+// Switches desktop notifications on or off, and returns whether they are on
 export async function setDesktopChannel(on) {
-  // Saved without waiting: Chrome only allows the request right after a click,
-  // and its question can close the popup before the answer arrives.
+  // Saves the choice before Chrome asks for the permission
   const saved = chrome.storage.local.set({ [DESKTOP_KEY]: on });
   if (!on) {
     await saved;

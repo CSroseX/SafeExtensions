@@ -1,11 +1,9 @@
-// True for the domain itself and its subdomains, never for lookalikes
-// such as "myfacebook.com".
+// True for the domain itself and its subdomains
 export function isWithinDomain(host, domain) {
   return host === domain || host.endsWith(`.${domain}`);
 }
 
-// Splits a match pattern such as "*://*.example.com/*" into its host.
-// Returns null for patterns without one, such as "<all_urls>" or "file:///*".
+// Returns the host of a match pattern such as "*://*.example.com/*", or null if it has none
 export function parsePatternHost(pattern) {
   const match = /^(?:\*|https?|wss?|ftp):\/\/([^/]+)/i.exec(pattern);
   if (!match) return null;

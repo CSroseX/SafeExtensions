@@ -1,11 +1,10 @@
-// Groups of extensions that are switched on or off together. Each group has
-// its own storage key, so saving one can't overwrite another.
+// Groups of extensions that switch on or off together, with one storage key per group
 import { inOrder, putAsksFirstLast } from './disable-all.js';
 
 const PREFIX = 'group:';
 export const DEFAULT_EMOJI = '📁';
 
-// The first emoji in the text, or null. One emoji can be several characters, such as 👩‍💻.
+// Returns the first emoji in the text, or null
 export function findEmoji(text) {
   const characters = [...new Intl.Segmenter().segment(text)].map(({ segment }) => segment);
   return characters.find(character => /\p{Extended_Pictographic}|\p{Regional_Indicator}{2}|\u20E3/u.test(character)) ?? null;
@@ -27,7 +26,7 @@ export function deleteGroup(id) {
   return chrome.storage.local.remove(PREFIX + id);
 }
 
-// Call when an extension is uninstalled
+// Removes an extension from every group
 export async function removeFromGroups(extensionId) {
   for (const group of await getGroups()) {
     if (!group.extensionIds.includes(extensionId)) continue;
@@ -35,10 +34,10 @@ export async function removeFromGroups(extensionId) {
   }
 }
 
+// Switches a group on or off, skipping locked extensions and SafeExtensions
 export async function switchGroup({ extensionIds }, enabled) {
   const members = (await chrome.management.getAll()).filter(ext =>
     extensionIds.includes(ext.id) && ext.enabled !== enabled && ext.id !== chrome.runtime.id);
-  // Chrome sends mayEnable only for extensions that are off
   const isLocked = ext => (enabled ? ext.mayEnable === false : !ext.mayDisable);
 
   const locked = members.filter(isLocked);

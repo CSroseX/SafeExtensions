@@ -37,6 +37,7 @@ export function getExtensionCard(ext, { expanded = false, changes = [], muted = 
   panel.hidden = !expanded;
 
   const viewDetails = element('button', 'btn-view view-details-btn', 'View Details →');
+  viewDetails.id = `details-${ext.extensionId}`;
   viewDetails.dataset.extensionId = ext.extensionId;
   viewDetails.type = 'button';
 
@@ -61,7 +62,7 @@ export function renderReport({ reported, version }) {
 
 function renderFacts(facts) {
   const wrap = document.createElement('ul');
-  wrap.className = 'fact-list space-y-1.5';
+  wrap.className = 'fact-list';
 
   const addLine = (text, className) => {
     const line = document.createElement('li');
@@ -71,7 +72,6 @@ function renderFacts(facts) {
   };
 
   if (!facts) {
-    // Records saved by v1 have no facts until the next scan
     addLine('Not checked yet', 'text-xs text-slate-500');
   } else if (facts.length === 0) {
     addLine('No special access', 'text-xs text-slate-500');
@@ -89,9 +89,9 @@ async function loadExtensionIcon(extensionId, img) {
   if (!iconUrls.has(extensionId)) {
     try {
       const { icons } = await chrome.management.get(extensionId);
-      iconUrls.set(extensionId, icons?.at(-1)?.url ?? null); // The last one is the largest
+      iconUrls.set(extensionId, icons?.at(-1)?.url ?? null); // The largest icon
     } catch (_error) {
-      return; // Uninstalled since the last scan
+      return;
     }
   }
 

@@ -1,5 +1,6 @@
 let trackerDomains = [];
 
+// Returns the domains in data/tracker-domains.json
 export async function loadTrackerDB() {
   if (trackerDomains.length > 0) return trackerDomains;
 

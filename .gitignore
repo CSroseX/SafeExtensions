@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
 
 # Build artifacts and distribution
 dist/
@@ -47,19 +46,12 @@ yarn-error.log*
 
 # Testing and CI reference files
 test-extensions/
-ci_fix/
 
 # Web extension artifacts
 web-ext-artifacts/
-check_yaml.py
 release/
 store-assets/
 
-#----
-COMPREHENSIVE_RISK_ANALYSIS_TEST_PLAN.md
-QUICK_TESTING_GUIDE.md
-TEST_RESULTS_ANALYSIS_REPORT.md
-PRODUCTION_READINESS_AUDIT.md
-PROJECT_DEEP_SCAN_SUMMARY.md
+# Local notes
 TEMP/
 CLAUDE.md

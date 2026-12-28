@@ -1,19 +1,13 @@
 ---
 name: Security Issue
-about: Report a security vulnerability (use private reporting when possible)
+about: Report a security vulnerability, without sensitive details
 title: '[SECURITY] '
 labels: 'security'
 assignees: ''
 ---
 
 ## ⚠️ Security Advisory Notice
-⚠️ DO NOT disclose sensitive vulnerabilities publicly. Public issues may be closed without discussion.
-
-**For sensitive vulnerabilities, please report via the project issue tracker:**
-
-https://github.com/CSroseX/SafeExtensions/issues
-
-PLACEHOLDER: (GitHub Security Advisories are only available for public repositories)
+⚠️ This issue is public. If the vulnerability is sensitive, only say that you found one, and leave the details below empty. A maintainer will arrange a private way to share them.
 
 ---
 

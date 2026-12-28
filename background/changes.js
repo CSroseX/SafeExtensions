@@ -6,7 +6,7 @@ const canDo = text => text.replace(/^Can /, '');
 
 const patternHosts = record => record.hostPermissions.map(parsePatternHost).filter(Boolean);
 
-// Chrome translates its warnings, but not the site names inside them
+// Returns the site names inside a Chrome warning
 const namedSites = warning => warning.toLowerCase().match(/[a-z0-9-]+(\.[a-z0-9-]+)+/g) || [];
 
 const allNamedSites = record => [...new Set([
@@ -41,7 +41,7 @@ function newPermissions(before, after) {
     ...Object.entries(PERMISSION_FACTS).map(([permission, { text }]) => [permission, text]),
     ...Object.entries(MINOR_PERMISSIONS)
   ];
-  // Several permissions can mean the same thing, such as "tabs" and "webNavigation"
+  // Returns the unique texts for a record's permissions
   const textsFor = ({ permissions }) => new Set(
     described.filter(([permission]) => permissions.includes(permission)).map(([, text]) => text)
   );
@@ -49,15 +49,14 @@ function newPermissions(before, after) {
   return [...textsFor(after)].filter(text => !had.has(text)).map(canDo);
 }
 
-// Warnings we have no words of our own for, such as access through content scripts
+// Returns new Chrome warnings that our own facts don't cover
 function newWarnings(before, after) {
-  // In another language every warning looks new
   if (before.language !== after.language) return [];
 
   const sites = allNamedSites(before);
   return after.otherWarnings.filter((warning) => {
     if (before.warnings.includes(warning)) return false;
-    // Losing one of several sites also changes the wording
+    // Skips warnings that name only sites it could already access
     const named = namedSites(warning);
     return named.length === 0 ||
       !(before.allSites || named.every(host => sites.includes(host)));
@@ -73,12 +72,11 @@ function parseSite(url) {
   try {
     return new URL(url).hostname.replace(/^www\./, '');
   } catch (_error) {
-    return null; // Many extensions have no homepage
+    return null;
   }
 }
 
-// Extensions without their own homepage get their store page, so moving to or
-// from a store page says nothing about the owner.
+// Returns { from, to } if the homepage moved to another site, ignoring store pages
 function movedHomepage(before, after) {
   const from = parseSite(before.homepageUrl);
   const to = parseSite(after.homepageUrl);
@@ -86,10 +84,7 @@ function movedHomepage(before, after) {
   return isWithinDomain(from, to) || isWithinDomain(to, from) ? null : { from, to };
 }
 
-/**
- * Finds out whether an extension was put on or taken off the list of reported
- * extensions. A listed extension alerts even when it is scanned for the first time.
- */
+// Returns a change if the extension was put on or taken off the reported list, or null
 export function compareReport(before, after) {
   const had = before?.reported ?? null;
   if (Boolean(had) === Boolean(after.reported)) return null;
@@ -104,13 +99,7 @@ export function compareReport(before, after) {
   };
 }
 
-/**
- * Compares two saved records of one extension.
- *
- * Returns null if nothing worth recording changed, or if the earlier record is
- * missing or was saved by a version that stored less. `alert` is true only for
- * updates: without one, the user changed the access in Chrome.
- */
+// Returns the change between two saved records of one extension, or null; only updates set `alert`
 export function compareRecords(before, after) {
   if (before?.homepageUrl === undefined) return null;
 

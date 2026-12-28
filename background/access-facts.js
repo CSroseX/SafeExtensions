@@ -16,7 +16,7 @@ function siteFacts(hosts, trackerDomains) {
     text: `Can read and change data on ${listNames(names)}`
   }];
 
-  // "*.google.com" also covers accounts.google.com
+  // Finds account sites the hosts cover, including through a "*." pattern
   const accountSites = ACCOUNT_SITES.filter(site => hosts.some(h =>
     isWithinDomain(h.host, site) || (h.includesSubdomains && isWithinDomain(site, h.host))
   ));
@@ -41,7 +41,7 @@ function siteFacts(hosts, trackerDomains) {
 function permissionFacts(permissions) {
   const facts = [];
   for (const [permission, { text, detail }] of Object.entries(PERMISSION_FACTS)) {
-    // Several permissions can lead to the same fact
+    // Adds each fact once
     if (permissions.includes(permission) && !facts.some(fact => fact.text === text)) {
       facts.push({ id: permission, text, detail });
     }
@@ -50,7 +50,6 @@ function permissionFacts(permissions) {
 }
 
 function updateFacts(updateUrl) {
-  // Unpacked extensions usually have none
   if (!updateUrl) return [];
 
   const { hostname, protocol } = new URL(updateUrl);
@@ -73,14 +72,7 @@ function updateFacts(updateUrl) {
   return facts;
 }
 
-/**
- * Describes what an extension can do. Facts only: no score and no verdict.
- *
- * @param ext ExtensionInfo from chrome.management
- * @param context.unexplainedWarnings Chrome warnings that its permissions don't account for
- * @param context.allSitesWarning Chrome's "all sites" warning, in the browser's language
- * @param context.trackerDomains domains from data/tracker-domains.json
- */
+// Returns { allSites, facts } for a chrome.management ExtensionInfo
 export function describeAccess(ext, context = {}) {
   const {
     warnings = [],

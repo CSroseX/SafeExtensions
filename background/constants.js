@@ -1,8 +1,7 @@
 // Host patterns that cover every site
 export const ALL_SITES_PATTERNS = ['<all_urls>', '*://*/*', 'http://*/*', 'https://*/*'];
 
-// What each permission lets an extension do, in the order facts are shown.
-// "Sites it can access" matters: these permissions do nothing on other sites.
+// What each permission lets an extension do, in the order facts are shown
 export const PERMISSION_FACTS = {
   debugger: {
     text: 'Can inspect and control any page',
@@ -101,9 +100,7 @@ export const PERMISSION_FACTS = {
   }
 };
 
-// Chrome warns about these, but they reveal little. They are listed in the
-// details view through Chrome's own warnings instead of as facts. The wording
-// is for the change history.
+// Permissions shown only in the change history, not as facts
 export const MINOR_PERMISSIONS = {
   notifications: 'Can show notifications',
   favicon: 'Can read the icons of websites you visit',
@@ -111,7 +108,7 @@ export const MINOR_PERMISSIONS = {
   readingList: 'Can read and change your reading list'
 };
 
-// Sites where most people have a private account
+// Sites that give the "you may have an account" fact
 export const ACCOUNT_SITES = [
   'accounts.google.com',
   'mail.google.com',
@@ -126,7 +123,7 @@ export const ACCOUNT_SITES = [
   'stripe.com'
 ];
 
-// Homepages of extensions that don't set their own
+// Hosts of extension store pages
 export const STORE_PAGE_HOSTS = [
   'chromewebstore.google.com',
   'chrome.google.com',

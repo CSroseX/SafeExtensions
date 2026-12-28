@@ -1,7 +1,6 @@
 import { PERMISSION_FACTS, MINOR_PERMISSIONS } from '../background/constants.js';
 
-// Asks Chrome which warnings it would show for these permissions.
-// Returns null if Chrome rejects them.
+// Returns the warnings Chrome would show for these permissions, or null if it rejects them
 async function warningsFor(permissions, hostPermissions) {
   try {
     return await chrome.management.getPermissionWarningsByManifest(JSON.stringify({
@@ -17,16 +16,13 @@ async function warningsFor(permissions, hostPermissions) {
   }
 }
 
-// Chrome's warnings are translated, so never compare them with English text.
-// Ask Chrome for the current wording of its "all sites" warning instead.
+// Returns Chrome's "all sites" warning in the browser's language
 export async function getAllSitesWarning() {
   const warnings = await warningsFor([], ['<all_urls>']);
   return warnings?.[0] ?? null;
 }
 
-// Chrome doesn't tell extensions about content script access directly, but its
-// warnings include it. Warnings that the known permissions and host permissions
-// don't explain must come from content scripts or a permission we don't describe.
+// Returns an extension's Chrome warnings, and those its known permissions don't explain
 export async function getWarnings(ext) {
   const warnings = await chrome.management.getPermissionWarningsById(ext.id);
   const known = (ext.permissions || []).filter(permission =>

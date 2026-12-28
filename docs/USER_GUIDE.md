@@ -1,15 +1,18 @@
 # User Guide
 
 ## Installation
-1. Visit Chrome Web Store
-2. Click "Add to Chrome"
-3. Grant permissions when prompted
+1. Open SafeExtensions in the Chrome Web Store
+2. Click "Add to Chrome", then "Add extension"
 
 ## How to Use
-1. Click extension icon in toolbar
-2. See what each extension can do
-3. Click "View Details" for more info
-4. Use the switch to turn off extensions you don't need
+1. Click the SafeExtensions icon in the toolbar
+2. Click an extension to see what it can do, and "View Details" for more
+3. Use the switches to turn off extensions you don't need
+4. Type in the search box to find an extension by name
+
+## Switching Several at Once
+- "Turn all off" switches off every other extension. "Restore" switches the same ones back on, even after a restart.
+- "Groups" lets you make a group, such as Work. Its button above the list shows only its extensions, with "Turn on" and "Turn off".
 
 ## Understanding the Facts
 - Each line says what an extension **can** do, not what it does.
@@ -19,9 +22,10 @@
 
 ## Alerts
 - The bell shows an alert when an update gives an extension more access, or when its homepage moves to another site.
+- It also shows one when security researchers reported an extension as malware or spyware, with a link to the report.
 - Under "Notify me by" you can also choose a number on the toolbar icon or a desktop notification.
 - Click an extension to see what changed before, or to mute its alerts. Muted extensions keep their history.
-- An alert doesn't mean an extension is bad. Check whether the new access fits what it does.
+- New access doesn't mean an extension is bad. Check whether it fits what the extension does.
 
 ## FAQ
 **Q: Does broad access mean an extension is bad?**

@@ -1,6 +1,4 @@
-// The list of extensions that security researchers reported as malware or
-// spyware. It is compared on this device: only the download itself uses the
-// internet, and it sends nothing about the user's extensions.
+// Downloads the list of reported extensions and checks extensions against it
 export const LIST_URL = 'https://raw.githubusercontent.com/CSroseX/SafeExtensions/reported-list/reported-extensions.json';
 
 const CACHE = 'reported-list';
@@ -11,7 +9,7 @@ let download = null;
 const isList = list => typeof list?.updated === 'string' &&
   typeof list.extensions === 'object' && Object.keys(list.extensions ?? {}).length > 0;
 
-// The last good list, or null if none was downloaded yet
+// Returns the last good list, or null if none was downloaded yet
 export async function getReportedList() {
   try {
     const saved = await (await caches.open(CACHE)).match(LIST_URL);
@@ -22,7 +20,7 @@ export async function getReportedList() {
   }
 }
 
-// Downloads the list if the saved one is a day old. Returns true if there is a new one.
+// Downloads the list if the saved one is a day old, and returns true if there is a new one
 export function refreshReportedList() {
   download ??= downloadList().finally(() => { download = null; });
   return download;
@@ -41,12 +39,10 @@ async function downloadList() {
     const text = await response.text();
     if (!isList(JSON.parse(text))) throw new Error('not a list');
 
-    // Saved only once it is known to be good
     await (await caches.open(CACHE)).put(LIST_URL, new Response(text));
     await chrome.storage.local.set({ [CHECKED_KEY]: Date.now() });
     return true;
   } catch (error) {
-    // Normal without internet, so not logged as an error. The next scan tries again.
     console.info('The reported list was not updated:', error.message);
     return false;
   }
@@ -60,7 +56,7 @@ function isWebLink(text) {
   }
 }
 
-// The list comes from the internet, so only known values are used
+// Returns the checked report for an extension, or null
 export function findReport(list, extensionId) {
   const entry = Object.hasOwn(list.extensions, extensionId) ? list.extensions[extensionId] : null;
   if (!entry || !['malware', 'spyware'].includes(entry.reason) || !isWebLink(entry.source)) return null;

@@ -1,5 +1,4 @@
-// Names come from other extensions. Quotes would break the row, and a leading
-// = + - or @ would run as a formula when opened in a spreadsheet.
+// Quotes a CSV cell and stops spreadsheets from running it as a formula
 function csvCell(value) {
   const text = String(value ?? '');
   const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;

@@ -1,7 +1,8 @@
 import { describeAccess } from './access-facts.js';
-import { compareRecords } from './changes.js';
+import { compareRecords, compareReport } from './changes.js';
 import { announce, getMutedIds, setMuted } from '../libs/alerts.js';
 import { getAllSitesWarning, getWarnings } from '../libs/chrome-api.js';
+import { findReport, getReportedList } from '../libs/reported-list.js';
 import { loadTrackerDB } from '../libs/tracker-db.js';
 import { saveScan, getAllScans, deleteScan } from '../libs/storage.js';
 
@@ -19,8 +20,8 @@ async function runScan() {
   const installed = await chrome.management.getAll();
   const extensions = installed.filter(e => e.type === 'extension');
   const active = extensions.filter(e => e.enabled).length;
-  const [saved, muted, allSitesWarning, trackerDomains] = await Promise.all([
-    getAllScans(), getMutedIds(), getAllSitesWarning(), loadTrackerDB()
+  const [saved, muted, allSitesWarning, trackerDomains, reportedList] = await Promise.all([
+    getAllScans(), getMutedIds(), getAllSitesWarning(), loadTrackerDB(), getReportedList()
   ]);
 
   // Remove records of uninstalled extensions
@@ -40,6 +41,7 @@ async function runScan() {
       trackerDomains
     });
 
+    const before = previous.get(ext.id);
     const record = {
       extensionId: ext.id,
       name: ext.name,
@@ -55,13 +57,15 @@ async function runScan() {
       language: chrome.i18n.getUILanguage(),
       allSites,
       facts,
+      // Without a list, keep what was known
+      reported: reportedList ? findReport(reportedList, ext.id) : before?.reported ?? null,
       scannedAt: Date.now()
     };
 
-    const change = compareRecords(previous.get(ext.id), record);
-    if (change && muted.has(ext.id)) change.alert = false;
-    await saveScan(record, change);
-    if (change?.alert) alerts.push(change);
+    const changes = [compareRecords(before, record), compareReport(before, record)].filter(Boolean);
+    if (muted.has(ext.id)) changes.forEach((change) => { change.alert = false; });
+    await saveScan(record, changes);
+    alerts.push(...changes.filter(change => change.alert));
   }));
 
   // Tell the user about saved changes even if another extension failed:

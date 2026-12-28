@@ -10,8 +10,10 @@ import { generateCSV } from '../libs/csv.js';
 import { disableAll, forgetRestore, getRestorable, restoreAll } from '../libs/disable-all.js';
 import { isWithinDomain, parsePatternHost } from '../libs/domains.js';
 import { deleteGroup, findEmoji, getGroups, removeFromGroups, saveGroup, switchGroup } from '../libs/groups.js';
+import { findReport } from '../libs/reported-list.js';
 import { matchesName } from '../libs/search.js';
 import { describeChange } from '../libs/text.js';
+import { checkEntries, parseCSV, selectEntries } from '../scripts/build-reported-list.js';
 
 const readJSON = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf-8'));
 
@@ -179,7 +181,7 @@ test('search finds any part of a name', () => {
 
 test('CSV export escapes quotes and formulas', () => {
   const csv = generateCSV([{ name: '=HYPERLINK("x")', version: '1.0', enabled: true, allSites: false, facts: [{ text: 'A, b' }] }]);
-  assert.equal(csv.split('\n')[1], '"\'=HYPERLINK(""x"")","1.0","On","No","A, b"');
+  assert.equal(csv.split('\n')[1], '"\'=HYPERLINK(""x"")","1.0","On","No","A, b",""');
   assert.doesNotMatch(csv, /score|grade/i);
 });
 
@@ -336,6 +338,54 @@ test('a group skips locked extensions and reports those that refuse', async (t) 
   assert.deepEqual([off.changed, off.locked.map(e => e.id), off.failed.map(e => e.id)], [1, ['forced on'], ['stubborn']]);
   const back = await switchGroup(group, true);
   assert.deepEqual([back.changed, back.locked.map(e => e.id)], [1, ['blocked']]);
+});
+
+test('the list job keeps only malicious extensions that link to a source', () => {
+  const [a, b, c, d, e, f] = ['a', 'b', 'c', 'd', 'e', 'f'].map(letter => letter.repeat(32));
+  const rows = parseCSV('\uFEFFextension_id,name,reason,source,version\r\n' + [
+    `${b},"One, ""two""\nthree",Malware,https://example.com/b,1.2`,
+    `${a},A,Spyware,https://example.com/a,`,
+    `${c},C,Policy Violation,https://example.com/c,1`,
+    `${d},D,Malware,Store Monitoring,1`,
+    `${e},E,Malware,javascript:alert(1),1`,
+    `${f},F,Malware,https://example.com/f,1`,
+    'not-an-id,G,Malware,https://example.com/g,1'
+  ].join('\r\n') + '\r\n');
+  assert.equal(rows.length, 7);
+  assert.equal(rows[0].name, 'One, "two"\nthree');
+  assert.deepEqual(selectEntries(rows, [f]), {
+    [a]: { reason: 'spyware', source: 'https://example.com/a' },
+    [b]: { reason: 'malware', source: 'https://example.com/b', version: '1.2' }
+  });
+});
+
+test('the list job refuses a list that looks broken', () => {
+  const list = count => Object.fromEntries(Array.from({ length: count }, (_, i) => [i, {}]));
+  assert.throws(() => checkEntries(list(0)));
+  assert.throws(() => checkEntries(list(499)));
+  assert.throws(() => checkEntries(list(700), list(1000)));
+  assert.throws(() => checkEntries(list(2100), list(1000)));
+  checkEntries(list(500));
+  checkEntries(list(1100), list(1000));
+});
+
+test('only known values from the downloaded list are used', () => {
+  const find = entry => findReport({ extensions: { x: entry } }, 'x');
+  const good = { reason: 'malware', source: 'https://example.com/', version: '1.0' };
+  assert.deepEqual(find({ ...good, extra: '<b>' }), good);
+  assert.equal(find({ ...good, version: {} }).version, null);
+  for (const bad of [null, 'text', {}, { ...good, reason: 'ugly' }, { ...good, source: 'javascript:alert(1)' }, { ...good, source: 5 }]) {
+    assert.equal(find(bad), null);
+  }
+  assert.equal(findReport({ extensions: {} }, 'constructor'), null);
+});
+
+test('a report names the version it is about, and never claims we checked it', () => {
+  const reported = { reason: 'malware', source: 'https://example.com/', version: '1.0' };
+  const text = installedVersion => describeChange({ reported, installedVersion });
+  assert.match(text('1.0'), /^This extension was reported as malware\. We haven't checked it ourselves/);
+  assert.match(text('2.0'), /^Version 1\.0 was reported as malware\. You have 2\.0\./);
+  assert.match(describeChange({ reported: null }), /No longer on the list/);
 });
 
 // Same shape as the records the scanner saves

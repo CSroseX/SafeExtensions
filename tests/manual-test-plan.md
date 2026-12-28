@@ -31,6 +31,7 @@
 | TC-13 | Search | Open the popup and type part of a name without clicking, switch the match off and on, then press Escape twice | Only matches show; the switch works and the search stays; the first Escape clears the text, the second closes the popup | Not run |
 | TC-14 | Instant list | With about 30 extensions, close and reopen the popup | The list is there at once, with no empty screen first | Not run |
 | TC-15 | Groups | Click Groups, add a group of three extensions with an emoji, click its button above the list, turn it off and on there, restart Chrome, edit it, then delete it | The list shows only those three, and only they switch; the group is still there after the restart; deleting it doesn't change the extensions | Not run |
+| TC-16 | Reported list | Open the bell and read the last line | It says when the list was updated, and links to its source | Not run |
 
 ## Edge Cases
 - Zero extensions installed: list shows friendly empty state.

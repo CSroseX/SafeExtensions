@@ -1,5 +1,6 @@
 import { renderToggle, renderUninstallButton } from './action-buttons.js';
-import { element, renderHistory, renderMuteButton } from './change-list.js';
+import { describeReport } from '../../libs/text.js';
+import { element, renderHistory, renderMuteButton, renderReportLink } from './change-list.js';
 
 const MAX_CARD_FACTS = 3;
 const MAX_CARD_CHANGES = 3;
@@ -26,6 +27,7 @@ export function getExtensionCard(ext, { expanded = false, changes = [], muted = 
   const name = element('span', 'ext-name', ext.name || '');
   name.title = ext.name || '';
   expand.append(icon, name);
+  if (ext.reported) expand.appendChild(element('span', 'ext-tag is-reported', 'Reported'));
   if (ext.allSites) expand.appendChild(element('span', 'ext-tag', 'All sites'));
 
   row.append(expand, renderToggle(ext));
@@ -40,6 +42,7 @@ export function getExtensionCard(ext, { expanded = false, changes = [], muted = 
 
   const actions = element('div', 'ext-actions');
   actions.append(viewDetails, renderMuteButton(ext, muted), renderUninstallButton(ext.extensionId));
+  if (ext.reported) panel.append(renderReport(ext));
   panel.append(renderFacts(ext.facts));
   if (changes.length > 0) {
     panel.append(element('p', 'history-title', 'What changed'), renderHistory(changes.slice(0, MAX_CARD_CHANGES)));
@@ -48,6 +51,12 @@ export function getExtensionCard(ext, { expanded = false, changes = [], muted = 
 
   card.append(row, panel);
   return card;
+}
+
+export function renderReport({ reported, version }) {
+  const box = element('div', 'report-box');
+  box.append(element('p', '', describeReport(reported, version)), renderReportLink(reported));
+  return box;
 }
 
 function renderFacts(facts) {

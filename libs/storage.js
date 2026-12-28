@@ -50,10 +50,10 @@ function eachRecord(source, range, action) {
 
 // Saves a scan together with what changed since the last one, so a change is
 // never lost or recorded twice. If storage is full, both keep their old state.
-export async function saveScan(scan, change = null) {
+export async function saveScan(scan, changes = []) {
   await transact([SCANS, CHANGES], 'readwrite', (tx) => {
     tx.objectStore(SCANS).put(scan);
-    if (change) tx.objectStore(CHANGES).add(change);
+    changes.forEach(change => tx.objectStore(CHANGES).add(change));
   });
 }
 

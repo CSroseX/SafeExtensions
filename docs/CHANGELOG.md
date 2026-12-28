@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-29
+The first Chrome Web Store release since 1.1.0. It includes everything from 1.2.0 to 1.3.2 below.
+
+### Changed
+- The full name is now "SafeExtensions: Extension Manager & Permission Checker", with a new short description
+
 ## [1.3.2] - 2026-12-29
 ### Changed
 - New README with images, install steps and what SafeExtensions can't tell you

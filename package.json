@@ -1,7 +1,7 @@
 {
   "name": "safe-extensions",
-  "version": "1.3.2",
-  "description": "Privacy-first Chrome extension scanner and analyzer",
+  "version": "2.0.0",
+  "description": "Chrome extension manager that shows what your extensions can do and alerts you to changes",
   "private": true,
   "type": "module",
   "scripts": {

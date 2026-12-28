@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-29
+### Changed
+- New README with images, install steps and what SafeExtensions can't tell you
+
 ## [1.3.1] - 2026-12-29
 ### Changed
 - New first-run tour in five steps: the list, opening an extension, what it can do, groups and the bell. You click the extension yourself, and each step shows its number

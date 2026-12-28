@@ -16,7 +16,7 @@ How would you like this feature to work?
 What other approaches or workarounds have you considered?
 
 ## Privacy & Security Considerations
-How does this feature affect user privacy or security? Does it align with SafeExtensions' privacy-first principles?
+How does this feature affect user privacy or security? Features that add telemetry or tracking will not be accepted.
 
 ## Additional Context
 Any other information, mockups, or examples that help explain the feature.

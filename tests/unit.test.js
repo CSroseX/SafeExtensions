@@ -13,12 +13,11 @@ import { deleteGroup, findEmoji, getGroups, removeFromGroups, saveGroup, switchG
 import { findReport } from '../libs/reported-list.js';
 import { matchesName } from '../libs/search.js';
 import { describeChange } from '../libs/text.js';
-import { checkEntries, parseCSV, selectEntries } from '../scripts/build-reported-list.js';
+import { checkEntries, download, parseCSV, selectEntries } from '../scripts/build-reported-list.js';
 
 const readJSON = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf-8'));
 
-// Recorded from chrome.management in Chromium, so rules are tested on data in
-// the shape Chrome really returns.
+// Data recorded from chrome.management in Chromium
 const { allSitesWarning, extensions } = readJSON('./test-data.json');
 const trackerDomains = readJSON('../data/tracker-domains.json').domains;
 
@@ -77,7 +76,7 @@ test('R2: results hold facts only, with no score or verdict', () => {
 
 test('R3: every described permission produces its fact', () => {
   for (const permission of Object.keys(PERMISSION_FACTS)) {
-    // Chrome only grants this one to extensions installed by policy
+    // Uses made-up data for the one permission that was not recorded
     const texts = permission === 'webRequestBlocking'
       ? describeAccess({ permissions: [permission] }).facts.map(fact => fact.text)
       : factTexts(`perm ${permission}`);
@@ -185,7 +184,7 @@ test('CSV export escapes quotes and formulas', () => {
   assert.doesNotMatch(csv, /score|grade/i);
 });
 
-// A small stand-in for Chrome. storage outlives it, as it does a real restart.
+// Installs a small fake Chrome; pass the same storage again to simulate a restart
 function fakeChrome(t, extensions, storage = {}) {
   globalThis.chrome = {
     runtime: { id: 'self' },
@@ -369,6 +368,18 @@ test('the list job refuses a list that looks broken', () => {
   checkEntries(list(1100), list(1000));
 });
 
+test('the list job tries again when a download fails, then gives up', async (t) => {
+  t.mock.method(console, 'log', () => {});
+  const answers = [() => { throw new Error('offline'); }, () => new Response('', { status: 503 }), () => new Response('ok')];
+  let tries = 0;
+  t.mock.method(globalThis, 'fetch', async () => answers[tries++]());
+  assert.equal(await download('https://example.com/', [0, 0, 0]), 'ok');
+  assert.equal(tries, 3);
+
+  tries = 0;
+  await assert.rejects(download('https://example.com/', [0]), /503/);
+});
+
 test('only known values from the downloaded list are used', () => {
   const find = entry => findReport({ extensions: { x: entry } }, 'x');
   const good = { reason: 'malware', source: 'https://example.com/', version: '1.0' };
@@ -453,7 +464,7 @@ test('only sites that were not covered before count as new', () => {
   assert.deepEqual(gained(['https://a.com/*'], ['*://*.a.com/*']), ['read and change data on a.com']);
   assert.deepEqual(gained(['https://a.com/*'], ['https://a.com/*', 'https://b.com/*']), ['read and change data on b.com']);
 
-  // Losing one of two content script sites changes Chrome's wording too
+  // Checks a warning that names two sites against one that names one of them
   const two = 'Read and change your data on a.com and example.com';
   const before = record({ warnings: [two], otherWarnings: [two] });
   assert.equal(compareRecords(before, { ...v1, version: '2.0' }).alert, false);

@@ -9,7 +9,7 @@ It is not a malware scanner. Chrome doesn't let extensions read each other's cod
 | Permission | Why |
 |---|---|
 | `management` | List extensions, switch them on or off, and uninstall them when you ask |
-| `storage` | Save settings on your device |
+| `storage` | Save settings and groups on your device |
 | `notifications` (optional) | Desktop alerts, requested only when you switch them on |
 
 ## How it works
@@ -17,7 +17,7 @@ It is not a malware scanner. Chrome doesn't let extensions read each other's cod
 1. The service worker scans when SafeExtensions is installed or updated, when Chrome starts, when an extension changes, and when the popup asks.
 2. The scanner lists the installed extensions, describes what each one can do, and compares it with the last saved scan.
 3. The result and any change are saved together in IndexedDB.
-4. An update that adds access creates an alert. Other changes go to the history only.
+4. An update that adds access, or a report of malware, creates an alert. Other changes go to the history only.
 5. The popup reads the saved results and shows them.
 
 Scans run one at a time, because one update makes Chrome send several events.
@@ -33,9 +33,12 @@ Scans run one at a time, because one update makes Chrome send several events.
 | `libs/alerts.js` | Alert settings, muting, the toolbar number and desktop notifications |
 | `libs/chrome-api.js` | Finds access that Chrome's extension list leaves out |
 | `libs/disable-all.js` | "Turn all off" and "Restore" |
+| `libs/groups.js` | Groups that switch on or off together |
+| `libs/reported-list.js` | Downloads the list of reported extensions and checks extensions against it |
 | `libs/storage.js` | Saves scans and changes in IndexedDB |
-| `libs/text.js`, `libs/domains.js`, `libs/csv.js`, `libs/tracker-db.js` | Sentences, site matching, the CSV report and the tracker list |
-| `popup/` | The popup and its components |
+| `libs/text.js`, `libs/domains.js`, `libs/search.js`, `libs/csv.js`, `libs/tracker-db.js` | Sentences, site matching, search, the CSV report and the tracker list |
+| `popup/popup.js`, `popup/components/` | The popup, its list and its details |
+| `popup/groups-window.js`, `popup/windows.js` | The Groups window, and opening and closing every window |
 | `data/tracker-domains.json` | Known tracking and analytics domains |
 | `scripts/build-reported-list.js` | Builds the list of reported extensions, run daily by GitHub Actions and saved to the branch `reported-list` |
 | `tests/` | Automated tests, recorded Chrome data and the manual test plan |
@@ -48,7 +51,8 @@ All of it stays on your device.
 |---|---|
 | IndexedDB `privacy_guardian_db`, `scans` | The last scan of each extension |
 | IndexedDB `privacy_guardian_db`, `changes` | The history of each extension, deleted when you uninstall it |
-| `chrome.storage.local` | Alert settings, muted extensions, what "Turn all off" switched off, and which introductory messages you have seen |
+| Cache `reported-list` | The last downloaded list of reported extensions |
+| `chrome.storage.local` | Groups, alert settings, muted extensions, what "Turn all off" switched off, when the list was downloaded, and which introductory messages you have seen |
 
 ## Security
 

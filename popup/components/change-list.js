@@ -2,6 +2,7 @@ import { describeChange } from '../../libs/text.js';
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
+// Creates an element with a class and text
 export function element(tag, className, text) {
   const node = document.createElement(tag);
   node.className = className;
@@ -9,7 +10,7 @@ export function element(tag, className, text) {
   return node;
 }
 
-// Opens the article or research behind a report
+// Creates a link to the research behind a report
 export function renderReportLink({ source }) {
   const link = element('a', 'report-link', `Read the report (${new URL(source).hostname})`);
   link.href = source;

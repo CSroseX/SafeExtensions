@@ -14,7 +14,7 @@ export function renderToggle(ext) {
   label.className = 'toggle-switch-label';
   label.htmlFor = input.id;
 
-  // Switching ourselves off would close the popup with no way back
+  // Locks SafeExtensions' own switch
   if (ext.extensionId === chrome.runtime.id) {
     input.disabled = true;
     label.title = 'SafeExtensions can\'t turn itself off';

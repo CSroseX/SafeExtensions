@@ -11,6 +11,7 @@ import { matchesName } from '../libs/search.js';
 import { element, renderAlert, renderHistory } from './components/change-list.js';
 import { getExtensionCard, renderReport } from './components/extension-card.js';
 import { escapeGroups, initGroupsWindow, refreshGroups } from './groups-window.js';
+import { closeWindow, openWindow } from './windows.js';
 
 const TOUR_COMPLETED_KEY = 'tourCompleted';
 const OFF_NOTICE_KEY = 'offNoticeShown';
@@ -46,7 +47,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   attachListeners();
   attachDelegatedActions();
 
-  // Show the saved list first: a scan takes time
+  // Shows the saved list, then scans and shows the new one
   await loadAndDisplay();
   const scanned = await rescan();
   scanState = scanned ? 'done' : 'failed';
@@ -58,14 +59,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   initializeOnboardingTour();
 });
 
-// Refresh when background reports extension state changes
+// Loads the list again when the service worker reports a change
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg?.action === 'extension-state-changed') {
     loadAndDisplay();
   }
 });
 
-// Asks the background to scan again. Returns false if that failed.
+// Asks the service worker to scan, and returns whether it worked
 async function rescan() {
   try {
     const response = await chrome.runtime.sendMessage({ action: 'rescan' });
@@ -80,20 +81,19 @@ async function loadAndDisplay() {
   const loaded = await Promise.all([
     getAllScans(), getRestorable(), getChanges(), getMutedIds(), getGroups()
   ]);
-  // These results may be from before the change, which would flip its switch
-  // back for a moment. The list is loaded again once the change is done.
+  // Skips results loaded while a switch is in progress
   if (switching > 0) return;
 
   [allExtensions, restorable, changes, mutedIds, groups] = loaded;
-  markReadHere(); // They can also be from before the alerts were read
-  if (!selectedGroup()) selectedGroupId = null; // It was deleted
+  markReadHere();
+  if (!selectedGroup()) selectedGroupId = null;
   updateAllOffButton();
   updateBell();
   applyFilterAndSort();
   await refreshGroups();
 }
 
-// Runs a change to extensions, then shows the result
+// Runs a change to extensions, then scans and loads the list again
 async function changeExtensions(action) {
   switching++;
   try {
@@ -115,6 +115,7 @@ function updateAllOffButton() {
   button.disabled = restorable.length === 0 && !othersOn;
 }
 
+// Marks the alerts that were read in this popup
 function markReadHere() {
   changes.forEach((change) => { if (readIds.has(change.id)) change.read = true; });
 }
@@ -147,10 +148,9 @@ async function openAlerts() {
   document.getElementById('list-updated').textContent = list ? `updated ${list.updated}` : 'not downloaded yet';
 
   const modal = document.getElementById('alerts-modal');
-  modal.classList.add('show');
-  modal.querySelector('[data-close-alerts]').focus();
+  openWindow(modal, modal.querySelector('[data-close-alerts]'));
 
-  // The list keeps its "New" labels until it is opened again
+  // Marks the alerts as read, without drawing them again
   const read = unreadAlerts();
   if (read.length === 0) return;
   read.forEach(alert => readIds.add(alert.id));
@@ -161,17 +161,14 @@ async function openAlerts() {
 }
 
 function closeAlerts() {
-  const modal = document.getElementById('alerts-modal');
-  if (!modal.classList.contains('show')) return;
-  modal.classList.remove('show');
-  document.getElementById('alerts-btn').focus();
+  closeWindow(document.getElementById('alerts-modal'));
 }
 
 async function toggleMute(extensionId, muted) {
   await setMuted(extensionId, muted);
   mutedIds = await getMutedIds();
 
-  // Only the buttons change, so focus and "New" labels stay
+  // Updates the mute buttons in place
   document.querySelectorAll(`.mute-btn[data-extension-id="${extensionId}"]`).forEach((button) => {
     button.dataset.muted = String(muted);
     button.textContent = muted ? 'Unmute alerts' : 'Mute alerts';
@@ -195,7 +192,7 @@ async function changeDesktopChannel(checkbox) {
 const selectedGroup = () => groups.find(({ id }) => id === selectedGroupId);
 const inGroup = group => allExtensions.filter(ext => group.extensionIds.includes(ext.extensionId));
 
-// Extensions in the selected group that match the search
+// Returns the extensions in the selected group that match the search
 function searchExtensions() {
   const group = selectedGroup();
   return (group ? inGroup(group) : allExtensions).filter(ext => matchesName(ext.name, searchText));
@@ -259,7 +256,6 @@ function buildStoreUrl(name, id) {
     .trim()
     .replace(/\s+/g, '-')
     .replace(/-+/g, '-');
-  // Fallback to id-only path if name missing
   const base = 'https://chrome.google.com/webstore/detail';
   return slug ? `${base}/${slug}/${id}` : `${base}/${id}`;
 }
@@ -268,7 +264,7 @@ function sortExtensions(extensions, sortBy) {
   const byName = (a, b) => (a.name || '').localeCompare(b.name || '');
   if (sortBy === 'name') return [...extensions].sort(byName);
 
-  // Reported ones first, then most access
+  // Sorts reported ones first, then by most access
   return [...extensions].sort((a, b) =>
     Number(Boolean(b.reported)) - Number(Boolean(a.reported)) ||
     Number(b.allSites === true) - Number(a.allSites === true) ||
@@ -290,27 +286,17 @@ function search(text) {
   document.getElementById('extensions-list').scrollTop = 0;
 }
 
-// Modal control functions (declared early for event listeners)
-window.closeDetailsModal = () => {
-  const modal = document.getElementById('details-modal');
-  modal.classList.remove('show');
-  modal.style.display = 'none';
-};
+function closeDetailsModal() {
+  closeWindow(document.getElementById('details-modal'));
+}
 
 function openDisclaimerModal() {
   const modal = document.getElementById('disclaimer-modal');
-  if (modal) {
-    modal.classList.add('show');
-    modal.style.display = 'flex';
-  }
+  openWindow(modal, modal.querySelector('[data-close-disclaimer]'));
 }
 
 function closeDisclaimerModal() {
-  const modal = document.getElementById('disclaimer-modal');
-  if (modal) {
-    modal.classList.remove('show');
-    modal.style.display = 'none';
-  }
+  closeWindow(document.getElementById('disclaimer-modal'));
 }
 
 function attachListeners() {
@@ -359,9 +345,14 @@ function attachListeners() {
     applyFilterAndSort();
   });
 
-  // Escape closes an open window or clears the search, instead of closing the popup
+  // Escape ends the tour, closes a window or clears the search
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
+    if (tourState.active) {
+      event.preventDefault();
+      endTour();
+      return;
+    }
     if (!document.querySelector('.modal-overlay.show')) {
       if (event.target !== searchBox || !searchBox.value) return;
       event.preventDefault();
@@ -370,26 +361,25 @@ function attachListeners() {
       return;
     }
     event.preventDefault();
-    window.closeDetailsModal();
+    closeDetailsModal();
     closeDisclaimerModal();
     closeAlerts();
     escapeGroups();
   });
 
-  // Close modal buttons
+  // Details window: closes on its buttons or a click beside it
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-    btn.addEventListener('click', window.closeDetailsModal);
+    btn.addEventListener('click', closeDetailsModal);
   });
 
-  // Click outside modal content closes modal
   const modalOverlay = document.getElementById('details-modal');
   modalOverlay.addEventListener('click', (e) => {
     if (e.target === modalOverlay) {
-      window.closeDetailsModal();
+      closeDetailsModal();
     }
   });
 
-  // Disclaimer modal handlers
+  // Disclaimer window: opens on its button, closes on its buttons or a click beside it
   const disclaimerBtn = document.getElementById('disclaimer-btn');
   if (disclaimerBtn) {
     disclaimerBtn.addEventListener('click', openDisclaimerModal);
@@ -410,7 +400,7 @@ function attachListeners() {
 }
 
 function attachDelegatedActions() {
-  // Handle button clicks (expand, uninstall, view details)
+  // Buttons of an extension: expand, mute, uninstall and view details
   document.addEventListener('click', async (event) => {
     const target = event.target.closest('button');
     if (!target) return;
@@ -419,7 +409,7 @@ function attachDelegatedActions() {
     if (!extensionId) return;
 
     if (target.classList.contains('ext-expand')) {
-      // One open at a time keeps the list short
+      // Opens this row and closes the other
       expandedId = expandedId === extensionId ? null : extensionId;
       applyFilterAndSort();
       return;
@@ -431,16 +421,16 @@ function attachDelegatedActions() {
     }
 
     if (target.classList.contains('uninstall-btn')) {
-      await window.uninstallExtension(extensionId);
+      await uninstallExtension(extensionId);
       return;
     }
 
     if (target.classList.contains('view-details-btn')) {
-      await window.viewDetails(extensionId);
+      await viewDetails(extensionId);
     }
   });
 
-  // Handle toggle switch changes
+  // Switches of the extensions
   document.addEventListener('change', async (event) => {
     const target = event.target;
     if (!target.classList.contains('toggle-disable-btn')) return;
@@ -453,7 +443,7 @@ function attachDelegatedActions() {
 }
 
 function getEmptyMessage() {
-  // SafeExtensions lists itself, so an empty list means no scan is saved yet
+  // No scan is saved yet
   if (allExtensions.length === 0) {
     return scanState === 'failed' ? 'Couldn\'t scan. Click Scan to try again.' : 'Scanning…';
   }
@@ -482,7 +472,7 @@ function renderExtensions(results) {
     emptyState.textContent = getEmptyMessage();
   }
 
-  // Rendering replaces every row, so keep the user's place
+  // Draws the rows again and keeps the focus and scroll position
   const focusedId = document.activeElement?.id;
   const { scrollTop } = container;
   container.replaceChildren(...results.map(ext =>
@@ -521,9 +511,7 @@ function showToast(message, variant = 'info', duration = 2400) {
   if (!toast) return;
 
   toast.textContent = message;
-  // Reset variant classes
   toast.classList.remove('success', 'error', 'info');
-  // Apply variant class
   if (variant === 'success') {
     toast.classList.add('success');
   } else if (variant === 'error') {
@@ -543,39 +531,30 @@ function showToast(message, variant = 'info', duration = 2400) {
   }, duration);
 }
 
-function createElement(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined) el.textContent = text;
-  return el;
-}
-
 function createModalSection(titleText) {
-  const section = createElement('div', 'modal-section');
-  section.appendChild(createElement('div', 'modal-section-title', titleText));
+  const section = element('div', 'modal-section');
+  section.appendChild(element('div', 'modal-section-title', titleText));
   return section;
 }
-
 
 function createFactsSection(ext) {
   const section = createModalSection('What it can do');
 
-  // Records saved by v1 have no facts until the next scan
   if (!ext.facts) {
-    section.appendChild(createElement('p', 'text-sm text-slate-600', 'Not checked yet. Click Scan.'));
+    section.appendChild(element('p', 'text-sm text-slate-600', 'Not checked yet. Click Scan.'));
     return section;
   }
   if (ext.facts.length === 0) {
-    section.appendChild(createElement('p', 'text-sm text-slate-600', 'No special access'));
+    section.appendChild(element('p', 'text-sm text-slate-600', 'No special access'));
     return section;
   }
 
-  const list = createElement('div', 'space-y-2');
+  const list = element('div', 'space-y-2');
   ext.facts.forEach((fact) => {
-    const row = createElement('div', 'fact-row');
-    row.appendChild(createElement('p', 'text-sm font-medium text-slate-800', fact.text));
+    const row = element('div', 'fact-row');
+    row.appendChild(element('p', 'text-sm font-medium text-slate-800', fact.text));
     if (fact.detail) {
-      row.appendChild(createElement('p', 'text-xs text-slate-600 mt-0.5', fact.detail));
+      row.appendChild(element('p', 'text-xs text-slate-600 mt-0.5', fact.detail));
     }
     list.appendChild(row);
   });
@@ -583,9 +562,7 @@ function createFactsSection(ext) {
   return section;
 }
 
-/* ---------- Global Actions ---------- */
-
-window.viewDetails = async (extensionId) => {
+async function viewDetails(extensionId) {
   const scans = await getAllScans();
   const ext = scans.find(s => s.extensionId === extensionId);
   if (!ext) return;
@@ -597,7 +574,7 @@ window.viewDetails = async (extensionId) => {
   modalTitle.textContent = ext.name || '';
   modalContent.replaceChildren();
 
-  const root = createElement('div', 'space-y-4');
+  const root = element('div', 'space-y-4');
 
   if (ext.reported) root.appendChild(renderReport(ext));
   root.appendChild(createFactsSection(ext));
@@ -605,7 +582,7 @@ window.viewDetails = async (extensionId) => {
   if (ext.warnings?.length > 0) {
     const warningSection = createModalSection('Chrome\'s own warnings');
     ext.warnings.forEach((warning) => {
-      warningSection.appendChild(createElement('p', 'text-sm text-slate-600', warning));
+      warningSection.appendChild(element('p', 'text-sm text-slate-600', warning));
     });
     root.appendChild(warningSection);
   }
@@ -618,27 +595,27 @@ window.viewDetails = async (extensionId) => {
   }
 
   const versionSection = createModalSection('Version');
-  versionSection.appendChild(createElement('p', 'text-sm text-slate-700', ext.version || ''));
+  versionSection.appendChild(element('p', 'text-sm text-slate-700', ext.version || ''));
   root.appendChild(versionSection);
 
   if (safeStoreUrl) {
     const storeSection = createModalSection('Store Page');
-    const link = createElement('a', 'text-sm text-blue-600 hover:text-blue-700', 'Open on Chrome Web Store →');
+    const link = element('a', 'text-sm text-blue-600', 'Open on Chrome Web Store →');
     link.href = safeStoreUrl;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     storeSection.appendChild(link);
-    storeSection.appendChild(createElement('p', 'text-xs text-slate-500 mt-1', 'Store data is informational only.'));
+    storeSection.appendChild(element('p', 'text-xs text-slate-500 mt-1', 'Store data is informational only.'));
     root.appendChild(storeSection);
   }
 
   if (ext.permissions && ext.permissions.length > 0) {
     const permSection = createModalSection(`Permissions (${ext.permissions.length})`);
-    const list = createElement('div', 'space-y-1 max-h-32 overflow-y-auto');
+    const list = element('div', 'space-y-1 max-h-32 overflow-y-auto');
     ext.permissions.forEach((permission) => {
-      const row = createElement('div', 'flex items-center gap-2 text-sm text-slate-600');
-      row.appendChild(createElement('span', 'text-blue-500', '•'));
-      row.appendChild(createElement('span', '', permission));
+      const row = element('div', 'flex items-center gap-2 text-sm text-slate-600');
+      row.appendChild(element('span', 'text-blue-600', '•'));
+      row.appendChild(element('span', '', permission));
       list.appendChild(row);
     });
     permSection.appendChild(list);
@@ -648,11 +625,11 @@ window.viewDetails = async (extensionId) => {
   if (ext.hostPermissions && ext.hostPermissions.length > 0) {
     const hostSection = createModalSection(`Host Permissions (${ext.hostPermissions.length})`);
 
-    const hostList = createElement('div', 'space-y-1 max-h-32 overflow-y-auto');
+    const hostList = element('div', 'space-y-1 max-h-32 overflow-y-auto');
     ext.hostPermissions.forEach((hostPermission) => {
-      const row = createElement('div', 'flex items-center gap-2 text-sm text-slate-600');
-      row.appendChild(createElement('span', 'text-blue-500', '•'));
-      row.appendChild(createElement('span', '', hostPermission));
+      const row = element('div', 'flex items-center gap-2 text-sm text-slate-600');
+      row.appendChild(element('span', 'text-blue-600', '•'));
+      row.appendChild(element('span', '', hostPermission));
       hostList.appendChild(row);
     });
 
@@ -662,14 +639,11 @@ window.viewDetails = async (extensionId) => {
 
   modalContent.appendChild(root);
 
-  document.getElementById('details-modal').classList.add('show');
-  document.getElementById('details-modal').style.display = 'flex';
-};
+  const modal = document.getElementById('details-modal');
+  openWindow(modal, modal.querySelector('[data-close-modal]'));
+}
 
-/* ---------- Global Actions ---------- */
-
-// Chrome labels extensions we switch off as "disabled by another extension", and
-// the API has no way to avoid it. Returns an explanation the first time only.
+// Returns the explanation of Chrome's "disabled by another extension" label, the first time only
 async function takeOffNotice() {
   const stored = await chrome.storage.local.get({ [OFF_NOTICE_KEY]: false });
   if (stored[OFF_NOTICE_KEY]) return '';
@@ -693,7 +667,7 @@ async function toggleAll() {
 }
 
 async function toggleGroup(group, enabled) {
-  if (switching > 0) return; // For example a double click
+  if (switching > 0) return;
 
   await changeExtensions(async () => {
     await showSwitchResult(await switchGroup(group, enabled), enabled ? 'on' : 'off', `${group.name}: `);
@@ -708,11 +682,9 @@ async function showSwitchResult({ changed, failed, locked = [] }, state, prefix 
   showToast(message, failed.length > 0 ? 'error' : 'info', 5000);
 }
 
-// Never use confirm() or alert() here: Chrome draws them inside the popup,
-// where they don't fit and block every click.
+// Switches one extension on or off, without a confirm() box
 async function setExtensionEnabled(extensionId, enabled) {
-  // The list can be redrawn before the change is saved, so remember it here.
-  // If Chrome refuses, loading the list again puts the switch back.
+  // Shows the new state before Chrome confirms it
   const extension = allExtensions.find(ext => ext.extensionId === extensionId);
   if (extension) extension.enabled = enabled;
 
@@ -728,18 +700,18 @@ async function setExtensionEnabled(extensionId, enabled) {
   });
 }
 
-// Chrome shows its own confirmation
-window.uninstallExtension = async (extensionId) => {
+// Uninstalls an extension after Chrome's own confirmation
+async function uninstallExtension(extensionId) {
   try {
     await chrome.management.uninstall(extensionId, { showConfirmDialog: true });
   } catch (_error) {
-    return; // The user cancelled
+    return;
   }
 
   await rescan();
   await loadAndDisplay();
   showToast('Extension uninstalled', 'success');
-};
+}
 
 /* ---------- Onboarding Tour ---------- */
 
@@ -781,12 +753,14 @@ function startTour() {
   tourState = { active: true, index: 0 };
   overlay.classList.remove('hidden');
   renderTourStep();
+  openWindow(overlay, document.getElementById('tour-next'));
 }
 
 function endTour({ markComplete } = { markComplete: true }) {
   const overlay = document.getElementById('tour-overlay');
   if (overlay) {
     overlay.classList.add('hidden');
+    closeWindow(overlay);
   }
 
   tourState.active = false;
@@ -929,15 +903,12 @@ function findStackingContext(el) {
 
 function updateCutout(target) {
   if (!tourCutout) return;
-  const backdrop = document.getElementById('tour-backdrop');
-
   if (!target) {
     tourCutout.classList.add('hidden');
     tourCutout.style.width = '';
     tourCutout.style.height = '';
     tourCutout.style.left = '';
     tourCutout.style.top = '';
-    if (backdrop) backdrop.classList.remove('no-blur');
     return;
   }
 
@@ -949,14 +920,6 @@ function updateCutout(target) {
   tourCutout.style.height = `${Math.max(0, rect.height + pad * 2)}px`;
   tourCutout.style.left = `${rect.left - pad}px`;
   tourCutout.style.top = `${rect.top - pad}px`;
-
-  if (backdrop) {
-    if (target.id === 'scan-now') {
-      backdrop.classList.add('no-blur');
-    } else {
-      backdrop.classList.remove('no-blur');
-    }
-  }
 }
 
 function updateTourButtons() {
@@ -965,6 +928,7 @@ function updateTourButtons() {
 
   if (!prevBtn || !nextBtn) return;
 
+  if (tourState.index === 0 && document.activeElement === prevBtn) nextBtn.focus();
   prevBtn.disabled = tourState.index === 0;
   const isLast = tourState.index === TOUR_STEPS.length - 1;
   nextBtn.textContent = isLast ? 'Done' : 'Next';

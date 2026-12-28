@@ -8,8 +8,7 @@ import { saveScan, getAllScans, deleteScan } from '../libs/storage.js';
 
 let lastScan = Promise.resolve();
 
-// One scan at a time. Chrome sends several events for one update, and the popup
-// asks for scans too: two at once would both record the same change.
+// Starts a scan after the previous one has finished
 export function scanExtensions() {
   const scan = lastScan.then(runScan);
   lastScan = scan.catch(() => {});
@@ -51,13 +50,12 @@ async function runScan() {
       permissions: ext.permissions || [],
       hostPermissions: ext.hostPermissions || [],
       homepageUrl: ext.homepageUrl || '',
-      installType: ext.installType,
       warnings,
       otherWarnings: unexplainedWarnings.filter(warning => warning !== allSitesWarning),
       language: chrome.i18n.getUILanguage(),
       allSites,
       facts,
-      // Without a list, keep what was known
+      // Keeps the earlier report if no list is saved
       reported: reportedList ? findReport(reportedList, ext.id) : before?.reported ?? null,
       scannedAt: Date.now()
     };
@@ -68,8 +66,7 @@ async function runScan() {
     alerts.push(...changes.filter(change => change.alert));
   }));
 
-  // Tell the user about saved changes even if another extension failed:
-  // the next scan won't find them again.
+  // Shows alerts for the saved changes, also when another extension failed
   await announce(alerts).catch(error => console.error('Showing alerts failed:', error));
 
   const failure = results.find(result => result.status === 'rejected');

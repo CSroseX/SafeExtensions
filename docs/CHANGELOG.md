@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-28
+### Changed
+- While a window or the first-run tour is open, the keyboard stays inside it. Closing it returns to where you were
+- Escape also ends the first-run tour
+- Messages have darker colors, so they are easier to read
+- The daily job for the list of reported extensions tries again when a download fails
+
+### Fixed
+- The popup could stay empty after updating from 1.1.0, if Chrome kept the old version running. It now restarts itself once
+- Screen readers name the close buttons of the details and disclaimer windows
+
 ## [1.2.2] - 2026-12-28
 ### Added
 - An alert when security researchers reported one of your extensions as malware or spyware, with a link to the report

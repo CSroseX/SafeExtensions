@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <title>SafeExtensions</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <!-- Custom CSS (replaces Tailwind CDN for CSP compliance) -->
   <link rel="stylesheet" href="./popup.css" />
 </head>
 
@@ -41,7 +39,7 @@
     </select>
   </section>
 
-  <!-- Shown once there is a group -->
+  <!-- Group buttons, and the bar of the selected group -->
   <div id="group-chips" role="group" aria-label="Your groups" hidden></div>
   <div id="group-strip" hidden>
     <span id="group-strip-text" class="truncate"></span>
@@ -49,7 +47,7 @@
     <button id="group-strip-off" type="button" class="plain-button">Turn off</button>
   </div>
 
-  <!-- Dynamically populated -->
+  <!-- Extension list, filled by popup.js -->
   <div id="extensions-list"></div>
   <div id="empty-state" style="display: none;"></div>
 
@@ -61,25 +59,20 @@
   </footer>
 
   <!-- Details Modal -->
-  <div id="details-modal" class="modal-overlay">
+  <div id="details-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-content">
-      <!-- Header -->
       <div class="flex items-start justify-between mb-6">
         <div class="flex-1">
           <h2 id="modal-title" class="text-xl font-bold text-slate-800"></h2>
           <p class="text-sm text-slate-500 mt-1">Extension Details</p>
         </div>
-        <button type="button" data-close-modal class="modal-close-btn">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button type="button" data-close-modal class="modal-close-btn" aria-label="Close details">
+          <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-      
-      <!-- Content -->
       <div id="modal-content" class="space-y-4"></div>
-      
-      <!-- Footer -->
       <div class="mt-6 pt-4 border-t border-slate-200 flex gap-2">
         <button type="button" data-close-modal class="flex-1 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium text-sm transition-colors">
           Close
@@ -94,7 +87,7 @@
       <div class="flex items-center justify-between mb-3">
         <h2 id="alerts-title" class="text-lg">Alerts</h2>
         <button type="button" data-close-alerts class="modal-close-btn" aria-label="Close alerts">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -117,7 +110,7 @@
       <div class="flex items-center justify-between mb-3">
         <h2 id="groups-title" class="text-lg">Your groups</h2>
         <button type="button" data-close-groups class="modal-close-btn" aria-label="Close groups">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -150,39 +143,36 @@
   </div>
 
   <!-- Disclaimer Modal -->
-  <div id="disclaimer-modal" class="modal-overlay">
+  <div id="disclaimer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="disclaimer-title">
     <div class="modal-content" style="max-width: 500px;">
-      <!-- Header -->
       <div class="flex items-start justify-between mb-6">
         <div class="flex-1">
-          <h2 class="text-xl font-bold text-slate-800">Important Disclaimer</h2>
+          <h2 id="disclaimer-title" class="text-xl font-bold text-slate-800">Important Disclaimer</h2>
           <p class="text-sm text-slate-500 mt-1">Please read carefully</p>
         </div>
-        <button type="button" data-close-disclaimer class="modal-close-btn">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button type="button" data-close-disclaimer class="modal-close-btn" aria-label="Close disclaimer">
+          <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-      
-      <!-- Content -->
       <div class="space-y-4">
-        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+        <div class="border rounded-lg">
           <div class="flex gap-3">
-            <svg class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
             <div>
-              <p class="text-sm font-semibold text-amber-900 mb-2">This is NOT a virus or malware scanner</p>
-              <p class="text-sm text-amber-800">SafeExtensions shows what your installed Chrome extensions are able to do. It cannot see what they actually do.</p>
+              <p class="text-sm font-semibold">This is NOT a virus or malware scanner</p>
+              <p class="text-sm">SafeExtensions shows what your installed Chrome extensions are able to do. It cannot see what they actually do.</p>
             </div>
           </div>
         </div>
         
-        <div class="space-y-3 text-sm text-slate-700">
+        <div class="text-sm text-slate-700">
           <div>
             <h3 class="font-semibold text-slate-800 mb-1">What this tool does:</h3>
-            <ul class="list-disc list-inside space-y-1 ml-2 text-slate-600">
+            <ul class="space-y-1 text-slate-600">
               <li>Shows which sites and browser features each extension can access</li>
               <li>Includes access that Chrome's permission list leaves out</li>
               <li>Tells you if security researchers reported an extension you have</li>
@@ -192,7 +182,7 @@
           
           <div>
             <h3 class="font-semibold text-slate-800 mb-1">What this tool does NOT do:</h3>
-            <ul class="list-disc list-inside space-y-1 ml-2 text-slate-600">
+            <ul class="space-y-1 text-slate-600">
               <li>Scan for viruses, malware, or malicious code</li>
               <li>Guarantee the safety or security of any extension</li>
               <li>Replace antivirus or security software</li>
@@ -200,15 +190,13 @@
             </ul>
           </div>
           
-          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-4">
-            <p class="text-sm text-blue-900">
+          <div class="border rounded-lg mt-4">
+            <p class="text-sm">
               <strong>Note:</strong> Broad access is normal for many extensions, such as ad blockers and password managers. It doesn't mean an extension is malicious. Always install extensions from trusted developers and the official Chrome Web Store.
             </p>
           </div>
         </div>
       </div>
-      
-      <!-- Footer -->
       <div class="mt-6 pt-4 border-t border-slate-200 flex gap-2">
         <button type="button" data-close-disclaimer class="flex-1 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium text-sm transition-colors">
           I Understand
@@ -224,7 +212,7 @@
   <div id="tour-overlay" class="tour-overlay hidden" aria-live="polite">
     <div id="tour-backdrop" class="tour-backdrop"></div>
     <div id="tour-cutout" class="tour-cutout hidden"></div>
-    <div id="tour-popover" class="tour-popover">
+    <div id="tour-popover" class="tour-popover" role="dialog" aria-modal="true" aria-label="Quick tour" aria-describedby="tour-step-text">
       <p id="tour-step-text" class="tour-text"></p>
       <div class="tour-actions">
         <button id="tour-prev" type="button">Previous</button>

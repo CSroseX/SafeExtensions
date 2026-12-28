@@ -1,6 +1,6 @@
 # Contributing to SafeExtensions
 
-Thanks for wanting to contribute! SafeExtensions is privacy-first and security-focused. Everything runs locally; there’s no telemetry, tracking, or remote calls. We keep changes clear, auditable, and privacy-preserving.
+Thanks for wanting to contribute! SafeExtensions is privacy-first and security-focused. Everything is analyzed locally, with no telemetry or tracking. The only download is the public list of reported extensions. We keep changes clear, auditable, and privacy-preserving.
 
 By participating, you agree to follow our [Code of Conduct](../CODE_OF_CONDUCT.md).
 
@@ -20,9 +20,9 @@ SafeExtensions works the way it does for a reason:
 ## Ways to Contribute
 
 - Improve UI/UX and developer experience.  
-- Optimize performance and reduce false positives.  
+- Improve performance.  
 - Write docs or tests.  
-- Propose new risk heuristics (explain intent and trade-offs).
+- Propose new facts about access, or clearer wording (see [how access is described](RISK_ANALYZER_DOCUMENTATION.md)).
 
 Changes that affect security, privacy, permissions, or the core scanner require prior discussion in an issue.
 
@@ -38,14 +38,18 @@ Changes that affect security, privacy, permissions, or the core scanner require 
 
 ---
 
-## Local Checks (quick)
+## Local Checks
 
-- If you have Node installed, you can lint the extension:
-	- `npm -g i web-ext` then `web-ext lint -s .`  
-- Manually verify behavior using the [manual test plan](../tests/manual-test-plan.md) and test data in [tests/test-data.json](../tests/test-data.json).
-- Keep logic deterministic; avoid time- and randomness-dependent behavior unless justified and documented.
+```bash
+npm ci
+npm run lint
+npm test
+npm run validate
+```
 
-Note: CI will validate JSON files and run optional Node lint/tests if a `package.json` is present.
+- CI runs the same checks on every pull request.
+- Check the popup by hand with the [manual test plan](../tests/manual-test-plan.md).
+- Keep logic deterministic, and write comments as one line that says what the code does.
 
 ---
 
@@ -53,6 +57,7 @@ Note: CI will validate JSON files and run optional Node lint/tests if a `package
 
 - [ ] Linked issue and clear problem statement
 - [ ] Small, focused scope (one change per PR)
+- [ ] Version changed in `manifest.json`, `package.json`, `package-lock.json` and [CHANGELOG.md](CHANGELOG.md)
 - [ ] Updated docs or comments where useful
 - [ ] Manual verification notes (what you ran, what you observed)
 - [ ] Screenshots for UI-facing changes
@@ -64,8 +69,8 @@ Note: CI will validate JSON files and run optional Node lint/tests if a `package
 
 Use clear, descriptive commit messages. Conventional Commits are recommended (not required):
 
-- `feat: add new heuristic for remote script detection`
-- `fix: correct URL parsing in risk analyzer`
+- `feat: describe a new permission`
+- `fix: correct site matching for ports`
 - `docs: clarify manual test plan`
 
 PR titles should summarize the change and impact.
@@ -83,7 +88,7 @@ PR titles should summarize the change and impact.
 
 ## Security & Privacy
 
-Do not disclose vulnerabilities publicly. Use GitHub Security Advisories or contact the maintainers privately (see [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) for reporting guidance). Keep discussions professional.
+Do not disclose vulnerabilities publicly. Open an issue that only says you found one, without details, and a maintainer will arrange a private way to share them. Keep discussions professional.
 
 ---
 

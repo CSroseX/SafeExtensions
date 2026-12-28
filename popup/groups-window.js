@@ -1,6 +1,7 @@
 // The Groups window: a list of groups, and a form to create or edit one
 import { DEFAULT_EMOJI, deleteGroup, findEmoji, getGroups, saveGroup } from '../libs/groups.js';
 import { element } from './components/change-list.js';
+import { closeWindow, isWindowOpen, openWindow } from './windows.js';
 
 const EMOJIS = [
   '📁', '💼', '🏠', '🛒', '🎓', '💻', '🎨', '🤖',
@@ -30,7 +31,7 @@ export function initGroupsWindow(options) {
     if (emoji) pickEmoji(emoji);
   });
   byId('emoji-own').addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') event.preventDefault(); // It would save the group
+    if (event.key === 'Enter') event.preventDefault();
   });
   byId('emoji-grid').append(...EMOJIS.map((emoji) => {
     const button = element('button', 'emoji-choice', emoji);
@@ -40,26 +41,24 @@ export function initGroupsWindow(options) {
   }));
   byId('groups-list').addEventListener('click', handleListClick);
   byId('groups-modal').addEventListener('click', (event) => {
-    // A click beside the window would lose what was typed in the form
+    // Closes on the X, or on a click beside the window unless the form is open
     if (event.target.closest('[data-close-groups]') || (event.target.id === 'groups-modal' && !editing)) closeGroups();
   });
 }
 
-const isOpen = () => byId('groups-modal').classList.contains('show');
+const isOpen = () => isWindowOpen(byId('groups-modal'));
 
 async function openGroups() {
   await showList();
-  byId('groups-modal').classList.add('show');
-  byId('group-new').focus();
+  openWindow(byId('groups-modal'), byId('group-new'));
 }
 
 function closeGroups() {
   editing = null;
-  byId('groups-modal').classList.remove('show');
-  byId('groups-btn').focus();
+  closeWindow(byId('groups-modal'));
 }
 
-// The picker takes the place of the extension list, so the window stays the same size
+// Shows the emoji picker or the extension list
 function showPicker(open) {
   byId('emoji-picker').hidden = !open;
   byId('group-extensions').hidden = open;
@@ -73,7 +72,7 @@ function pickEmoji(emoji) {
   byId('group-emoji').focus();
 }
 
-// Escape goes back one step: from the emojis to the form, to the list, then closes the window
+// Goes back one step: emojis, form, list, closed
 export function escapeGroups() {
   if (!isOpen()) return;
   if (editing && !byId('emoji-picker').hidden) {
@@ -83,7 +82,7 @@ export function escapeGroups() {
   else closeGroups();
 }
 
-// Call when extensions changed. The form is left alone while someone is using it.
+// Draws the list again, unless the form is open
 export async function refreshGroups() {
   if (isOpen() && !editing) await loadList();
 }
@@ -101,7 +100,7 @@ async function loadList() {
   groups = await getGroups();
   byId('groups-empty').hidden = groups.length > 0;
 
-  // Rendering replaces every row, so keep the user's place
+  // Draws the rows again and keeps the focus
   const focusedId = document.activeElement?.id;
   byId('groups-list').replaceChildren(...groups.map(renderGroup));
   if (focusedId) byId(focusedId)?.focus({ preventScroll: true });
@@ -161,7 +160,7 @@ async function handleListClick(event) {
       openForm(group);
       break;
     case 'delete':
-      // confirm() doesn't work in a popup, so the button asks instead
+      // Deletes on the second click
       if (button.dataset.sure) {
         await deleteGroup(group.id);
         await onChange();

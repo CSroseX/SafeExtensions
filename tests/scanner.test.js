@@ -1,4 +1,4 @@
-// Runs the real service worker, scanner and storage on a fake Chrome.
+// Runs the real service worker, scanner and storage on a fake Chrome
 import 'fake-indexeddb/auto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -94,7 +94,7 @@ test('G1 and G4: the events and popup scans of one update give one alert', async
   await start();
   update('a', { version: '2.0', permissions: ['cookies'] });
 
-  // What Chrome sent for a real update, with the popup open
+  // Sends the events of one real update, with the popup open
   for (const name of ['onDisabled', 'onEnabled', 'onInstalled']) await listeners[name]({ id: 'a' });
   await Promise.all([rescan(), rescan(), rescan()]);
   await new Promise(resolve => setTimeout(resolve, 700));

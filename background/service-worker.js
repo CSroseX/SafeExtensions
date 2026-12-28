@@ -3,7 +3,7 @@ import { forgetRestore } from '../libs/disable-all.js';
 import { removeFromGroups } from '../libs/groups.js';
 import { refreshReportedList } from '../libs/reported-list.js';
 
-// Scans again only if there is a new list
+// Downloads the reported list if it is due, and scans again if it is new
 async function checkReportedList() {
   if (!await refreshReportedList()) return;
   try {
@@ -15,12 +15,12 @@ async function checkReportedList() {
   notifyPopup();
 }
 
-// Rejects when the popup is closed, which is normal
+// Tells an open popup to load the list again
 function notifyPopup() {
   chrome.runtime.sendMessage({ action: 'extension-state-changed' }).catch(() => {});
 }
 
-// Initial scan on install
+// Scans when SafeExtensions is installed or updated
 chrome.runtime.onInstalled.addListener(async () => {
   try {
     await scanExtensions();
@@ -30,7 +30,7 @@ chrome.runtime.onInstalled.addListener(async () => {
   await checkReportedList();
 });
 
-// Extensions can change while Chrome is closed
+// Scans when Chrome starts
 chrome.runtime.onStartup.addListener(async () => {
   try {
     await scanExtensions();
@@ -40,7 +40,7 @@ chrome.runtime.onStartup.addListener(async () => {
   await checkReportedList();
 });
 
-// Handle rescan requests from popup
+// Scans when the popup asks, and answers with the counts
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.action === 'rescan') {
     scanExtensions()
@@ -53,13 +53,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       })
       .then(checkReportedList);
 
-    return true; // Keep message channel open for async response
+    return true; // Keeps the channel open for the answer
   }
 });
 
-// Debounced state change handler to avoid rapid double rescans
+// Scans once, 500 ms after the last change to an extension
 let stateChangeTimeout;
-const debounceScanAndNotify = (_label) => {
+const scheduleScan = () => {
   clearTimeout(stateChangeTimeout);
   stateChangeTimeout = setTimeout(async () => {
     try {
@@ -75,19 +75,15 @@ const debounceScanAndNotify = (_label) => {
 
 chrome.management.onEnabled.addListener(async (info) => {
   await forgetRestore(info.id);
-  debounceScanAndNotify('onEnabled');
+  scheduleScan();
 });
 
-chrome.management.onDisabled.addListener(async (_info) => {
-  debounceScanAndNotify('onDisabled');
-});
+chrome.management.onDisabled.addListener(scheduleScan);
 
-chrome.management.onInstalled.addListener(async (_info) => {
-  debounceScanAndNotify('onInstalled');
-});
+chrome.management.onInstalled.addListener(scheduleScan);
 
 chrome.management.onUninstalled.addListener(async (id) => {
   await forgetRestore(id);
   await removeFromGroups(id);
-  debounceScanAndNotify('onUninstalled');
+  scheduleScan();
 });

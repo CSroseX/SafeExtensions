@@ -20,10 +20,8 @@ Fixes #(issue number)
 ## Testing & Verification
 Describe what you did to test this change:
 - [ ] Ran manual tests from [manual-test-plan.md](tests/manual-test-plan.md)
-- [ ] Tested with test data from [test-data.json](tests/test-data.json)
-- [ ] Verified behavior in Chrome/Edge
-- [ ] Ran `npm run lint` (if applicable)
-- [ ] Ran `npm test` (if applicable)
+- [ ] Verified behavior in Chrome
+- [ ] Ran `npm run lint`, `npm test` and `npm run validate`
 
 ### What I Tested
 Describe specific scenarios tested:
@@ -39,7 +37,8 @@ If security/privacy is affected, explain the impact and how it aligns with SafeE
 
 ## Checklist
 - [ ] Code follows project style and is readable
-- [ ] Comments added for complex logic
+- [ ] Comments say what the code does, in one line
+- [ ] Version changed, with a changelog entry
 - [ ] Documentation updated (if needed)
 - [ ] No proprietary or copied code
 - [ ] Commit messages are clear and descriptive

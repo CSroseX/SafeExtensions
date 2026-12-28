@@ -1,19 +1,20 @@
 const MAX_NAMES = 3;
 
-// "a, b, c and 2 more"
+// Returns a short list such as "a, b, c and 2 more"
 export function listNames(names) {
   const shown = names.slice(0, MAX_NAMES).join(', ');
   const hidden = names.length - MAX_NAMES;
   return hidden > 0 ? `${shown} and ${hidden} more` : shown;
 }
 
-export function joinWithAnd(items) {
+// Returns a full list such as "a, b, and c"
+function joinWithAnd(items) {
   return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`;
 }
 
 const quoteAll = warnings => joinWithAnd(warnings.map(warning => `"${warning}"`));
 
-// We only pass on what others found, so say so
+// Returns the sentences for a reported extension
 export function describeReport({ reason, version }, installedVersion) {
   const what = version && version !== installedVersion
     ? `Version ${version} was reported as ${reason}. You have ${installedVersion}.`
@@ -21,7 +22,7 @@ export function describeReport({ reason, version }, installedVersion) {
   return `${what} We haven't checked it ourselves, so read the report before you decide.`;
 }
 
-// A sentence or two for an entry made by compareRecords or compareReport
+// Returns the sentences for a change made by compareRecords or compareReport
 export function describeChange(change) {
   if (change.reported) return describeReport(change.reported, change.installedVersion);
   if (change.reported === null) return 'No longer on the list of reported extensions.';

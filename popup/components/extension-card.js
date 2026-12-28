@@ -6,9 +6,10 @@ const MAX_CARD_FACTS = 3;
 const MAX_CARD_CHANGES = 3;
 const iconUrls = new Map();
 
-export function getExtensionCard(ext, { expanded = false, changes = [], muted = false } = {}) {
+export function getExtensionCard(ext, { expanded = false, changes = [], muted = false, showAllSites = true } = {}) {
   const card = element('div', 'extension-card');
   card.classList.toggle('is-off', ext.enabled !== true);
+  card.classList.toggle('is-open', expanded);
 
   const row = element('div', 'ext-row');
   const panelId = `panel-${ext.extensionId}`;
@@ -20,15 +21,15 @@ export function getExtensionCard(ext, { expanded = false, changes = [], muted = 
   expand.setAttribute('aria-expanded', String(expanded));
   expand.setAttribute('aria-controls', panelId);
 
-  const icon = element('img', 'ext-icon');
-  icon.alt = '';
-  loadExtensionIcon(ext.extensionId, icon);
+  const icon = element('span', 'ext-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  loadExtensionIcon(ext, icon);
 
   const name = element('span', 'ext-name', ext.name || '');
   name.title = ext.name || '';
   expand.append(icon, name);
   if (ext.reported) expand.appendChild(element('span', 'ext-tag is-reported', 'Reported'));
-  if (ext.allSites) expand.appendChild(element('span', 'ext-tag', 'All sites'));
+  if (ext.allSites && showAllSites) expand.appendChild(element('span', 'ext-tag', 'All sites'));
 
   row.append(expand, renderToggle(ext));
 
@@ -36,7 +37,7 @@ export function getExtensionCard(ext, { expanded = false, changes = [], muted = 
   panel.id = panelId;
   panel.hidden = !expanded;
 
-  const viewDetails = element('button', 'btn-view view-details-btn', 'View Details →');
+  const viewDetails = element('button', 'btn-view view-details-btn', 'View details');
   viewDetails.id = `details-${ext.extensionId}`;
   viewDetails.dataset.extensionId = ext.extensionId;
   viewDetails.type = 'button';
@@ -72,20 +73,21 @@ function renderFacts(facts) {
   };
 
   if (!facts) {
-    addLine('Not checked yet', 'text-xs text-slate-500');
+    addLine('Not checked yet', 'note');
   } else if (facts.length === 0) {
-    addLine('No special access', 'text-xs text-slate-500');
+    addLine('No special access', 'note');
   } else {
-    facts.slice(0, MAX_CARD_FACTS).forEach(fact => addLine(fact.text, 'text-xs text-slate-600'));
+    facts.slice(0, MAX_CARD_FACTS).forEach(fact => addLine(fact.text, ''));
     if (facts.length > MAX_CARD_FACTS) {
-      addLine(`+${facts.length - MAX_CARD_FACTS} more`, 'text-xs text-slate-500');
+      addLine(`+${facts.length - MAX_CARD_FACTS} more`, 'note');
     }
   }
 
   return wrap;
 }
 
-async function loadExtensionIcon(extensionId, img) {
+// Shows the extension's icon, or its first letter if it has none
+async function loadExtensionIcon({ extensionId, name }, holder) {
   if (!iconUrls.has(extensionId)) {
     try {
       const { icons } = await chrome.management.get(extensionId);
@@ -96,5 +98,13 @@ async function loadExtensionIcon(extensionId, img) {
   }
 
   const url = iconUrls.get(extensionId);
-  if (url) img.src = url;
+  if (url) {
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = url;
+    holder.replaceChildren(img);
+  } else {
+    holder.classList.add('is-letter');
+    holder.textContent = /[\p{L}\p{N}]/u.exec(name || '')?.[0].toUpperCase() ?? '?';
+  }
 }

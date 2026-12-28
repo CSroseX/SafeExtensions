@@ -6,7 +6,7 @@
 
 ## How to Use
 1. Click the SafeExtensions icon in the toolbar
-2. Click an extension to see what it can do, and "View Details" for more
+2. Click an extension to see what it can do, and "View details" for more
 3. Use the switches to turn off extensions you don't need
 4. Type in the search box to find an extension by name
 

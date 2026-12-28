@@ -31,7 +31,7 @@ export function renderMuteButton({ extensionId, name }, muted) {
 export function renderHistory(changes) {
   const list = element('ul', 'change-list');
   for (const change of changes) {
-    const item = element('li', 'text-xs text-slate-600', describeChange(change));
+    const item = element('li', '', describeChange(change));
     item.prepend(element('span', 'change-date', dateFormat.format(change.at)));
     list.appendChild(item);
   }
@@ -49,7 +49,7 @@ export function renderAlert(alert, muted) {
   );
   if (!alert.read) title.append(element('span', 'alert-new', 'New'));
 
-  item.append(title, element('p', 'text-xs text-slate-700', describeChange(alert)));
+  item.append(title, element('p', '', describeChange(alert)));
   if (alert.reported) item.append(renderReportLink(alert.reported));
   item.append(renderMuteButton(alert, muted));
   return item;

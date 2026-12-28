@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-28
+### Added
+- The logo and name at the top open the SafeExtensions website
+- A banner above the list while there are unread alerts
+- Extensions without an icon show their first letter
+
+### Changed
+- New look for the popup and its windows
+- Sorted by access, the list has a title for the extensions that can access all sites, instead of a label on each row
+- The details window shows the version under the name, and permissions side by side
+
 ## [1.2.3] - 2026-12-28
 ### Changed
 - While a window or the first-run tour is open, the keyboard stays inside it. Closing it returns to where you were

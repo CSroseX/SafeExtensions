@@ -87,6 +87,24 @@ function movedHomepage(before, after) {
 }
 
 /**
+ * Finds out whether an extension was put on or taken off the list of reported
+ * extensions. A listed extension alerts even when it is scanned for the first time.
+ */
+export function compareReport(before, after) {
+  const had = before?.reported ?? null;
+  if (Boolean(had) === Boolean(after.reported)) return null;
+
+  return {
+    extensionId: after.extensionId,
+    name: after.name,
+    at: after.scannedAt,
+    installedVersion: after.version,
+    reported: after.reported,
+    alert: after.reported !== null
+  };
+}
+
+/**
  * Compares two saved records of one extension.
  *
  * Returns null if nothing worth recording changed, or if the earlier record is

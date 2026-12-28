@@ -5,10 +5,11 @@ import {
 import { generateCSV } from '../libs/csv.js';
 import { disableAll, getRestorable, restoreAll } from '../libs/disable-all.js';
 import { DEFAULT_EMOJI, getGroups, switchGroup } from '../libs/groups.js';
+import { getReportedList } from '../libs/reported-list.js';
 import { matchesName } from '../libs/search.js';
 
 import { element, renderAlert, renderHistory } from './components/change-list.js';
-import { getExtensionCard } from './components/extension-card.js';
+import { getExtensionCard, renderReport } from './components/extension-card.js';
 import { escapeGroups, initGroupsWindow, refreshGroups } from './groups-window.js';
 
 const TOUR_COMPLETED_KEY = 'tourCompleted';
@@ -142,6 +143,8 @@ async function openAlerts() {
   const { badge, desktop } = await getChannels();
   document.getElementById('channel-badge').checked = badge;
   document.getElementById('channel-desktop').checked = desktop;
+  const list = await getReportedList();
+  document.getElementById('list-updated').textContent = list ? `updated ${list.updated}` : 'not downloaded yet';
 
   const modal = document.getElementById('alerts-modal');
   modal.classList.add('show');
@@ -265,8 +268,9 @@ function sortExtensions(extensions, sortBy) {
   const byName = (a, b) => (a.name || '').localeCompare(b.name || '');
   if (sortBy === 'name') return [...extensions].sort(byName);
 
-  // Most access first
+  // Reported ones first, then most access
   return [...extensions].sort((a, b) =>
+    Number(Boolean(b.reported)) - Number(Boolean(a.reported)) ||
     Number(b.allSites === true) - Number(a.allSites === true) ||
     (b.facts?.length || 0) - (a.facts?.length || 0) ||
     byName(a, b)
@@ -595,6 +599,7 @@ window.viewDetails = async (extensionId) => {
 
   const root = createElement('div', 'space-y-4');
 
+  if (ext.reported) root.appendChild(renderReport(ext));
   root.appendChild(createFactsSection(ext));
 
   if (ext.warnings?.length > 0) {

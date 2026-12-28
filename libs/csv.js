@@ -12,11 +12,12 @@ export function generateCSV(scans) {
     scan.version,
     scan.enabled ? 'On' : 'Off',
     scan.allSites ? 'Yes' : 'No',
-    (scan.facts || []).map(fact => fact.text).join('; ')
+    (scan.facts || []).map(fact => fact.text).join('; '),
+    scan.reported ? `${scan.reported.reason}: ${scan.reported.source}` : ''
   ]);
 
   return [
-    ['Extension Name', 'Version', 'Status', 'Can access all sites', 'What it can do'],
+    ['Extension Name', 'Version', 'Status', 'Can access all sites', 'What it can do', 'Reported as'],
     ...rows
   ].map(row => row.map(csvCell).join(',')).join('\n');
 }

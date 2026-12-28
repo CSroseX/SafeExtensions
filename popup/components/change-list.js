@@ -9,6 +9,15 @@ export function element(tag, className, text) {
   return node;
 }
 
+// Opens the article or research behind a report
+export function renderReportLink({ source }) {
+  const link = element('a', 'report-link', `Read the report (${new URL(source).hostname})`);
+  link.href = source;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
 export function renderMuteButton({ extensionId, name }, muted) {
   const button = element('button', 'btn-view mute-btn', muted ? 'Unmute alerts' : 'Mute alerts');
   button.type = 'button';
@@ -39,6 +48,8 @@ export function renderAlert(alert, muted) {
   );
   if (!alert.read) title.append(element('span', 'alert-new', 'New'));
 
-  item.append(title, element('p', 'text-xs text-slate-700', describeChange(alert)), renderMuteButton(alert, muted));
+  item.append(title, element('p', 'text-xs text-slate-700', describeChange(alert)));
+  if (alert.reported) item.append(renderReportLink(alert.reported));
+  item.append(renderMuteButton(alert, muted));
   return item;
 }

@@ -943,3 +943,31 @@ button.group-icon:hover,
   font-size: 13px;
   overflow-wrap: anywhere;
 }
+
+/* ==================== REPORTED EXTENSIONS ==================== */
+.ext-tag.is-reported {
+  padding: 0 6px;
+  background: #b91c1c;
+  color: white;
+  border-radius: 8px;
+}
+
+.report-box {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  background: #fef2f2;
+  border-left: 3px solid #b91c1c;
+  color: #7f1d1d;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.report-link {
+  display: inline-block;
+  margin-right: 12px;
+  color: #1d4ed8;
+  font-size: 12px;
+}
+
+.list-credit { margin-top: 12px; color: #475569; font-size: 11px; }
+.list-credit a { color: #1d4ed8; }

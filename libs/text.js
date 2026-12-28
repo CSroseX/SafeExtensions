@@ -13,8 +13,19 @@ export function joinWithAnd(items) {
 
 const quoteAll = warnings => joinWithAnd(warnings.map(warning => `"${warning}"`));
 
-// One sentence for an entry made by compareRecords
+// We only pass on what others found, so say so
+export function describeReport({ reason, version }, installedVersion) {
+  const what = version && version !== installedVersion
+    ? `Version ${version} was reported as ${reason}. You have ${installedVersion}.`
+    : `This extension was reported as ${reason}.`;
+  return `${what} We haven't checked it ourselves, so read the report before you decide.`;
+}
+
+// A sentence or two for an entry made by compareRecords or compareReport
 export function describeChange(change) {
+  if (change.reported) return describeReport(change.reported, change.installedVersion);
+  if (change.reported === null) return 'No longer on the list of reported extensions.';
+
   const { fromVersion, toVersion, gained, lost, homepage, renamedFrom, switchedOff } = change;
   const parts = [];
 

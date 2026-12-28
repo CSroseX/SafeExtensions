@@ -99,7 +99,7 @@
           </svg>
         </button>
       </div>
-      <p id="alerts-empty" class="text-sm text-slate-600">No alerts. You'll see one here when an update gives an extension more access.</p>
+      <p id="alerts-empty" class="text-sm text-slate-600">No alerts. You'll see one here when an update gives an extension more access, or when security researchers report an extension as malware.</p>
       <ul id="alerts-list" class="alert-list"></ul>
       <fieldset class="channels">
         <legend>Notify me by</legend>
@@ -107,6 +107,7 @@
         <label><input type="checkbox" id="channel-badge" /> A number on the toolbar icon</label>
         <label><input type="checkbox" id="channel-desktop" /> A desktop notification</label>
       </fieldset>
+      <p class="list-credit">Reported extensions: <span id="list-updated"></span>. Modified from <a href="https://github.com/toborrm9/malicious_extension_sentry" target="_blank" rel="noopener noreferrer">malext.io</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. It can't cover everything, so an extension that isn't listed isn't proven safe.</p>
     </div>
   </div>
 
@@ -184,6 +185,7 @@
             <ul class="list-disc list-inside space-y-1 ml-2 text-slate-600">
               <li>Shows which sites and browser features each extension can access</li>
               <li>Includes access that Chrome's permission list leaves out</li>
+              <li>Tells you if security researchers reported an extension you have</li>
               <li>Helps you make informed decisions about your extensions</li>
             </ul>
           </div>

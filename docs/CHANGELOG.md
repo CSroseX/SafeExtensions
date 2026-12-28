@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-28
+### Added
+- An alert when security researchers reported one of your extensions as malware or spyware, with a link to the report
+- Reported extensions show first in the list, with a "Reported" label
+- The list of reported extensions is downloaded once a day and compared on your device. Nothing about your extensions is sent
+
 ## [1.2.1] - 2026-12-28
 ### Added
 - Groups switch several extensions on or off together. Each one can have its own emoji, and a button above the list that shows only its extensions

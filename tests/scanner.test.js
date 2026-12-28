@@ -4,13 +4,30 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { getMutedIds, setBadgeChannel, setMuted, updateBadge } from '../libs/alerts.js';
+import { LIST_URL } from '../libs/reported-list.js';
 import { getAllScans, getChanges, markChangesRead, saveScan } from '../libs/storage.js';
 
 const listeners = {};
 const event = name => ({ addListener: (listener) => { listeners[name] = listener; } });
 const state = { extensions: [], stored: {}, badge: '', notifications: [], mayNotify: false };
 
-globalThis.fetch = async () => ({ ok: true, json: async () => ({ domains: [] }) });
+// The list the internet has: a string, or null when offline
+const listOf = extensions => JSON.stringify({ updated: '2026-01-01', extensions });
+const otherList = listOf({ other: { reason: 'malware', source: 'https://example.com/' } });
+const saved = new Map();
+let downloads = 0;
+globalThis.caches = {
+  open: async () => ({
+    match: async key => saved.get(key)?.clone(),
+    put: async (key, response) => { saved.set(key, response); }
+  })
+};
+globalThis.fetch = async (url) => {
+  if (url !== LIST_URL) return { ok: true, json: async () => ({ domains: [] }) };
+  downloads++;
+  if (state.list === null) throw new Error('offline');
+  return new Response(state.list);
+};
 globalThis.chrome = {
   runtime: {
     id: 'self',
@@ -50,14 +67,25 @@ const rescan = () => new Promise((resolve) => { listeners.message({ action: 'res
 
 // Starts each test with "a" and "b" known and no changes recorded
 async function start() {
-  Object.assign(state, { extensions: [], stored: {}, notifications: [], mayNotify: false });
+  saved.clear();
+  Object.assign(state, { extensions: [], stored: {}, notifications: [], mayNotify: false, list: otherList });
   await rescan();
+  await settle();
   state.extensions = ['a', 'b'].map(id => ({
     id, name: id, type: 'extension', version: '1.0', enabled: true, permissions: [], hostPermissions: []
   }));
   await rescan();
   assert.deepEqual(await getChanges(), []);
 }
+
+// Lets the list download and the scan after it finish
+async function settle() {
+  await new Promise(resolve => setTimeout(resolve, 60));
+  await rescan();
+}
+const nextDay = () => { state.stored.reportedListCheckedAt -= 25 * 60 * 60 * 1000; };
+const reportA = { a: { reason: 'malware', source: 'https://example.com/report', version: '1.0' } };
+const reported = async id => (await getAllScans()).find(scan => scan.extensionId === id).reported;
 
 const update = (id, changes) => Object.assign(state.extensions.find(ext => ext.id === id), changes);
 const alerts = async () => (await getChanges()).filter(change => change.alert);
@@ -166,4 +194,62 @@ test('if one extension fails, alerts for the others still arrive', async (t) => 
   assert.equal(state.badge, '1');
   assert.equal((await rescan()).success, true);
   assert.equal((await alerts()).length, 1);
+});
+
+test('G7: a newly reported extension alerts once, and downloads are a day apart', async () => {
+  await start();
+  state.list = listOf(reportA);
+  const before = downloads;
+  await rescan();
+  await settle();
+  assert.equal(downloads, before, 'the list is less than a day old');
+  assert.equal(await reported('a'), null);
+
+  nextDay();
+  await rescan();
+  await settle();
+  await settle();
+  assert.equal(downloads, before + 1);
+  assert.deepEqual((await alerts()).map(change => [change.extensionId, change.reported.source]), [['a', 'https://example.com/report']]);
+  assert.equal(await reported('b'), null);
+  assert.equal(state.badge, '1');
+});
+
+test('G7: without internet, or with a broken file, the last good list stays', async (t) => {
+  t.mock.method(console, 'info', () => {});
+  await start();
+  nextDay();
+  state.list = listOf(reportA);
+  await rescan();
+  await settle();
+
+  for (const broken of [null, '<html>', '{}', 'null', listOf({}), listOf(null)]) {
+    nextDay();
+    state.list = broken;
+    await rescan();
+    await settle();
+    assert.equal((await reported('a')).reason, 'malware', String(broken));
+  }
+  assert.equal((await alerts()).length, 1);
+});
+
+test('a listed extension alerts when it is installed, and a withdrawn report only goes to the history', async () => {
+  await start();
+  nextDay();
+  state.list = listOf({ c: reportA.a });
+  await rescan();
+  await settle();
+  assert.deepEqual(await alerts(), []);
+
+  state.extensions.push({ id: 'c', name: 'c', type: 'extension', version: '3.0', enabled: true, permissions: [], hostPermissions: [] });
+  await rescan();
+  assert.deepEqual((await alerts()).map(change => change.extensionId), ['c']);
+
+  nextDay();
+  state.list = otherList;
+  await rescan();
+  await settle();
+  assert.equal(await reported('c'), null);
+  assert.equal((await alerts()).length, 1);
+  assert.equal((await getChanges())[0].reported, null);
 });

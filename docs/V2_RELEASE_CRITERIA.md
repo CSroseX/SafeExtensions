@@ -109,4 +109,6 @@ A purely malicious code change therefore looks like any other update. This is wh
 
 ## Known-bad list
 
-The known-bad list is a maintained list of extensions that users have reported for suspicious activity. How reports are sent and reviewed is still to be settled.
+The known-bad list holds extensions that public security research reported as malware or spyware, each with a link to the report. A daily job builds it from a public database. Users can't send reports through SafeExtensions in v2.
+
+A listed extension alerts even right after installing or updating SafeExtensions, which is the one exception to G5.

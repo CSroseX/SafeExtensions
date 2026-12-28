@@ -37,6 +37,7 @@ Scans run one at a time, because one update makes Chrome send several events.
 | `libs/text.js`, `libs/domains.js`, `libs/csv.js`, `libs/tracker-db.js` | Sentences, site matching, the CSV report and the tracker list |
 | `popup/` | The popup and its components |
 | `data/tracker-domains.json` | Known tracking and analytics domains |
+| `scripts/build-reported-list.js` | Builds the list of reported extensions, run daily by GitHub Actions and saved to the branch `reported-list` |
 | `tests/` | Automated tests, recorded Chrome data and the manual test plan |
 
 ## What is stored
@@ -53,7 +54,7 @@ All of it stays on your device.
 
 - Names and other details from extensions are untrusted. They are shown as text, never as HTML.
 - Links that open a new tab use `rel="noopener noreferrer"`.
-- There are no remote calls, no telemetry and no minified code.
+- The only remote call downloads the public list of reported extensions (`libs/reported-list.js`), at most once a day. It sends nothing about the user's extensions. There is no telemetry and no minified code.
 
 ## Checks
 

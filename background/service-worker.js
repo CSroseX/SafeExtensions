@@ -1,6 +1,24 @@
 import { scanExtensions } from './scanner.js';
 import { forgetRestore } from '../libs/disable-all.js';
 import { removeFromGroups } from '../libs/groups.js';
+import { refreshReportedList } from '../libs/reported-list.js';
+
+// Scans again only if there is a new list
+async function checkReportedList() {
+  if (!await refreshReportedList()) return;
+  try {
+    await scanExtensions();
+  } catch (error) {
+    console.error('Scan with the new reported list failed:', error);
+    return;
+  }
+  notifyPopup();
+}
+
+// Rejects when the popup is closed, which is normal
+function notifyPopup() {
+  chrome.runtime.sendMessage({ action: 'extension-state-changed' }).catch(() => {});
+}
 
 // Initial scan on install
 chrome.runtime.onInstalled.addListener(async () => {
@@ -9,6 +27,7 @@ chrome.runtime.onInstalled.addListener(async () => {
   } catch (error) {
     console.error('Initial scan failed:', error);
   }
+  await checkReportedList();
 });
 
 // Extensions can change while Chrome is closed
@@ -18,6 +37,7 @@ chrome.runtime.onStartup.addListener(async () => {
   } catch (error) {
     console.error('Startup scan failed:', error);
   }
+  await checkReportedList();
 });
 
 // Handle rescan requests from popup
@@ -30,7 +50,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch((error) => {
         console.error('Rescan failed:', error);
         sendResponse({ success: false, error: error.message });
-      });
+      })
+      .then(checkReportedList);
 
     return true; // Keep message channel open for async response
   }
@@ -47,8 +68,8 @@ const debounceScanAndNotify = (_label) => {
       console.error('Debounced rescan failed:', error);
       return;
     }
-    // Rejects when the popup is closed, which is normal
-    chrome.runtime.sendMessage({ action: 'extension-state-changed' }).catch(() => {});
+    notifyPopup();
+    await checkReportedList();
   }, 500);
 };
 

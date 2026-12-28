@@ -42,7 +42,7 @@ SafeExtensions shows what your installed Chrome extensions can do, in plain lang
 
 ## What makes SafeExtensions safer than others?
 - No telemetry: nothing is tracked or sent anywhere
-- No remote calls: works fully offline
+- One download a day: a public list of reported extensions, compared on your device. Everything else works offline
 - 100% local analysis & storage: all data stays on your device
 
 ## Contributing

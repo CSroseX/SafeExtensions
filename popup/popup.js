@@ -11,23 +11,10 @@ import { matchesName } from '../libs/search.js';
 import { element, renderAlert, renderHistory } from './components/change-list.js';
 import { getExtensionCard, renderReport } from './components/extension-card.js';
 import { escapeGroups, initGroupsWindow, refreshGroups } from './groups-window.js';
+import { continueTour, endTour, initTour, isTourOpen, refreshTour } from './tour.js';
 import { closeWindow, openWindow } from './windows.js';
 
-const TOUR_COMPLETED_KEY = 'tourCompleted';
 const OFF_NOTICE_KEY = 'offNoticeShown';
-const TOUR_STEPS = [
-  { selector: '.filter-bar', text: 'See how many extensions you have. Click a button to show only those.' },
-  { selector: '.extension-card', text: 'Click an extension to see what it can do. Use its switch to turn it on or off.' },
-  { selector: null, text: 'Please note: we do not encourage deleting extensions. Our goal is to make you aware of permissions. For more info, please use the About link.' }
-];
-
-let tourState = { active: false, index: 0 };
-let tourHighlightEl = null;
-let tourHighlightPrev = null;
-let tourHighlightContainer = null;
-let tourHighlightContainerPrev = null;
-let tourCutout = null;
-
 let toastTimeout;
 let currentFilter = 'all'; // 'all' | 'active' | 'disabled' | 'all-sites'
 let currentSort = 'access'; // 'access' | 'name'
@@ -56,7 +43,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const saved = allExtensions.length > 0 ? ' Showing the last saved results.' : '';
     showToast(`Couldn't scan.${saved}`, 'error');
   }
-  initializeOnboardingTour();
+  await initTour({ closeRow });
 });
 
 // Loads the list again when the service worker reports a change
@@ -378,7 +365,7 @@ function attachListeners() {
   // Escape ends the tour, closes a window or clears the search
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (tourState.active) {
+    if (isTourOpen()) {
       event.preventDefault();
       endTour();
       return;
@@ -442,6 +429,7 @@ function attachDelegatedActions() {
       // Opens this row and closes the other
       expandedId = expandedId === extensionId ? null : extensionId;
       applyFilterAndSort();
+      continueTour();
       return;
     }
 
@@ -508,6 +496,13 @@ function renderExtensions(results) {
   container.replaceChildren(...splitByAccess(results).flatMap(renderSection));
   container.scrollTop = scrollTop;
   if (focusedId) document.getElementById(focusedId)?.focus({ preventScroll: true });
+  refreshTour();
+}
+
+// Closes the open extension
+function closeRow() {
+  expandedId = null;
+  applyFilterAndSort();
 }
 
 async function exportReport() {
@@ -694,225 +689,3 @@ async function uninstallExtension(extensionId) {
   await loadAndDisplay();
   showToast('Extension uninstalled', 'success');
 }
-
-/* ---------- Onboarding Tour ---------- */
-
-async function initializeOnboardingTour() {
-  const overlay = document.getElementById('tour-overlay');
-  const popover = document.getElementById('tour-popover');
-  tourCutout = document.getElementById('tour-cutout');
-  if (!overlay || !popover) {
-    return;
-  }
-
-  bindTourControls();
-
-  try {
-    const stored = await chrome.storage.local.get({ [TOUR_COMPLETED_KEY]: false });
-    const done = stored?.[TOUR_COMPLETED_KEY] === true;
-    if (done) return;
-    startTour();
-  } catch (err) {
-    console.error('Tour init failed', err);
-  }
-}
-
-function bindTourControls() {
-  const nextBtn = document.getElementById('tour-next');
-  const prevBtn = document.getElementById('tour-prev');
-  const skipBtn = document.getElementById('tour-skip');
-
-  if (nextBtn) nextBtn.addEventListener('click', () => advanceTour(1));
-  if (prevBtn) prevBtn.addEventListener('click', () => advanceTour(-1));
-  if (skipBtn) skipBtn.addEventListener('click', () => endTour({ markComplete: true }));
-}
-
-function startTour() {
-  const overlay = document.getElementById('tour-overlay');
-  const popover = document.getElementById('tour-popover');
-  if (!overlay || !popover) return;
-
-  tourState = { active: true, index: 0 };
-  overlay.classList.remove('hidden');
-  renderTourStep();
-  openWindow(overlay, document.getElementById('tour-next'));
-}
-
-function endTour({ markComplete } = { markComplete: true }) {
-  const overlay = document.getElementById('tour-overlay');
-  if (overlay) {
-    overlay.classList.add('hidden');
-    closeWindow(overlay);
-  }
-
-  tourState.active = false;
-
-  clearTourHighlight();
-
-  if (markComplete) {
-    chrome.storage.local
-      .set({ [TOUR_COMPLETED_KEY]: true })
-      .catch((err) => console.error('Tour completion save failed', err));
-  }
-}
-
-function advanceTour(delta) {
-  if (!tourState.active) return;
-
-  const nextIndex = tourState.index + delta;
-
-  if (nextIndex < 0) return;
-  if (nextIndex >= TOUR_STEPS.length) {
-    endTour({ markComplete: true });
-    return;
-  }
-
-  tourState.index = nextIndex;
-  renderTourStep();
-}
-
-function renderTourStep() {
-  const popover = document.getElementById('tour-popover');
-  const overlay = document.getElementById('tour-overlay');
-  const textEl = document.getElementById('tour-step-text');
-
-  if (!popover || !overlay || !textEl) return;
-
-  const step = TOUR_STEPS[tourState.index];
-  textEl.textContent = step?.text || '';
-
-  const target = step?.selector ? document.querySelector(step.selector) : null;
-  applyTourHighlight(target);
-  updateCutout(target);
-  positionTourPopover(target, popover, overlay);
-  updateTourButtons();
-}
-
-function positionTourPopover(target, popover, overlay) {
-  const padding = 12;
-  popover.style.transform = '';
-
-  if (target) {
-    const rect = target.getBoundingClientRect();
-    const overlayWidth = overlay.clientWidth || window.innerWidth;
-    const left = Math.max(padding, Math.min(rect.left, overlayWidth - popover.offsetWidth - padding));
-    const top = Math.max(padding, rect.bottom + 8);
-
-    popover.style.left = `${left}px`;
-    popover.style.top = `${top}px`;
-    return;
-  }
-
-  popover.style.left = '50%';
-  popover.style.top = '50%';
-  popover.style.transform = 'translate(-50%, -50%)';
-}
-
-function applyTourHighlight(target) {
-  clearTourHighlight();
-
-  if (!target) return;
-
-  tourHighlightEl = target;
-  tourHighlightPrev = {
-    zIndex: target.style.zIndex,
-    position: target.style.position,
-    filter: target.style.filter
-  };
-
-  if (!target.style.position || target.style.position === 'static') {
-    target.style.position = 'relative';
-  }
-  target.style.zIndex = '13000';
-  target.style.filter = 'none';
-
-  const container = findStackingContext(target.parentElement);
-  if (container) {
-    tourHighlightContainer = container;
-    tourHighlightContainerPrev = {
-      zIndex: container.style.zIndex,
-      position: container.style.position
-    };
-
-    if (!container.style.position || container.style.position === 'static') {
-      container.style.position = 'relative';
-    }
-    container.style.zIndex = '12500';
-  }
-
-  tourHighlightEl.classList.add('tour-highlight');
-}
-
-function clearTourHighlight() {
-  if (!tourHighlightEl) return;
-
-  tourHighlightEl.classList.remove('tour-highlight');
-
-  if (tourHighlightPrev) {
-    tourHighlightEl.style.zIndex = tourHighlightPrev.zIndex || '';
-    tourHighlightEl.style.position = tourHighlightPrev.position || '';
-    tourHighlightEl.style.filter = tourHighlightPrev.filter || '';
-  }
-
-  if (tourHighlightContainer) {
-    if (tourHighlightContainerPrev) {
-      tourHighlightContainer.style.zIndex = tourHighlightContainerPrev.zIndex || '';
-      tourHighlightContainer.style.position = tourHighlightContainerPrev.position || '';
-    }
-    tourHighlightContainer = null;
-    tourHighlightContainerPrev = null;
-  }
-
-  tourHighlightEl = null;
-  tourHighlightPrev = null;
-
-  updateCutout(null);
-}
-
-function findStackingContext(el) {
-  let node = el;
-  while (node && node !== document.body) {
-    const style = getComputedStyle(node);
-    const positionCreates = ['relative', 'absolute', 'fixed', 'sticky'].includes(style.position);
-    const zSet = style.zIndex !== 'auto';
-    const transformSet = style.transform !== 'none' || style.filter !== 'none' || style.perspective !== 'none';
-    if (positionCreates && zSet) return node;
-    if (transformSet) return node;
-    node = node.parentElement;
-  }
-  return null;
-}
-
-function updateCutout(target) {
-  if (!tourCutout) return;
-  if (!target) {
-    tourCutout.classList.add('hidden');
-    tourCutout.style.width = '';
-    tourCutout.style.height = '';
-    tourCutout.style.left = '';
-    tourCutout.style.top = '';
-    return;
-  }
-
-  const rect = target.getBoundingClientRect();
-  const pad = 0;
-
-  tourCutout.classList.remove('hidden');
-  tourCutout.style.width = `${Math.max(0, rect.width + pad * 2)}px`;
-  tourCutout.style.height = `${Math.max(0, rect.height + pad * 2)}px`;
-  tourCutout.style.left = `${rect.left - pad}px`;
-  tourCutout.style.top = `${rect.top - pad}px`;
-}
-
-function updateTourButtons() {
-  const prevBtn = document.getElementById('tour-prev');
-  const nextBtn = document.getElementById('tour-next');
-
-  if (!prevBtn || !nextBtn) return;
-
-  if (tourState.index === 0 && document.activeElement === prevBtn) nextBtn.focus();
-  prevBtn.disabled = tourState.index === 0;
-  const isLast = tourState.index === TOUR_STEPS.length - 1;
-  nextBtn.textContent = isLast ? 'Done' : 'Next';
-}
-

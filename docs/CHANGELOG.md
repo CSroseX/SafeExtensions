@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-29
+### Changed
+- New first-run tour in five steps: the list, opening an extension, what it can do, groups and the bell. You click the extension yourself, and each step shows its number
+
 ## [1.3.0] - 2026-12-28
 ### Added
 - The logo and name at the top open the SafeExtensions website

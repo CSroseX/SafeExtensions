@@ -26,6 +26,7 @@
   --danger-tint: #fdeceb;
   --danger-line: #f3c4c0;
   --success: #0b6b4f;
+  --tour-ring: #4d92ff;
   --shade: rgba(12, 26, 51, 0.5);
 }
 
@@ -733,21 +734,41 @@ button.group-icon:hover,
 
 /* ==================== FIRST-RUN TOUR ==================== */
 .tour-overlay { position: fixed; inset: 0; z-index: 9000; pointer-events: none; }
-.tour-backdrop { position: absolute; inset: 0; pointer-events: auto; }
-.tour-overlay:has(.tour-cutout.hidden) .tour-backdrop { background: var(--shade); }
-.tour-highlight { box-shadow: inset 0 0 0 2px var(--accent); }
+#extensions-list.is-locked { overflow: hidden; }
 
+/* Darkens everything around the target */
 .tour-cutout {
   position: absolute;
-  z-index: 11000;
+  border-radius: 8px;
+  outline: 2px solid var(--tour-ring);
+  outline-offset: -2px;
   box-shadow: 0 0 0 2000px var(--shade);
-  pointer-events: none;
   transition: left 180ms ease-out, top 180ms ease-out, width 180ms ease-out, height 180ms ease-out;
 }
 
+.tour-cutout.is-waiting { animation: wait-for-click 1200ms ease-in-out infinite; }
+@keyframes wait-for-click { 50% { outline-width: 4px; outline-offset: -4px; } }
+
+/* The cursor that taps on the extension to click */
+.tour-cursor {
+  display: none;
+  position: absolute;
+  top: 9px;
+  left: 62%;
+  width: 26px;
+  height: 26px;
+  fill: var(--ink);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgba(8, 18, 38, 0.35));
+}
+
+.is-waiting .tour-cursor { display: block; animation: tap 1200ms ease-in-out infinite; }
+@keyframes tap { 0%, 100% { transform: translate(5px, 5px); } 50% { transform: scale(0.88); } }
+
 .tour-popover {
   position: absolute;
-  z-index: 12000;
   width: 290px;
   padding: 12px;
   background: var(--ground);
@@ -756,6 +777,7 @@ button.group-icon:hover,
   pointer-events: auto;
 }
 
+.tour-count { float: right; margin-left: 10px; color: var(--ink-soft); font-size: 12px; font-variant-numeric: tabular-nums; }
 .tour-text { margin-bottom: 10px; }
 .tour-actions { display: flex; gap: 8px; }
 .tour-actions #tour-prev { margin-right: auto; }
@@ -765,5 +787,5 @@ button.group-icon:hover,
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }

@@ -129,6 +129,8 @@ function updateBell() {
   count.hidden = unread === 0;
   document.getElementById('alerts-btn')
     .setAttribute('aria-label', unread > 0 ? `Alerts, ${unread} unread` : 'Alerts');
+  document.getElementById('alert-banner').hidden = unread === 0;
+  document.getElementById('alert-banner-text').textContent = `${unread} new alert${unread === 1 ? '' : 's'}`;
 }
 
 function renderAlerts() {
@@ -273,6 +275,30 @@ function sortExtensions(extensions, sortBy) {
   );
 }
 
+// Splits the list into reported, all sites and other when it is sorted by access
+function splitByAccess(extensions) {
+  const sections = [
+    { items: extensions.filter(ext => ext.reported) },
+    { title: 'Can access all sites', allSites: true, items: extensions.filter(ext => !ext.reported && ext.allSites) },
+    { title: 'Other extensions', items: extensions.filter(ext => !ext.reported && !ext.allSites) }
+  ].filter(({ items }) => items.length > 0);
+  return currentSort === 'access' && sections.length > 1 ? sections : [{ items: extensions }];
+}
+
+function renderSection({ title, allSites = false, items }) {
+  const cards = items.map(ext => getExtensionCard(ext, {
+    expanded: ext.extensionId === expandedId,
+    changes: changes.filter(change => change.extensionId === ext.extensionId),
+    muted: mutedIds.has(ext.extensionId),
+    showAllSites: !allSites
+  }));
+  if (!title) return cards;
+
+  const heading = element('h2', 'list-title', title);
+  heading.append(element('span', 'list-count', items.length));
+  return [heading, ...cards];
+}
+
 function applyFilterAndSort() {
   const found = searchExtensions();
   renderGroupBar();
@@ -318,6 +344,10 @@ function attachListeners() {
   document.getElementById('group-strip-off').addEventListener('click', () => toggleGroup(selectedGroup(), false));
 
   document.getElementById('alerts-btn').addEventListener('click', openAlerts);
+  document.getElementById('alert-banner').addEventListener('click', () => {
+    document.getElementById('alerts-btn').focus(); // Gets the focus back when the window closes
+    openAlerts();
+  });
   document.getElementById('channel-badge').addEventListener('change', event => setBadgeChannel(event.target.checked));
   document.getElementById('channel-desktop').addEventListener('change', event => changeDesktopChannel(event.target));
   document.getElementById('alerts-modal').addEventListener('click', (event) => {
@@ -475,13 +505,7 @@ function renderExtensions(results) {
   // Draws the rows again and keeps the focus and scroll position
   const focusedId = document.activeElement?.id;
   const { scrollTop } = container;
-  container.replaceChildren(...results.map(ext =>
-    getExtensionCard(ext, {
-      expanded: ext.extensionId === expandedId,
-      changes: changes.filter(change => change.extensionId === ext.extensionId),
-      muted: mutedIds.has(ext.extensionId)
-    })
-  ));
+  container.replaceChildren(...splitByAccess(results).flatMap(renderSection));
   container.scrollTop = scrollTop;
   if (focusedId) document.getElementById(focusedId)?.focus({ preventScroll: true });
 }
@@ -503,7 +527,7 @@ async function exportReport() {
   a.click();
   URL.revokeObjectURL(url);
 
-  showToast('✅ Report exported', 'success');
+  showToast('Report exported', 'success');
 }
 
 function showToast(message, variant = 'info', duration = 2400) {
@@ -531,35 +555,32 @@ function showToast(message, variant = 'info', duration = 2400) {
   }, duration);
 }
 
-function createModalSection(titleText) {
-  const section = element('div', 'modal-section');
-  section.appendChild(element('div', 'modal-section-title', titleText));
+function createModalSection(titleText, ...content) {
+  const section = element('section', 'modal-section');
+  section.append(element('h3', '', titleText), ...content);
   return section;
 }
 
-function createFactsSection(ext) {
-  const section = createModalSection('What it can do');
+function createFactsSection({ facts }) {
+  const title = 'What it can do';
+  if (!facts) return createModalSection(title, element('p', 'note', 'Not checked yet. Click Scan.'));
+  if (facts.length === 0) return createModalSection(title, element('p', 'note', 'No special access'));
 
-  if (!ext.facts) {
-    section.appendChild(element('p', 'text-sm text-slate-600', 'Not checked yet. Click Scan.'));
-    return section;
-  }
-  if (ext.facts.length === 0) {
-    section.appendChild(element('p', 'text-sm text-slate-600', 'No special access'));
-    return section;
-  }
+  const list = element('ul', '');
+  list.append(...facts.map((fact) => {
+    const row = element('li', 'fact-row');
+    row.append(element('p', '', fact.text));
+    if (fact.detail) row.append(element('p', 'note', fact.detail));
+    return row;
+  }));
+  return createModalSection(title, list);
+}
 
-  const list = element('div', 'space-y-2');
-  ext.facts.forEach((fact) => {
-    const row = element('div', 'fact-row');
-    row.appendChild(element('p', 'text-sm font-medium text-slate-800', fact.text));
-    if (fact.detail) {
-      row.appendChild(element('p', 'text-xs text-slate-600 mt-0.5', fact.detail));
-    }
-    list.appendChild(row);
-  });
-  section.appendChild(list);
-  return section;
+// Lists permission names side by side
+function createNameList(names) {
+  const list = element('ul', 'name-list');
+  list.append(...names.map(name => element('li', '', name)));
+  return list;
 }
 
 async function viewDetails(extensionId) {
@@ -567,80 +588,41 @@ async function viewDetails(extensionId) {
   const ext = scans.find(s => s.extensionId === extensionId);
   if (!ext) return;
 
-  const safeStoreUrl = buildStoreUrl(ext.name, ext.extensionId);
+  document.getElementById('modal-title').textContent = ext.name || '';
+  document.getElementById('modal-version').textContent = ext.version ? `Version ${ext.version}` : '';
 
-  const modalTitle = document.getElementById('modal-title');
-  const modalContent = document.getElementById('modal-content');
-  modalTitle.textContent = ext.name || '';
-  modalContent.replaceChildren();
-
-  const root = element('div', 'space-y-4');
-
-  if (ext.reported) root.appendChild(renderReport(ext));
-  root.appendChild(createFactsSection(ext));
+  const sections = [];
+  if (ext.reported) sections.push(renderReport(ext));
+  sections.push(createFactsSection(ext));
 
   if (ext.warnings?.length > 0) {
-    const warningSection = createModalSection('Chrome\'s own warnings');
-    ext.warnings.forEach((warning) => {
-      warningSection.appendChild(element('p', 'text-sm text-slate-600', warning));
-    });
-    root.appendChild(warningSection);
+    sections.push(createModalSection('Chrome\'s own warnings', ...ext.warnings.map(warning => element('p', 'note', warning))));
   }
 
   const history = changes.filter(change => change.extensionId === extensionId);
-  if (history.length > 0) {
-    const historySection = createModalSection('What changed');
-    historySection.appendChild(renderHistory(history));
-    root.appendChild(historySection);
+  if (history.length > 0) sections.push(createModalSection('What changed', renderHistory(history)));
+
+  if (ext.permissions?.length > 0) {
+    sections.push(createModalSection(`Permissions (${ext.permissions.length})`, createNameList(ext.permissions)));
+  }
+  if (ext.hostPermissions?.length > 0) {
+    sections.push(createModalSection(`Host Permissions (${ext.hostPermissions.length})`, createNameList(ext.hostPermissions)));
   }
 
-  const versionSection = createModalSection('Version');
-  versionSection.appendChild(element('p', 'text-sm text-slate-700', ext.version || ''));
-  root.appendChild(versionSection);
-
-  if (safeStoreUrl) {
-    const storeSection = createModalSection('Store Page');
-    const link = element('a', 'text-sm text-blue-600', 'Open on Chrome Web Store →');
-    link.href = safeStoreUrl;
+  const storeUrl = buildStoreUrl(ext.name, ext.extensionId);
+  if (storeUrl) {
+    const link = element('a', '', 'Open on Chrome Web Store');
+    link.href = storeUrl;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    storeSection.appendChild(link);
-    storeSection.appendChild(element('p', 'text-xs text-slate-500 mt-1', 'Store data is informational only.'));
-    root.appendChild(storeSection);
+    sections.push(createModalSection('Store Page', link, element('p', 'note', 'Store data is informational only.')));
   }
 
-  if (ext.permissions && ext.permissions.length > 0) {
-    const permSection = createModalSection(`Permissions (${ext.permissions.length})`);
-    const list = element('div', 'space-y-1 max-h-32 overflow-y-auto');
-    ext.permissions.forEach((permission) => {
-      const row = element('div', 'flex items-center gap-2 text-sm text-slate-600');
-      row.appendChild(element('span', 'text-blue-600', '•'));
-      row.appendChild(element('span', '', permission));
-      list.appendChild(row);
-    });
-    permSection.appendChild(list);
-    root.appendChild(permSection);
-  }
-
-  if (ext.hostPermissions && ext.hostPermissions.length > 0) {
-    const hostSection = createModalSection(`Host Permissions (${ext.hostPermissions.length})`);
-
-    const hostList = element('div', 'space-y-1 max-h-32 overflow-y-auto');
-    ext.hostPermissions.forEach((hostPermission) => {
-      const row = element('div', 'flex items-center gap-2 text-sm text-slate-600');
-      row.appendChild(element('span', 'text-blue-600', '•'));
-      row.appendChild(element('span', '', hostPermission));
-      hostList.appendChild(row);
-    });
-
-    hostSection.appendChild(hostList);
-    root.appendChild(hostSection);
-  }
-
-  modalContent.appendChild(root);
+  document.getElementById('modal-content').replaceChildren(...sections);
 
   const modal = document.getElementById('details-modal');
   openWindow(modal, modal.querySelector('[data-close-modal]'));
+  modal.querySelector('.modal-content').scrollTop = 0;
 }
 
 // Returns the explanation of Chrome's "disabled by another extension" label, the first time only
@@ -913,7 +895,7 @@ function updateCutout(target) {
   }
 
   const rect = target.getBoundingClientRect();
-  const pad = 6;
+  const pad = 0;
 
   tourCutout.classList.remove('hidden');
   tourCutout.style.width = `${Math.max(0, rect.width + pad * 2)}px`;

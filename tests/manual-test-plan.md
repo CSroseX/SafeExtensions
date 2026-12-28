@@ -24,10 +24,10 @@ Make two folders, each with one `manifest.json`:
 | TC-04 | Stats counters | Check All, On, Off and All sites, then click each one | Counts match the installed extensions, or the matches while searching, and don't change with the filter | Simulated 2026-12-28 |
 | TC-05 | Disable risky | Switch risky off, then on again | Changes at once with no confirmation; the row and the On and Off counts update | Simulated 2026-12-28 |
 | TC-06 | Uninstall risky | Click Uninstall on risky | Extension removed after Chrome confirmation | Passed in Chrome 2026-12-28 |
-| TC-07 | View details | Open each row and click View Details | Details window opens with facts, version and permissions | Simulated 2026-12-28 |
+| TC-07 | View details | Open each row and click View details | Details window opens with facts, version and permissions | Simulated 2026-12-28 |
 | TC-08 | Export report | Click Export report | A CSV file with one row per extension downloads | Simulated 2026-12-28 |
 | TC-09 | Turn all off | Note what is on, click Turn all off, restart Chrome, click Restore | The same extensions are on as before | Simulated 2026-12-28 |
-| TC-10 | Escape key | Open View Details or Disclaimer in the real popup, press Escape | Only the window closes; the popup stays open | Passed in Chrome 2026-12-28 |
+| TC-10 | Escape key | Open View details or Disclaimer in the real popup, press Escape | Only the window closes; the popup stays open | Passed in Chrome 2026-12-28 |
 | TC-11 | Desktop notifications | Open the bell, tick "A desktop notification" and block it, then tick it again and allow it | Blocked: the box is off. Allowed: the box is on, also after reopening the popup | Passed in Chrome 2026-12-28 |
 | TC-12 | Mute | Mute an extension in its row, reopen the popup | The button says "Unmute alerts" | Simulated 2026-12-28 |
 | TC-13 | Search | Open the popup and type part of a name without clicking, switch the match off and on, then press Escape twice | Only matches show; the switch works and the search stays; the first Escape clears the text, the second closes the popup | Simulated 2026-12-28 |

@@ -10,22 +10,34 @@
 <body>
 
   <header class="top-bar">
-    <img src="../assets/icons/icon-48.png" alt="" class="ext-icon" />
-    <h1>SafeExtensions</h1>
+    <a href="https://safe-extensions.netlify.app/" target="_blank" rel="noopener noreferrer" class="home-link" title="Open the SafeExtensions website">
+      <img src="../assets/icons/icon-48.png" alt="" class="app-icon" />
+      <h1>SafeExtensions</h1>
+    </a>
     <button id="all-off" type="button" class="plain-button">Turn all off</button>
-    <button id="scan-now" type="button" class="scan-button">Scan</button>
-    <button id="alerts-btn" type="button" class="bell-button" aria-label="Alerts">
-      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0m6 0H9" />
-      </svg>
+    <button id="scan-now" type="button" class="icon-button" aria-label="Scan" title="Scan">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3 10M3 4v6h6M4 13a8 8 0 0 0 14.3 4l2.7-3M21 20v-6h-6" /></svg>
+    </button>
+    <button id="alerts-btn" type="button" class="icon-button" aria-label="Alerts" title="Alerts">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20.5a2.3 2.3 0 0 0 4 0" /></svg>
       <span id="alerts-count" class="bell-count" hidden></span>
     </button>
   </header>
 
   <div class="search-bar">
-    <input id="search" type="search" placeholder="Search by name" aria-label="Search extensions by name" maxlength="100" autocomplete="off" spellcheck="false" autofocus />
+    <div class="search-field">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      <input id="search" type="search" placeholder="Search by name" aria-label="Search extensions by name" maxlength="100" autocomplete="off" spellcheck="false" autofocus />
+    </div>
     <button id="groups-btn" type="button" class="plain-button">Groups</button>
   </div>
+
+  <!-- Shows while there are unread alerts -->
+  <button id="alert-banner" type="button" hidden>
+    <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 4 2.6 17.3A2 2 0 0 0 4.3 20.3h15.4a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z" /></svg>
+    <span id="alert-banner-text" class="truncate"></span>
+    <span class="banner-action">Review</span>
+  </button>
 
   <!-- Counts, filter and sort -->
   <section class="filter-bar" aria-label="Filter and sort">
@@ -33,10 +45,12 @@
     <button type="button" data-filter="active" aria-pressed="false">On <span class="filter-count">0</span></button>
     <button type="button" data-filter="disabled" aria-pressed="false">Off <span class="filter-count">0</span></button>
     <button type="button" data-filter="all-sites" aria-pressed="false" title="Can access all sites">All sites <span class="filter-count">0</span></button>
-    <select id="sort-select" aria-label="Sort by">
-      <option value="access" selected>Most access</option>
-      <option value="name">Name</option>
-    </select>
+    <span class="sort">
+      <select id="sort-select" aria-label="Sort by">
+        <option value="access" selected>Most access</option>
+        <option value="name">Name</option>
+      </select>
+    </span>
   </section>
 
   <!-- Group buttons, and the bar of the selected group -->
@@ -58,41 +72,32 @@
     <a href="https://github.com/CSroseX/SafeExtensions/blob/main/docs/PRIVACY_POLICY.md" target="_blank" rel="noopener noreferrer">Privacy</a>
   </footer>
 
-  <!-- Details Modal -->
+  <!-- Details window, filled by popup.js -->
   <div id="details-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-content">
-      <div class="flex items-start justify-between mb-6">
-        <div class="flex-1">
-          <h2 id="modal-title" class="text-xl font-bold text-slate-800"></h2>
-          <p class="text-sm text-slate-500 mt-1">Extension Details</p>
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title"></h2>
+          <p id="modal-version" class="note"></p>
         </div>
         <button type="button" data-close-modal class="modal-close-btn" aria-label="Close details">
-          <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
-      <div id="modal-content" class="space-y-4"></div>
-      <div class="mt-6 pt-4 border-t border-slate-200 flex gap-2">
-        <button type="button" data-close-modal class="flex-1 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium text-sm transition-colors">
-          Close
-        </button>
-      </div>
+      <div id="modal-content"></div>
     </div>
   </div>
 
   <!-- Alerts -->
   <div id="alerts-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="alerts-title">
     <div class="modal-content">
-      <div class="flex items-center justify-between mb-3">
-        <h2 id="alerts-title" class="text-lg">Alerts</h2>
+      <div class="modal-head">
+        <h2 id="alerts-title">Alerts</h2>
         <button type="button" data-close-alerts class="modal-close-btn" aria-label="Close alerts">
-          <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
-      <p id="alerts-empty" class="text-sm text-slate-600">No alerts. You'll see one here when an update gives an extension more access, or when security researchers report an extension as malware.</p>
+      <p id="alerts-empty" class="note">No alerts. You'll see one here when an update gives an extension more access, or when security researchers report an extension as malware.</p>
       <ul id="alerts-list" class="alert-list"></ul>
       <fieldset class="channels">
         <legend>Notify me by</legend>
@@ -107,16 +112,14 @@
   <!-- Groups -->
   <div id="groups-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="groups-title">
     <div class="modal-content">
-      <div class="flex items-center justify-between mb-3">
-        <h2 id="groups-title" class="text-lg">Your groups</h2>
+      <div class="modal-head">
+        <h2 id="groups-title">Your groups</h2>
         <button type="button" data-close-groups class="modal-close-btn" aria-label="Close groups">
-          <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
       <div id="groups-view">
-        <p id="groups-empty" class="text-sm text-slate-600">No groups yet. Make one to switch several extensions on or off together.</p>
+        <p id="groups-empty" class="note">No groups yet. Make one to switch several extensions on or off together.</p>
         <ul id="groups-list"></ul>
         <button id="group-new" type="button" class="scan-button">+ Add group</button>
       </div>
@@ -136,72 +139,43 @@
           <div id="group-choices"></div>
         </fieldset>
         <p id="group-error" role="alert"></p>
-        <button type="submit" class="scan-button">Save</button>
-        <button id="group-cancel" type="button" class="plain-button">Cancel</button>
+        <div class="form-actions">
+          <button type="submit" class="scan-button">Save</button>
+          <button id="group-cancel" type="button" class="plain-button">Cancel</button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- Disclaimer Modal -->
+  <!-- Disclaimer -->
   <div id="disclaimer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="disclaimer-title">
-    <div class="modal-content" style="max-width: 500px;">
-      <div class="flex items-start justify-between mb-6">
-        <div class="flex-1">
-          <h2 id="disclaimer-title" class="text-xl font-bold text-slate-800">Important Disclaimer</h2>
-          <p class="text-sm text-slate-500 mt-1">Please read carefully</p>
-        </div>
+    <div class="modal-content disclaimer">
+      <div class="modal-head">
+        <h2 id="disclaimer-title">Important Disclaimer</h2>
         <button type="button" data-close-disclaimer class="modal-close-btn" aria-label="Close disclaimer">
-          <svg class="w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
         </button>
       </div>
-      <div class="space-y-4">
-        <div class="border rounded-lg">
-          <div class="flex gap-3">
-            <svg class="w-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-            <div>
-              <p class="text-sm font-semibold">This is NOT a virus or malware scanner</p>
-              <p class="text-sm">SafeExtensions shows what your installed Chrome extensions are able to do. It cannot see what they actually do.</p>
-            </div>
-          </div>
-        </div>
-        
-        <div class="text-sm text-slate-700">
-          <div>
-            <h3 class="font-semibold text-slate-800 mb-1">What this tool does:</h3>
-            <ul class="space-y-1 text-slate-600">
-              <li>Shows which sites and browser features each extension can access</li>
-              <li>Includes access that Chrome's permission list leaves out</li>
-              <li>Tells you if security researchers reported an extension you have</li>
-              <li>Helps you make informed decisions about your extensions</li>
-            </ul>
-          </div>
-          
-          <div>
-            <h3 class="font-semibold text-slate-800 mb-1">What this tool does NOT do:</h3>
-            <ul class="space-y-1 text-slate-600">
-              <li>Scan for viruses, malware, or malicious code</li>
-              <li>Guarantee the safety or security of any extension</li>
-              <li>Replace antivirus or security software</li>
-              <li>Monitor real-time extension behavior</li>
-            </ul>
-          </div>
-          
-          <div class="border rounded-lg mt-4">
-            <p class="text-sm">
-              <strong>Note:</strong> Broad access is normal for many extensions, such as ad blockers and password managers. It doesn't mean an extension is malicious. Always install extensions from trusted developers and the official Chrome Web Store.
-            </p>
-          </div>
-        </div>
+      <div class="notice">
+        <strong>This is NOT a virus or malware scanner</strong>
+        <p>SafeExtensions shows what your installed Chrome extensions are able to do. It cannot see what they actually do.</p>
       </div>
-      <div class="mt-6 pt-4 border-t border-slate-200 flex gap-2">
-        <button type="button" data-close-disclaimer class="flex-1 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium text-sm transition-colors">
-          I Understand
-        </button>
-      </div>
+      <h3>What this tool does:</h3>
+      <ul>
+        <li>Shows which sites and browser features each extension can access</li>
+        <li>Includes access that Chrome's permission list leaves out</li>
+        <li>Tells you if security researchers reported an extension you have</li>
+        <li>Helps you make informed decisions about your extensions</li>
+      </ul>
+      <h3>What this tool does NOT do:</h3>
+      <ul>
+        <li>Scan for viruses, malware, or malicious code</li>
+        <li>Guarantee the safety or security of any extension</li>
+        <li>Replace antivirus or security software</li>
+        <li>Monitor real-time extension behavior</li>
+      </ul>
+      <p class="note"><strong>Note:</strong> Broad access is normal for many extensions, such as ad blockers and password managers. It doesn't mean an extension is malicious. Always install extensions from trusted developers and the official Chrome Web Store.</p>
+      <button type="button" data-close-disclaimer class="scan-button">I Understand</button>
     </div>
   </div>
 
@@ -215,9 +189,9 @@
     <div id="tour-popover" class="tour-popover" role="dialog" aria-modal="true" aria-label="Quick tour" aria-describedby="tour-step-text">
       <p id="tour-step-text" class="tour-text"></p>
       <div class="tour-actions">
-        <button id="tour-prev" type="button">Previous</button>
-        <button id="tour-next" type="button">Next</button>
-        <button id="tour-skip" type="button" class="ghost">Skip</button>
+        <button id="tour-prev" type="button" class="plain-button">Previous</button>
+        <button id="tour-skip" type="button" class="btn-view">Skip</button>
+        <button id="tour-next" type="button" class="scan-button">Next</button>
       </div>
     </div>
   </div>

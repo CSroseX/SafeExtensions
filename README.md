@@ -55,9 +55,6 @@ You can also:
 
 **From the store:** open the [Chrome Web Store page](https://chromewebstore.google.com/detail/safeextensions/pbomdifncmbjkkimlpeeodnjojdjembo) and click "Add to Chrome".
 
-> [!NOTE]
-> The store still has version 1.1.0, which looks different and lacks most of the features above. They arrive there with version 2. To use them now, install from the source code.
-
 **From the source code:** needs Chrome 114 or later.
 
 1. [Download the code](https://github.com/CSroseX/SafeExtensions/archive/refs/heads/main.zip) and unzip it, or clone this repository.

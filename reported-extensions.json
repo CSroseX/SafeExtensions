@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "credit": "Modified from malext.io (malicious_extension_sentry), CC BY 4.0. https://github.com/toborrm9/malicious_extension_sentry",
  "extensions": {
   "aabaifmlfkdolhdbbhjblkeekaijfdfh": {
@@ -64,11 +64,13 @@
   },
   "abmnmjngddnfgpkckfpcmachndiblkai": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.3"
   },
   "aboofcahcihoedlompahehhmhccnlcfo": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "abpcbpoghgmfjkkdoeknbldhkklpcmfn": {
    "reason": "malware",
@@ -95,7 +97,8 @@
   },
   "acfbcpibnbofjabglaeojkpafablikmi": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "acgafpeepkbblomknnbekhpkblkkgflc": {
    "reason": "malware",
@@ -149,7 +152,8 @@
   },
   "aebkpogjiagpdoebfilngdeagmiflebf": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "aecccajigpipkpioaidignbgbeekglkd": {
    "reason": "malware",
@@ -204,11 +208,13 @@
   },
   "afejcloehmeaccaeacgpjnempifmdfba": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "afemiapijjhoibpkibjnenncgjpdenii": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "affifnliolaibgojgliojpifcebcopla": {
    "reason": "malware",
@@ -217,11 +223,13 @@
   },
   "affkhnifjpajdeknlemiaiaeholimlfc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "afihdhiiaahfoknbendimbniipbnapmo": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "afjenpabhpfodjpncbiiahbknnghabdc": {
    "reason": "malware",
@@ -229,7 +237,8 @@
   },
   "afojjlffdijdnlkiklimoidgfngeekif": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "afpiijfkjbkkfoeepflocpfcmghcohfi": {
    "reason": "spyware",
@@ -271,7 +280,8 @@
   },
   "ahccfcbbkabkjociggoocnapoleahbjf": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ahdpgkmldfnmpcpoamhabhoohdjgijak": {
    "reason": "spyware",
@@ -439,7 +449,8 @@
   },
   "akohckgogcbjjmdmcddhfdhldbcbhehe": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "albakpncdngcejcjdahomfbkakbmafgb": {
    "reason": "malware",
@@ -505,7 +516,8 @@
   },
   "amcnahbkiglggdhhmiocpopjgachbhmg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ameimpcdjkiacjmfefadfkjbmicohmff": {
    "reason": "spyware",
@@ -546,7 +558,8 @@
   },
   "anacdbdlkjgjnnncdpdddkblmfkmhaho": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "anbgakndpobfliabfikidjhcpflhnmem": {
    "reason": "malware",
@@ -647,7 +660,8 @@
   },
   "aplalcbelkdpnaejdfoeiecapielmdif": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "aplhgigkopkholapijailboandapfaim": {
    "reason": "malware",
@@ -675,7 +689,8 @@
   },
   "bacdbkogecilnnoldgfnobbikoiaaogg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "badiigfpcpfckbhmpmkhokagppaadkim": {
    "reason": "malware",
@@ -769,7 +784,8 @@
   },
   "bbmchmaaanigpalemaffenhmjbfigkal": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "bboeoilakaofjkdmekpgeigieokkpgfn": {
    "reason": "malware",
@@ -814,7 +830,8 @@
   },
   "bdjgofkgmknndiijclikbcklmnjdhagi": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.1"
   },
   "bdmnomiahkddoogbipkleodejnplcppj": {
    "reason": "spyware",
@@ -833,7 +850,8 @@
   },
   "bdpfmpoapobjpijdfkailkdemofoikpl": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "beadcellenlepfbkpoggklacilaealbb": {
    "reason": "malware",
@@ -874,7 +892,8 @@
   },
   "bemgcabkbgfjffgjejmhkhgpkijpbbdc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "bemkhlgiieopnabgnldhgffngmofbono": {
    "reason": "malware",
@@ -903,7 +922,8 @@
   },
   "bflmbcbnlhjenjebjgbbfmocaaeihlcn": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "bfoiajdjmbdhjeepbndhjenekaalkbeg": {
    "reason": "spyware",
@@ -912,7 +932,8 @@
   },
   "bfoofgelpmalhcmedaaeogahlmbkopfd": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.0.9"
   },
   "bfpjacpjaefmamliiigaegaljkoamkkp": {
    "reason": "malware",
@@ -940,7 +961,8 @@
   },
   "bgnccpihdpphnhcoadbmmpcngdfjhhip": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "bgnkgembgfkfjipflkniiibgcedloekn": {
    "reason": "malware",
@@ -970,7 +992,7 @@
   "bhdphfffaglgjelmkjocdmcpkidgiehm": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "1.5.21"
+   "version": "1.5.29"
   },
   "bhkibpbnfknollmiebgefgadfkjhnaph": {
    "reason": "malware",
@@ -1073,7 +1095,8 @@
   },
   "bkfidmboiaddjdjnbohgidbccdabbiml": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "bkkbcggnhapdmkeljlodobbkopceiche": {
    "reason": "spyware",
@@ -1096,7 +1119,8 @@
   },
   "bkngojapplbfdkipgbkhecljdfbfffim": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "blagooekjnebejejmikhahgfejlbeoie": {
    "reason": "spyware",
@@ -1114,7 +1138,8 @@
   },
   "bmcehedoeallkhbpoofmddbobkpaahjj": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "bmcnncbmipphlkdmgfbipbanmmfdamkd": {
    "reason": "malware",
@@ -1144,7 +1169,8 @@
   },
   "bmnlapbemjklfmplcmdknejeoppabiji": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "bmodapcihjhklpogdpblefpepjolaoij": {
    "reason": "malware",
@@ -1166,7 +1192,8 @@
   },
   "bndhdgbeijlcafhahbgdlgpmhnkgkfoa": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "bnfedobijcachmijlfecldmhnebihmcj": {
    "reason": "spyware",
@@ -1332,7 +1359,8 @@
   },
   "cbagbihfhjpkglhcfhcjcepcififfcah": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "cbajickflblmpjodnjoldpiicfmecmif": {
    "reason": "malware",
@@ -1349,11 +1377,13 @@
   },
   "cbfhnceafaenchbefokkngcbnejached": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.1.9"
   },
   "cbfkebmkdjdedfmcknjedeacanplkjcc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "cbgghdpadjdmlelmkkonkcjiccajaoln": {
    "reason": "malware",
@@ -1366,7 +1396,8 @@
   },
   "cblofljellnafddcomjdlbjnenfadije": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "cbmjaknklmcgajkfocjagjmdkeinfchm": {
    "reason": "spyware",
@@ -1447,7 +1478,8 @@
   },
   "cdkbhfedgceelpoghnklefgdfknaclne": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "cdlbcpjfhjedjajilmpknbmodmfocljm": {
    "reason": "spyware",
@@ -1496,7 +1528,7 @@
   "cfabdclfflljnmdmckicdalpfhhlfgma": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "1.0.10"
+   "version": "1.0.14"
   },
   "cfbgbmdpdkmdpdpchmhpkkdcolpgnode": {
    "reason": "malware",
@@ -1575,7 +1607,8 @@
   },
   "cgoacdpjaonbgieejeehfopdmelddihe": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "cgoigjefilgfmcjnnendlpdaonlfoncf": {
    "reason": "malware",
@@ -1652,7 +1685,7 @@
   "cijobdncciemcimkomiehfanikkldjej": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "5.4.410"
+   "version": "5.4.470"
   },
   "cinpfmbkbpmjhdffmlbokcpjhobpkaoj": {
    "reason": "malware",
@@ -1724,10 +1757,6 @@
    "source": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/refs/heads/main/2026-07-21-Proliferation-of-AI-Generated-Fake-VPN-Extensions.txt",
    "version": "1.0.0"
   },
-  "ckknpnhlibplhgffgchcgjadedcmkecb": {
-   "reason": "malware",
-   "source": "https://malext.io/reports/WaSteal/"
-  },
   "cklafdlhkgikkkfoojcgjodehbdbakpa": {
    "reason": "spyware",
    "source": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/refs/heads/main/2026-07-21-Proliferation-of-AI-Generated-Fake-VPN-Extensions.txt",
@@ -1745,7 +1774,8 @@
   },
   "cldgjlliipplmoklpacoofkklpndabkh": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.1"
   },
   "cldooaldimmjpalhfppedmgbnocajian": {
    "reason": "spyware",
@@ -1754,7 +1784,8 @@
   },
   "cljengcehefhflhoahaambmkknjekjib": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.5.3"
   },
   "cljmheeefjdjblpmbpldfmkhggeacghd": {
    "reason": "malware",
@@ -1825,7 +1856,8 @@
   },
   "cmlbghnlnbjkdgfjlegkbjmadpbmlgjb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.3.0"
   },
   "cmokfjhldenhogochlfpailmmkmhnmgp": {
    "reason": "malware",
@@ -1859,11 +1891,13 @@
   },
   "cnhenidimbfnjlnkphiombphhljihlpp": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.1"
   },
   "cnibdhllkgidlgmaoanhkemjeklneolk": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.5.3"
   },
   "cnjgicfipaihakphpbcgdklcbpnkbndm": {
    "reason": "spyware",
@@ -1872,7 +1906,8 @@
   },
   "cnlciplbfbidjehlmifabihnjnalknoj": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "cojanaohoolhlkfkcmekifeeobdmgpab": {
    "reason": "spyware",
@@ -1924,7 +1959,7 @@
   "cpficbpjnbekidkijhpbofgncpfolmeb": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "4.5.0"
+   "version": "4.5.4"
   },
   "cpigbbjhchinhpamicodkkcpihjjjlia": {
    "reason": "malware",
@@ -2004,7 +2039,8 @@
   },
   "dbljpjjbnffplmkhciloejochjoikcoa": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "dbohcpohlgnhgjmfkakoniiplglpfhcb": {
    "reason": "malware",
@@ -2064,7 +2100,8 @@
   },
   "ddfjffoohifbhplmnnjkficekfccigoe": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ddfplmclbalkmpanliclcamjhcjookpd": {
    "reason": "malware",
@@ -2128,7 +2165,8 @@
   },
   "demlogledllmlgcjcecjedkiodimijhm": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "deopfbighgnpgfmhjeccdifdmhcjckoe": {
    "reason": "malware",
@@ -2156,7 +2194,8 @@
   },
   "dfmojkadneadomhkgmipjdghcooalmad": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "dfodeplpollimglabmiikhbnkjblidhk": {
    "reason": "malware",
@@ -2219,7 +2258,7 @@
   "dhghkolonchibindgpmlhobbpeicncin": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "7.4.3.76"
+   "version": "7.4.4.8"
   },
   "dhlgcmakpoaapaejffgknhhlnohmicig": {
    "reason": "malware",
@@ -2251,7 +2290,8 @@
   },
   "dinengjknebdlmaabcldoeangcgjdpck": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "dinnpahadcfmggceljnhjdopgepbalno": {
    "reason": "spyware",
@@ -2350,7 +2390,8 @@
   },
   "dlplljmhphnabhmlhjplfgpakefmfhho": {
    "reason": "malware",
-   "source": "https://malext.io/reports/WaSteal/"
+   "source": "https://malext.io/reports/WaSteal/",
+   "version": "2.4.1"
   },
   "dmadpoocbhhfaeefeblecpaielloalme": {
    "reason": "spyware",
@@ -2620,11 +2661,13 @@
   },
   "eeeehciaafjdipdbdbmmcngckehmhjch": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "eefkagdcgphioglegkcmfiflkgfjlegc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "eejjlbledknodmhedabibmagbofnonal": {
    "reason": "malware",
@@ -2694,7 +2737,8 @@
   },
   "ehmnoicopemjglampffnmjiakdgejfil": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "eholblediahnodlgigdkdhkkpmbiafoj": {
    "reason": "malware",
@@ -2712,7 +2756,8 @@
   },
   "eijnopbblcamoajmmbckabkipchdigfe": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "2.0.0"
   },
   "eindenipbnkpeofhpjjimphfchmjoohe": {
    "reason": "malware",
@@ -2806,7 +2851,8 @@
   },
   "ekmamlikpgcmmgdfjhhollfkpjpmbghc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ekmdldnjhmffdbihkfannnmloccnmemn": {
    "reason": "malware",
@@ -2936,7 +2982,8 @@
   },
   "emmejfbmoihgnpcjkkoegcankfjbhiji": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.3"
   },
   "empknjidkidealjmmcjiojconcndgmlg": {
    "reason": "malware",
@@ -3003,7 +3050,8 @@
   },
   "enphilllggdmphjiaaobbchbajodhmbd": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "eoimljninkkepafoijpgbedkkieobfek": {
    "reason": "malware",
@@ -3063,7 +3111,8 @@
   },
   "epomjcecehacbbjccgongnebjfjipmmb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "faehgamgihhkfppmgobgflhahmendgmm": {
    "reason": "malware",
@@ -3146,7 +3195,8 @@
   },
   "fckfjhnjppkfnhaedifndmpbangcebko": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "fckphkcbpgmappcgnfieaacjbknhkhin": {
    "reason": "malware",
@@ -3168,7 +3218,8 @@
   },
   "fdcfiefccdfljecdjghilliibohmmkeg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "fddajeklkkggbnppabbhkdmnkdjindlo": {
    "reason": "malware",
@@ -3304,7 +3355,8 @@
   },
   "fhabhmbaocflfcflolhagofbdnciggnp": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.1"
   },
   "fhbaaaookfjndiecceejfdcbkampdnkk": {
    "reason": "spyware",
@@ -3313,7 +3365,8 @@
   },
   "fhenajbcenenhfkoblaakgnidkiakjfg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "fhggcomokafcmghkeknnoogghkkalchb": {
    "reason": "spyware",
@@ -3353,7 +3406,8 @@
   },
   "fiflmbiclpffieinjhdbopmcefgmbjad": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "fiiegliakbailegmmgdpjfodaeheabjm": {
    "reason": "spyware",
@@ -3377,11 +3431,13 @@
   },
   "fipmaldbknmlommdamlckhdapfjdigpd": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "fjfhejmbhpabkacpoddjbcfandjoacmb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.2.0"
   },
   "fjjkonbdkemhimfjdgkafphpedldbapi": {
    "reason": "malware",
@@ -3400,7 +3456,8 @@
   },
   "fjnddclkfikoaonclkhkjnnmajagdmik": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "fjnicpggckjknbchncjcincjbiolnhgd": {
    "reason": "malware",
@@ -3473,7 +3530,8 @@
   },
   "fkpnnabbhkejdpndhgldipdpigdjmbeb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "flajofocffjkodopeacjapoldohhoehd": {
    "reason": "malware",
@@ -3534,7 +3592,8 @@
   },
   "fmajpchoiahphjiligpmghnhmabolhoh": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.5.3"
   },
   "fmbajfgpbejjnkohkbhkokhkciefidfe": {
    "reason": "malware",
@@ -3654,7 +3713,8 @@
   },
   "gaafhblhbnkekenogcjniofhbicchlke": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.1.0"
   },
   "gadlhgaecbhahkiojnnfnkklomflhifh": {
    "reason": "malware",
@@ -3673,7 +3733,8 @@
   },
   "gajmdpjobfaafejcojgcfggafedhbeeb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "gaoflciahikhligngeccdecgfjngejlh": {
    "reason": "malware",
@@ -3704,7 +3765,8 @@
   },
   "gbhfapnpdaahfkjpfedpeobpdgpeopdl": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "gbhhgipmedccnankkjchgcidiigmioio": {
    "reason": "malware",
@@ -3724,7 +3786,7 @@
   "gbofnmhbadjcjmhknjamkagckgnpbdgb": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "7.4.3.77"
+   "version": "7.4.4.8"
   },
   "gcfkcnpjagingoehnjljceonhckfmchl": {
    "reason": "malware",
@@ -3774,7 +3836,8 @@
   },
   "gdiphhpggdmgfpedkhacoggoflibleoj": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "gdnhikbabcflemolpeaaknnieodgpiie": {
    "reason": "malware",
@@ -3790,7 +3853,8 @@
   },
   "geenphjbpgpdlbmogaaajhfddegalcaj": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "gefgdocdopdafjahbieblleicllnhadp": {
    "reason": "spyware",
@@ -3807,7 +3871,8 @@
   },
   "gemjckjcdfgghenfdjhpblcjmjhkkmpc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.4"
   },
   "genlgfbbedgnldpfnocnolfdgdncmdgj": {
    "reason": "malware",
@@ -3821,7 +3886,8 @@
   },
   "geogodfmhkaiekeklnjadpepbhjgiaib": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "gepjikckcmlklakiniglifgbldceeddn": {
    "reason": "malware",
@@ -3871,7 +3937,8 @@
   },
   "ggaigmgbojjkljhiekalkamodbopfide": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "gggjlnkbmgmjboipaegjmjmehmcekamo": {
    "reason": "malware",
@@ -3879,7 +3946,8 @@
   },
   "gghjjgcimdomeglmedjhofaohghcpbdc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.1"
   },
   "ggieheogpillmkemmonphfnenllpgefc": {
    "reason": "malware",
@@ -3911,7 +3979,8 @@
   },
   "ghdmdhniajjkfjgldgimnhdljalebbbo": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ghedgpchgenefpjfjokdnlohlmbaoidb": {
    "reason": "spyware",
@@ -3969,7 +4038,8 @@
   },
   "gipmochingljoikdjakkdolfcbphmlom": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "1.1.0"
   },
   "gjbfdbkfhgdfiieppgdpbglhjhljhhmk": {
    "reason": "malware",
@@ -3988,7 +4058,8 @@
   },
   "gjfonhlbpjdkcokeobblldkpeemjllca": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "gjggagebmdbamiifkcjlmmilkbmdejhf": {
    "reason": "malware",
@@ -3998,7 +4069,7 @@
   "gjlfpggiddcminhebiejofeglfjmleli": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "7.4.3.78"
+   "version": "7.4.4.8"
   },
   "gjliplciiocpaocblnhjjacpebbomjda": {
    "reason": "spyware",
@@ -4148,7 +4219,8 @@
   },
   "gnfkgfnhdeoeeddjdhppanlgpllfddkm": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "gnfpgncjogpbomifiegijoikfpjpoole": {
    "reason": "spyware",
@@ -4172,11 +4244,13 @@
   },
   "goekhhjmkgpaiadolemcbefkojgmkocb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "gofjijbknelcgffpjpamegogemggjjeb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "gogbiohkminacikoppmljeolgccpmlop": {
    "reason": "malware",
@@ -4185,7 +4259,7 @@
   "gohhcnipceaifphjiimnlmaajjlnoofk": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "7.4.3.91"
+   "version": "7.4.4.8"
   },
   "gollbfedpcfodjgfjddbkfnkkfdedknn": {
    "reason": "malware",
@@ -4278,7 +4352,8 @@
   },
   "hbokbkjocfldphpogflmnkjicfgnhdma": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hcaldgnpjniegbmfdoooceicdcfpcdgj": {
    "reason": "spyware",
@@ -4310,7 +4385,8 @@
   },
   "hcpcfbaonddnhielgllapocloeecimip": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hcpnjfcfcmnapbikeclkplnnacgbmeee": {
    "reason": "malware",
@@ -4345,7 +4421,8 @@
   },
   "hdmppejcahhppjhkncagagopecddokpi": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.3.3"
   },
   "hdpmmcmblgbkllldbccfdejchjlpochf": {
    "reason": "malware",
@@ -4363,12 +4440,12 @@
   "hegalnahbmbhbhmlaefjaoimoihaegdl": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "7.4.3.91"
+   "version": "7.11.0"
   },
   "hehicfbdkgpbmffddekaehekgoeledae": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "3.1.0.26"
+   "version": "3.1.0.29"
   },
   "heljplmaaffhgglkkbiagahgjmpgoaih": {
    "reason": "malware",
@@ -4402,7 +4479,7 @@
   "hfdhodfhhlplgghhjbphhehaaglbacom": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "3.1.0.26"
+   "version": "3.1.0.29"
   },
   "hfdpdgblphooommgcjdnnmhpglleaafj": {
    "reason": "malware",
@@ -4448,7 +4525,8 @@
   },
   "hgbmonilcipoabnpijdajkompiecnnde": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hgcpgjhpmoeknmgggeiaibkgdejgpaad": {
    "reason": "malware",
@@ -4457,7 +4535,8 @@
   },
   "hgebcpjpiilillpppgobmacocjgmaafg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hgfgplelbdifkmjpgpfhhaahocgihbed": {
    "reason": "malware",
@@ -4480,7 +4559,8 @@
   },
   "hgophbgfdmjanfieipeojmfccjahhcip": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hhebjfghjolapmbfpjeppcchgglanfgh": {
    "reason": "spyware",
@@ -4517,7 +4597,8 @@
   },
   "hhojkcckcdmhophjjlaiemnmjpgfghif": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hhphfjpehbkbgcgbhnlbdndcmaaapgdi": {
    "reason": "malware",
@@ -4531,7 +4612,8 @@
   },
   "hidegnpcijilhfablcmjaamlfocfmmfi": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "higdalghhdbfffdjdiaenminajlmmldb": {
    "reason": "malware",
@@ -4562,7 +4644,8 @@
   },
   "hipkpkcinmjlkhdhlbefhflpfjeaiamh": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hjahmlbhpfnnfiklidkmjemaoghepioj": {
    "reason": "spyware",
@@ -4581,7 +4664,8 @@
   },
   "hjlhnnghbdlkmnoikjkipajkimajceaf": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hjmjmbiaafeggmgadknfbkeehppmhejk": {
    "reason": "spyware",
@@ -4604,7 +4688,8 @@
   },
   "hkbpbikcldilobnafmlkloejlphbeljl": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hkdbocoaofpdmbbgpimdkhcafenpkikn": {
    "reason": "malware",
@@ -4623,7 +4708,8 @@
   },
   "hkgdknagghkohafbcoafhfllogeefepi": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hkjagicdaogfgdifaklcgajmgefjllmd": {
    "reason": "malware",
@@ -4636,7 +4722,8 @@
   },
   "hkmkmdclalcgejfcfdofopapkhofjeee": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hknmlgmbiononigjnihhflhmmmhfbjpl": {
    "reason": "malware",
@@ -4660,7 +4747,8 @@
   },
   "hleaabebfcelnobecjcjihgfeekgbncl": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.1"
   },
   "hlglicejgohbanllnmnjllajhmnhjjel": {
    "reason": "malware",
@@ -4673,7 +4761,8 @@
   },
   "hljadnobdcoimbiaghlnfdmjokplinlc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hljdedgemmmkdalbnmnpoimdedckdkhm": {
    "reason": "malware",
@@ -4719,11 +4808,13 @@
   },
   "hmcljpdjclhmgblfjfpjokaihholojcp": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hmdghemjacnhbjofonbglimhgnfedacn": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "hmemnljhamnbcnphkjdphnmnggmnhhkl": {
    "reason": "spyware",
@@ -4828,7 +4919,7 @@
   "hochhggfcmeejhlnflabcpligajohjne": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "3.1.0.26"
+   "version": "3.1.0.29"
   },
   "hoclolhilhbecpefaignjficiaaclpop": {
    "reason": "malware",
@@ -4851,7 +4942,7 @@
   "hogpoafgoocfcjocnhkipegncachadeo": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "7.4.3.91"
+   "version": "7.4.3.100"
   },
   "hohlchlcjnnhjghnkhlpdemkhoenfoea": {
    "reason": "spyware",
@@ -4894,7 +4985,7 @@
   "hpfmfjmhhkfpcedjikogphkfacokfagh": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "7.4.3.78"
+   "version": "7.4.4.8"
   },
   "hpfnfocnceignfnjdeijnngdhnomfgde": {
    "reason": "malware",
@@ -4927,6 +5018,11 @@
   "iaemdpdnmdkaphnmcogmcgcmhhafcifd": {
    "reason": "malware",
    "source": "https://socket.dev/blog/malicious-chrome-extension-injects-hidden-sol-fees-into-solana-swaps"
+  },
+  "iaknchmmdhcppiphfpagkeadlpagiael": {
+   "reason": "malware",
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2#Indicators-of-Compromise-(IOCs)",
+   "version": "1.8.4"
   },
   "ialiakkbglbihgmbgeaoelcinpbhlilh": {
    "reason": "malware",
@@ -4985,7 +5081,8 @@
   },
   "ibofhejeaghdadihdjicnpbokhlbmina": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ibphkcpmadfdpbkockccopbibhbdijna": {
    "reason": "spyware",
@@ -4999,7 +5096,8 @@
   },
   "icaooojplmakfmcdgkfbmkonmcblnkdc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "icchpmlociodmljbjhlojgfamhccbbcd": {
    "reason": "malware",
@@ -5051,7 +5149,8 @@
   },
   "idnglhneapjinijmlpfhciflaibplemm": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "idokdbnfljhpfecndlapankpgpkkgipd": {
    "reason": "spyware",
@@ -5065,7 +5164,8 @@
   },
   "ieakmendicildlohomencafbopnfjnfi": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "iedfmbgpnhgnoghmppjcdbeckbfcmhgl": {
    "reason": "spyware",
@@ -5080,7 +5180,7 @@
   "ieinlppbiopehpocmjjkkemalajklfel": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "1.1.16"
+   "version": "1.1.36"
   },
   "ielbkcjohpgmjhoiadncabphkglejgih": {
    "reason": "malware",
@@ -5106,7 +5206,8 @@
   },
   "ifjjnkhdgnjkaioogjdiffkdangniilo": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "12.11.25"
   },
   "ifohhcbccciphedicdbedaomdhblnhob": {
    "reason": "spyware",
@@ -5120,7 +5221,8 @@
   },
   "igjafbnnlnnfgbbpophaplngbojdgcfa": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "igjapgdhjkolkopejleeifhmipbkalpk": {
    "reason": "malware",
@@ -5148,7 +5250,8 @@
   },
   "ihbkmfoadnfjgkpdmgcboiehapkiflme": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.2.0"
   },
   "ihbmgokcocjiihdmjkeblefcpbgeefkk": {
    "reason": "spyware",
@@ -5162,7 +5265,8 @@
   },
   "ihdkpgmmappgdkngloldeiicfpkhgdml": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ihdnbohcfnegemgomjcpckmpnkdgopon": {
    "reason": "malware",
@@ -5185,7 +5289,8 @@
   },
   "ihngndofkobdmakeialhcpdicpcjinkb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ihpdbailkcljcclemifagdnfmgpfnfbi": {
    "reason": "spyware",
@@ -5246,7 +5351,8 @@
   },
   "ijjcfmdmnfdgjdlebelbmoolnhdjaoge": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ijldnndgkkdkglbpneecjeedmnhklflh": {
    "reason": "spyware",
@@ -5265,7 +5371,8 @@
   },
   "ijpgccpmogehkjhdmomckpkfcpbjlmnj": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.2.0"
   },
   "ikaghjdimdplapmfhnjnjmepnjnlmpdd": {
    "reason": "malware",
@@ -5292,7 +5399,8 @@
   },
   "ikiljllnmiilnfkmghjdodhllihicccb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ikkmnmgiakiinjgfpfenaipjhmdioplj": {
    "reason": "malware",
@@ -5310,7 +5418,8 @@
   },
   "ikndhfnfolklghjimliafikaiohcmmgl": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ilbpmeeaifiojjiohfffjmgpgcfcaajg": {
    "reason": "spyware",
@@ -5323,7 +5432,8 @@
   },
   "ilcmakdnbnpaijbljfdnjdbgpddfpnli": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ileojfedpkdbkcchpnghhaebfoimamop": {
    "reason": "malware",
@@ -5331,7 +5441,8 @@
   },
   "ilfcpbbdfonlebhedjddpbkkfhaagmbb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ilgjeogcieakklcagmidpiclclcpojjb": {
    "reason": "malware",
@@ -5426,7 +5537,7 @@
   "infdfjcbjihebhibnkohpfpclobngahk": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "0.4.0.9"
+   "version": "0.4.0.36"
   },
   "ingmjmajmmhjmdnbhjkljhelcibnemnc": {
    "reason": "spyware",
@@ -5452,6 +5563,11 @@
    "reason": "malware",
    "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
    "version": "2.1.1"
+  },
+  "inledlgddonejojfmomjinbiimheijhl": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/WaSteal/",
+   "version": "9.5.3.165"
   },
   "inlhkemegibifgiodebhojabecbcbdol": {
    "reason": "malware",
@@ -5500,7 +5616,7 @@
   "ioimkgpmigbhaddpgmbjjddoaagialah": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "2.16.1"
+   "version": "2.16.15"
   },
   "iojpcjjdfhlcbgjnpngcmaojmlokmeii": {
    "reason": "malware",
@@ -5528,7 +5644,8 @@
   },
   "ipdgjombfoajbbodcckokipnebapidcd": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ipdncmifipjgangkhjjjfccojkccmefd": {
    "reason": "spyware",
@@ -5555,7 +5672,8 @@
   },
   "ipkabodgngmeokkpacepebghbpcofkjh": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.6.1"
   },
   "ipmaogeikahhmhcfkbkaheoojgommckc": {
    "reason": "malware",
@@ -5587,7 +5705,8 @@
   },
   "jaaghpailoflnimfgomjnfeildgjadkj": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jaccgfagleghffhjbcaoambohejmpaoh": {
    "reason": "spyware",
@@ -5629,11 +5748,13 @@
   },
   "japfilnlejlinifijhlbmmlhfgcijcmc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "japjkbohafabgoobdjopbgogcaojghjn": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "japmnaafbolobggeboafeoopffooljma": {
    "reason": "malware",
@@ -5655,7 +5776,7 @@
   "jbpdhibifgllfndekgencefaabgbneoa": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "7.4.3.91"
+   "version": "7.4.4.8"
   },
   "jcamehlleiidiiogfddjclbihkamnmdb": {
    "reason": "spyware",
@@ -5679,7 +5800,8 @@
   },
   "jchloemedikiajkdbfjcelgimcckickn": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jcjnpcclnnjcdamcmhhicpfcjnokclpe": {
    "reason": "malware",
@@ -5732,7 +5854,8 @@
   },
   "jecaifjjekmanblbaoemmabopjcbagln": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jecnjeedhbokmpckobjbgieglfjcomek": {
    "reason": "malware",
@@ -5769,11 +5892,13 @@
   },
   "jfahobnijomecdebpfpjanbcgiaideck": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jfclhhofknapokajceninppfiabelmdh": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jfdklphafjochadainoobkemnogdjiod": {
    "reason": "spyware",
@@ -5792,7 +5917,8 @@
   },
   "jfekhlpoganmhnaahpfnbnglhpipjbkn": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jficpadlmdbnhibgacdpkhjcfcepipnb": {
    "reason": "malware",
@@ -5805,12 +5931,18 @@
   },
   "jfjndcbmhifjngaodfanjdoclfnapdnl": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jflbldhplckbmoejighjmgafagmdgald": {
    "reason": "malware",
    "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
    "version": "1.0.0"
+  },
+  "jgagnmeahcjljcckcgedgkacbblogmld": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/SearchJack/",
+   "version": "3.3"
   },
   "jgdefbohamhjckdlhioadifmhfdahenl": {
    "reason": "malware",
@@ -5829,7 +5961,8 @@
   },
   "jgmcleekemhpcdganngecnbchcbjlmdn": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jgmokihhodhebpmcbamcjgjbpkngngap": {
    "reason": "spyware",
@@ -5874,7 +6007,8 @@
   },
   "jhgcobenighljbnbcngepbejacepdlgh": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jhhjbaicgmecddbaobeobkikgmfffaeg": {
    "reason": "malware",
@@ -5902,11 +6036,13 @@
   },
   "jiglgdjglenddjlphhgaafglhghnpghi": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.3"
   },
   "jihhebgefmeknenknlfjojckkkiihndg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jihipmfmicjjpbpmoceapfjmigmemfam": {
    "reason": "malware",
@@ -5918,7 +6054,8 @@
   },
   "jijicodobielmahdbekahmkgeahgejnh": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jilnanckohjaeiephdoihkfnpckdnfoo": {
    "reason": "malware",
@@ -5945,7 +6082,8 @@
   },
   "jjcjdbgpoeidbdhibjemkldomcgjpppo": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jjdajogomggcjifnjgkpghcijgkbcjdi": {
    "reason": "malware",
@@ -5961,7 +6099,8 @@
   },
   "jjeeajlkhoghmjfembjcjegnenpmphoo": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.3"
   },
   "jjibkaphagoijhdmkllmcndemnidhjjd": {
    "reason": "spyware",
@@ -5970,15 +6109,18 @@
   },
   "jjjcfdkehnkklmknckcopmognicfoege": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jjmgpolhlllkjkkljddhllhcciolidhk": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jjoddljddjincadlndpmnoaacgllaipa": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jjohfacemkgbihagfgdefoohngncicjj": {
    "reason": "malware",
@@ -5992,7 +6134,8 @@
   },
   "jkakhohgneeacdffakdhgfhanglipeia": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jkblcpmoooocmdcfjojdecccejlkicap": {
    "reason": "malware",
@@ -6032,6 +6175,11 @@
    "source": "https://malext.io/reports/WaSteal/",
    "version": "7.4.3.78"
   },
+  "jlnnfhokbgoooafhfmhpbjbmibcljbai": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/WaSteal/",
+   "version": "0.5.7"
+  },
   "jloncnggofbpceamlmbpchpkhdkejcbi": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
@@ -6053,7 +6201,8 @@
   },
   "jmemhohddhghefnfkbffkmipifiekbjc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jmhjncbklobcgdbehlapilmchlemnmcj": {
    "reason": "malware",
@@ -6062,16 +6211,18 @@
   },
   "jmiocmbgghjlgoadmhbeclfhgmmhckfi": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jmjcgjmipjiklbnfbdclkdikplgajhgc": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "1.8.8"
+   "version": "1.8.31"
   },
   "jmopjanoebpdbopigcbpjhiigmjolikk": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.1.0"
   },
   "jmpcodajbcpgkebjipbmjdoboehfiddd": {
    "reason": "malware",
@@ -6143,7 +6294,7 @@
   "jojmbeahedfacpmljblmcdddlncbafii": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "1.8.2"
+   "version": "1.8.3"
   },
   "joocokeldmkhhgaaalkjnomkpldkdocn": {
    "reason": "spyware",
@@ -6153,7 +6304,7 @@
   "joogpadibghkgkeppmomggdbigikofpb": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "2.16.1"
+   "version": "2.27.1"
   },
   "jpaibdphjkblmjediahchjoiooimmkdb": {
    "reason": "malware",
@@ -6172,11 +6323,12 @@
   "jpifkbikhaakajfklldhhhfpakaflndi": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "1.9.8"
+   "version": "1.9.11"
   },
   "jpkjmbgojfamdbanomiieehgaejbnmpa": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "jpnhbbmiiebacoblojhdagcffdnablkp": {
    "reason": "spyware",
@@ -6237,7 +6389,8 @@
   },
   "kbhfageiikpdfbbjljlfblelknpjpncm": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "kbifpojhlkdoidmndacedmkbjopeekgl": {
    "reason": "malware",
@@ -6270,7 +6423,8 @@
   },
   "kcabgepgapangjagpjgolfeblajcfpkb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "kcdlihaidnmkenhlnofkjfoachidbnif": {
    "reason": "malware",
@@ -6304,7 +6458,8 @@
   },
   "kcnfinfcncpdokmfgpaggilhcpddfekn": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "kcpkoopmfjhdpgjohcbgkbjpmbjmhgoi": {
    "reason": "malware",
@@ -6312,7 +6467,8 @@
   },
   "kcplchjjdpgehfdlggggoohdeoaikcan": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "kdfigodfnafejgecidbhkjlgdokkiiig": {
    "reason": "spyware",
@@ -6330,7 +6486,8 @@
   },
   "keiciclbjjbdpjidfchkkbgacibflhdf": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "kejenndfhndojdfoecjjkaeefogjgeid": {
    "reason": "spyware",
@@ -6357,7 +6514,8 @@
   },
   "kffbbgficaappmbiinbgdhokgkdkfldc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "kfginhcclblahoolnpjkhgkmgfjbkcao": {
    "reason": "spyware",
@@ -6394,7 +6552,8 @@
   },
   "kggbkhpfijffpcafdodppleegfjgpkjk": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "kghabofklgjfnipgkjadlogcjbebkeid": {
    "reason": "malware",
@@ -6451,7 +6610,7 @@
   "khfmfdepnleebhonomgihppncahojfig": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "1.7.6"
+   "version": "1.7.12"
   },
   "khllhhmmnenklbpagjifnmieennmabne": {
    "reason": "malware",
@@ -6521,10 +6680,6 @@
    "reason": "malware",
    "source": "https://layerxsecurity.com/blog/layerx-reveals-40malicious-browser-extensions/"
   },
-  "kjincgipkjkimkcmolmajgcfpdjbckgc": {
-   "reason": "malware",
-   "source": "https://secureannex.com/blog/searching-for-something-unknow/"
-  },
   "kjjhafbfhjdchklgnkenbeihmcpbldao": {
    "reason": "malware",
    "source": "https://riskyplugins.com/threat-library/russian-vpn-proxy-farm",
@@ -6551,7 +6706,8 @@
   },
   "kjnakdbpijigdbfepipnbafnhbcfdkga": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.5.3"
   },
   "kkdlgdmmmankljhaagicfhjhnajdpnfm": {
    "reason": "spyware",
@@ -6640,7 +6796,8 @@
   },
   "klpcijjbfghbfbihkpelmoglabdomklk": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "kmbmbjdabhabcjmebjhlieijelkaafjo": {
    "reason": "malware",
@@ -6706,7 +6863,8 @@
   },
   "knjlljcpgcmcgaamhgcihkfcglgdmpfp": {
    "reason": "malware",
-   "source": "https://malext.io/reports/WaSteal/"
+   "source": "https://malext.io/reports/WaSteal/",
+   "version": "4.1.722.1076"
   },
   "knkjbonanbapgbnalcfpfbdakgfckkad": {
    "reason": "malware",
@@ -6724,7 +6882,8 @@
   },
   "kodjpdjjamlkcjfedpcckgpfdglgeoff": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "koecfhecfkmjkjplbmbclgacdclnnpei": {
    "reason": "malware",
@@ -6758,7 +6917,8 @@
   },
   "kpcdokjedaaifnfllokegepgnlcpkklb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "kpdcnamgekimeadlfmfcalbcmplooiec": {
    "reason": "spyware",
@@ -6786,7 +6946,7 @@
   "kpmanggilaiabhnclachbaiichkmefgd": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "7.4.3.78"
+   "version": "7.4.3.91"
   },
   "kpmgcdgnpkbfajhgbmagkaccibnekbdm": {
    "reason": "spyware",
@@ -6852,7 +7012,8 @@
   },
   "lbdgbhbbfeokdaojbdcbgpadnopplhig": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "lbfendfngigjmpghcidgnodlecdlhkbk": {
    "reason": "spyware",
@@ -6880,7 +7041,8 @@
   },
   "lcnmlhniagjijgfeeipblmiiojagiheo": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ldghoefcghcinacfneopmnechojlhldf": {
    "reason": "malware",
@@ -6941,7 +7103,8 @@
   },
   "lelmgpieoedkgcenoafkmoebjdipjoeo": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.2"
   },
   "leoaecjkfkmbnapicngpoohkbohmhjki": {
    "reason": "malware",
@@ -6991,11 +7154,13 @@
   },
   "lfijlicjjdpcmmfnelpklkiaadiomafe": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "lfkknbmaifjomagejflmjklcmpadmmdg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.2.0"
   },
   "lfmanjgjccjkajbppaccimngmgfkoplf": {
    "reason": "malware",
@@ -7014,7 +7179,8 @@
   },
   "lghpenffcbekpbfbiappefgimefaclcm": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "lgjplckjkndnoedomdpbhhjgiopmblnj": {
    "reason": "spyware",
@@ -7037,7 +7203,8 @@
   },
   "lgockjpddodkeapdpbfpnjhkccjegimf": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.4"
   },
   "lgpapkgacdhaanjgeejfknognambcajb": {
    "reason": "malware",
@@ -7080,7 +7247,8 @@
   },
   "liaebpchgndefkhnkobimopkfbpihdmo": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ligiofbbakinpkkoiloajfmfimkncnam": {
    "reason": "malware",
@@ -7108,7 +7276,8 @@
   },
   "ljbgkfbiifhpgpipepnfefijldolkhlm": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "1.9.2"
   },
   "ljdhejdbbogemelgkihbabifpfdfomcc": {
    "reason": "malware",
@@ -7116,15 +7285,18 @@
   },
   "ljgbkedboceelipkmakeamahomiidnhj": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ljgfpgpbhlajkgbaahgijkhjndmlppjb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.8.1"
   },
   "ljgiooimooofpnainkomkifdjjoljmhf": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.1"
   },
   "ljhgojgbkjkhbalonkdonmgfdoepggcp": {
    "reason": "spyware",
@@ -7208,7 +7380,8 @@
   },
   "llgfjlihggbnidedpjgdenpflhoiaaji": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "llidhpjmhdejdndndciohlhnkggkpjdo": {
    "reason": "spyware",
@@ -7231,7 +7404,8 @@
   },
   "lmccedhnhnfkblpkleipcofcgdkhjjhe": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "lmcpbhamfpbonaenickjclacodolkbdl": {
    "reason": "malware",
@@ -7307,7 +7481,7 @@
   "lomndjbnijhfkapokbmimdnailjmfmch": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "3.1.0.26"
+   "version": "3.1.0.29"
   },
   "lonkdibaepflfbfdkfeejjjekonnpfeb": {
    "reason": "malware",
@@ -7453,7 +7627,7 @@
   "mehipcdhalmoecjhhfcgmiodeokllnno": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "3.0.8"
+   "version": "3.0.9"
   },
   "mekhmoakacmpddmiejmkjmmcihbmopnh": {
    "reason": "malware",
@@ -7473,7 +7647,7 @@
   "meophpndbjjojmledlkjganjiijhlleo": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "3.4.0"
+   "version": "3.6.1"
   },
   "mfapmkkleedaafigeeianmkfklamafaf": {
    "reason": "spyware",
@@ -7487,7 +7661,8 @@
   },
   "mfiiihgjbjgbiadmpfcbdgdgfcghfhah": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "mfjdgnbepflalngepndnldaobnadjakd": {
    "reason": "malware",
@@ -7595,11 +7770,13 @@
   },
   "mjfpkadlbejfhgoakhdlcceaakcchpjb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "mjknledghmdmojakkfobpniimpheifbn": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "mjofmhcbolkekhebpccldlbdamnfjefc": {
    "reason": "malware",
@@ -7656,7 +7833,7 @@
   "mleloepbohmmgjcfacngpffcappdcdni": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "2.0.2"
+   "version": "2.0.9"
   },
   "mlfkfkkgegnabglnbdeifpmkllfonepb": {
    "reason": "malware",
@@ -7678,7 +7855,8 @@
   },
   "mljfcnpknpikegpnmfmdfejcgbmgdkpm": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "mllhkekmhgbdenahmkolmkijipddhbnn": {
    "reason": "spyware",
@@ -7712,7 +7890,8 @@
   },
   "mmbbjakjlpmndjlbhihlddgcdppblpka": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.5.3"
   },
   "mmbkmjmlnhocfcnjmbchmflamalekbnb": {
    "reason": "malware",
@@ -7748,11 +7927,13 @@
   },
   "mnbadjkghfaggpknloglabfdbhnlholk": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "mncknaoikooepmbmmonahfieihigmhci": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "mnffeimmicacieajjchanficccikhjhj": {
    "reason": "spyware",
@@ -7838,7 +8019,8 @@
   },
   "namblbcaacdfeeglaklbfbdpjmndcobf": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "nbadihaihfegbdaofhoilincgjhakdmm": {
    "reason": "malware",
@@ -7880,7 +8062,8 @@
   },
   "nbnkhmjmofiemgifcmhcoiahjilmhbhl": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "nbocbhmemglpmjcahjeacihhlpacpnmi": {
    "reason": "malware",
@@ -7897,7 +8080,8 @@
   },
   "ncccgijkplpbkpbmmamglmedcdfaakll": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ncdgmomaanghnglcjhmhbbianeaddcnf": {
    "reason": "spyware",
@@ -7919,7 +8103,8 @@
   },
   "ncpdkpcgmdhhnmcjgiiifdhefmekdcnf": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "1.1.0"
   },
   "ndajcmifndknmkckdcdefkpgcodciggk": {
    "reason": "malware",
@@ -7933,7 +8118,8 @@
   },
   "ndedlnnpffmfchjaaacgkfelhfkgdeoa": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ndhmbgnnienbmkefelhnaodahpjgpnnk": {
    "reason": "malware",
@@ -7995,7 +8181,8 @@
   },
   "nfihjleaabaeabfakcieaekddodhknop": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "nfijbcmjagdmmkchgicfdidblofopkdp": {
    "reason": "malware",
@@ -8096,11 +8283,13 @@
   },
   "nibloijlhkpmdafbanpddodlnpcnndcl": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "nikpeaidfekloonojddhohblnmieibgm": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "nilachbkggkoalbfogpkckojjdhlnjho": {
    "reason": "spyware",
@@ -8117,7 +8306,8 @@
   },
   "ninfkbdcdjcmcmojpbcdgclnoniaieoo": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ninkfblhapgjffbmpmimemjicdghkdgg": {
    "reason": "spyware",
@@ -8135,7 +8325,8 @@
   },
   "njbhegmhdkdegfglocmjeofabkfkkamj": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.1"
   },
   "njbioeangjncpecaghpnokooieigdmmp": {
    "reason": "malware",
@@ -8168,7 +8359,8 @@
   },
   "nkacmelgoeejhjgmmgflbcdhonpaplcg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.1.4"
   },
   "nkgfolilbhafgmakkdhlgidohpjboejm": {
    "reason": "malware",
@@ -8254,7 +8446,8 @@
   },
   "nmegibgeklckejdlfhoadhhbgcdjnojb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "1.1.0"
   },
   "nmhdjlflloeeahacgomilnhmpfnhlpkn": {
    "reason": "malware",
@@ -8272,7 +8465,8 @@
   },
   "nnkhciemkanaeldfbhndkjmgeednoknj": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "2.0.0"
   },
   "nnmmiionenbhefoofmbkipanomkjndle": {
    "reason": "malware",
@@ -8291,7 +8485,8 @@
   },
   "nodobilhjanebkafmpihkpoabiggnnfl": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "2.3.0"
   },
   "noelphadcndcjnhacfbfdindjcomcnbg": {
    "reason": "malware",
@@ -8340,7 +8535,8 @@
   },
   "npcnnofohpfchgkbeodcodnkgekmhhkh": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "npeoblgjndfpphhdjlanbjalbccifpom": {
    "reason": "malware",
@@ -8354,7 +8550,8 @@
   },
   "npfkabpehmibmabggjhmfiklibimjoml": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "npgglgmhjabcncbhlpgblgbhajjabjcf": {
    "reason": "spyware",
@@ -8442,7 +8639,8 @@
   },
   "obhehjaahgjbbndbnoolggmhbbnpflci": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "obifanppcpchlehkjipahhphbcbjekfa": {
    "reason": "malware",
@@ -8465,7 +8663,8 @@
   },
   "obndikgdcbhidpgmpbjkbhnbadglpicg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "obocpangfamkffjllmcfnieeoacoheda": {
    "reason": "malware",
@@ -8499,7 +8698,7 @@
   "ockelnmgipmhmcjedaekchaodpdegneb": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "3.3.1"
+   "version": "3.8.46"
   },
   "ocnhjjoapdiljmgbennkdieaojbeiadn": {
    "reason": "spyware",
@@ -8527,7 +8726,8 @@
   },
   "odgofcinnahbfjglcjkekbgoccgecklg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "odhadpdionnnghcdgnfnaebbchninonm": {
    "reason": "malware",
@@ -8584,11 +8784,13 @@
   },
   "oelamlcopjpneffpcbjcfjccmognfgnn": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "oemgiiembgiagnfkilidcnchjggkhbhc": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "oemjchklfcneghomigfkdeoleglhgocp": {
    "reason": "spyware",
@@ -8611,11 +8813,13 @@
   },
   "ofkmkjdcfpeiojhjifkpcjkfcpbkgpme": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ofmmaencdddeamhfkapmeeioldjghbme": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.1.0"
   },
   "ofpfpnpgkibkonfjoghmnficjkjbejld": {
    "reason": "malware",
@@ -8663,7 +8867,8 @@
   },
   "ogogpebnagniggbnkbpjioobomdbmdcj": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "1.0.1"
   },
   "ohciibhlgjnckamdhelbjgggcdaifkbf": {
    "reason": "spyware",
@@ -8687,7 +8892,7 @@
   "ohkakacjaddkccagpciddgcjjbbpcgfl": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "9.7.4"
+   "version": "9.8.4"
   },
   "ohlghhgckmkaflhepflfaghhidhbhgdd": {
    "reason": "malware",
@@ -8730,7 +8935,7 @@
   "oipokicjomfiggemigbnpklckljjgoid": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "1.7.5"
+   "version": "1.8.9"
   },
   "ojaggjmmabppdgaapofpidbdbinkonic": {
    "reason": "malware",
@@ -8754,11 +8959,12 @@
   "ojhkplldlhhldmdfdpcmnfjmkbokplom": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "3.1.0.26"
+   "version": "3.1.0.29"
   },
   "ojhonkmgcejnaffpemjbofkkkdhdnnac": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.1"
   },
   "ojjdfjlckplkkaphcpblafonbhoofddi": {
    "reason": "spyware",
@@ -8788,6 +8994,11 @@
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
    "version": "7.4.3.78"
+  },
+  "okhimboohogihbieeeabfddppoplangj": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/WaSteal/",
+   "version": "1.2.1"
   },
   "okhjgjpafhnjbndkojddaicngefobnjn": {
    "reason": "malware",
@@ -8834,7 +9045,8 @@
   },
   "olificjbgcblaccfpecbikikodailhnb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "oliiideaalkijolilhhaibhbjfhbdcnm": {
    "reason": "malware",
@@ -8848,7 +9060,8 @@
   },
   "olmfkhpchghnicflnokkdgjbkoekdlpp": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "olnedmfbogpgbkphdbfednoagdlmamin": {
    "reason": "spyware",
@@ -8862,7 +9075,8 @@
   },
   "olpnmdlkdcnfhpacghfpoejjipfhgafd": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "ombbgjgaipdokjladfdbilkjlcpogdik": {
    "reason": "malware",
@@ -8880,7 +9094,8 @@
   },
   "omdofljbedlmmgcoakijnkhmociclpdg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "omkjdbggfhniomedkgdcoimmpolbiddl": {
    "reason": "spyware",
@@ -8919,7 +9134,8 @@
   },
   "ongpkjhceledajkpgofndodgljncooee": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "onjinbkkfllnmlliccceepfccihgecdh": {
    "reason": "spyware",
@@ -8991,7 +9207,8 @@
   },
   "pagmdkoblmmabonnpafnbgfpgkimfcbf": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "paifkghgecedjhpiffccboiopabfkilj": {
    "reason": "malware",
@@ -9023,7 +9240,8 @@
   },
   "pbgjdamhdpmckbmjgiomfajmpplpphbg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "pbilnkjifcnkmohmoocnmgedmoicbhdb": {
    "reason": "malware",
@@ -9051,7 +9269,8 @@
   },
   "pchihafibjagjbngeaoafjhgodhjcpdg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "pcifmakbkkhleddonhhbnaadodkpfgec": {
    "reason": "malware",
@@ -9150,7 +9369,8 @@
   },
   "peddeomechmgiecnjdpcemhhfjinmfma": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "peegmjemnahkkbmkddeiiodljofeajmp": {
    "reason": "spyware",
@@ -9280,11 +9500,13 @@
   },
   "phcbejgnlpffeablnkodialchkebmaji": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "phfkdailnomcbcknpdmokejhellbecjb": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "1.3.4"
   },
   "phhddamodjfancgfhllllmieebbjjhpk": {
    "reason": "spyware",
@@ -9327,7 +9549,7 @@
   "pjlcincdocmbnfjhgbklmagilpmdefdo": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
-   "version": "2.1.30"
+   "version": "2.1.58"
   },
   "pkdpclgpnnfhpapcnffgjbplfbmoejbj": {
    "reason": "malware",
@@ -9349,7 +9571,8 @@
   },
   "pkghgkfjhjghinikeanecbgjehojfhdg": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2"
+   "source": "https://socket.dev/blog/108-chrome-ext-linked-to-data-exfil-session-theft-shared-c2",
+   "version": "1.5.0"
   },
   "pkjnnicnapmkdflpbbfhnnhbcgchgbcm": {
    "reason": "spyware",
@@ -9388,15 +9611,18 @@
   },
   "plhaiopikaoikekidbgddgpjdfckbjle": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "plkcdnmapghhjojokadckclgoenhnonh": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "plkdbgeokfldgdamikjmepdpombmjfph": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "pllfcoakeflgbkedpkjgeglpijbcglfa": {
    "reason": "malware",
@@ -9425,7 +9651,8 @@
   },
   "pmkbdfddjmnceffcgdgfnenkngkkeheg": {
    "reason": "malware",
-   "source": "https://malext.io/reports/WaSteal/"
+   "source": "https://malext.io/reports/WaSteal/",
+   "version": "7.4.3.51"
   },
   "pmkjjplpgocdgcbcfdmdfbccmmodegee": {
    "reason": "malware",
@@ -9459,7 +9686,8 @@
   },
   "pmopenbpbdkofefipfjnakgpocddjobl": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "pncbphagfmgfopmhlbkifoonnbfdihbm": {
    "reason": "malware",
@@ -9473,7 +9701,8 @@
   },
   "pnechfmigooncmkdmckeploenpdokime": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.0"
   },
   "pnhhdhhcadcjfckjhpmjneldiegbojfb": {
    "reason": "malware",
@@ -9505,7 +9734,8 @@
   },
   "pnnnbaaepebgmfpmdlgimhmeebocidfp": {
    "reason": "malware",
-   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation"
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.0.1"
   },
   "poaelinlofhkopdifffhlkioaojgfjge": {
    "reason": "spyware",

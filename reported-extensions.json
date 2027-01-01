@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "credit": "Modified from malext.io (malicious_extension_sentry), CC BY 4.0. https://github.com/toborrm9/malicious_extension_sentry",
  "extensions": {
   "aabaifmlfkdolhdbbhjblkeekaijfdfh": {
@@ -234,6 +234,11 @@
   "afjenpabhpfodjpncbiiahbknnghabdc": {
    "reason": "malware",
    "source": "https://layerxsecurity.com/blog/how-we-discovered-a-campaign-of-16-malicious-extensions-chatgpt/"
+  },
+  "afjmgocpkogmgigenpimddobbljafgil": {
+   "reason": "malware",
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.2.0"
   },
   "afojjlffdijdnlkiklimoidgfngeekif": {
    "reason": "malware",
@@ -827,6 +832,11 @@
   "bdjadhfeokpmjekfbbfclpbejdoepkag": {
    "reason": "malware",
    "source": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/refs/heads/main/2026-06-24-affiliate-marketing-fraud-via-brand-impersonation-extension-farm.txt"
+  },
+  "bdjcndfjdbnimplccjflhdocfmghknnh": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/WhatsCluster/",
+   "version": "2.16.15"
   },
   "bdjgofkgmknndiijclikbcklmnjdhagi": {
    "reason": "malware",
@@ -1762,6 +1772,11 @@
    "source": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/refs/heads/main/2026-07-21-Proliferation-of-AI-Generated-Fake-VPN-Extensions.txt",
    "version": "1.0.0"
   },
+  "ckmjknfeepopndcgfnapjklagahbjpma": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/WhatsCluster/",
+   "version": "2.4.0"
+  },
   "ckofgokcbincglcbpojbkimgnpflbhia": {
    "reason": "malware",
    "source": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/18aba081e8cec1ad33617353fff88447aac79af9/2026-06-15-Trojanized-Chrome-extension-campaign-for-covert-ad-monetization.txt",
@@ -2548,6 +2563,11 @@
   "dpdibkjjgbaadnnjhkmmnenkmbnhpobj": {
    "reason": "malware",
    "source": "https://www.malwarebytes.com/blog/news/2025/07/millions-of-people-spied-on-by-malicious-browser-extensions-in-chrome-and-edge"
+  },
+  "dpnmodiaiehbcmlaikmmcbcoljgbpnnn": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/WhatsCluster/",
+   "version": "2.9.0"
   },
   "eaelfbmpnoaiefdgejnhblfhihagcbmo": {
    "reason": "spyware",
@@ -4982,6 +5002,11 @@
    "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
    "version": "1.6.1"
   },
+  "hpfehpfncjfkfalofhfmeobbicagflch": {
+   "reason": "malware",
+   "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
+   "version": "1.2.0"
+  },
   "hpfmfjmhhkfpcedjikogphkfacokfagh": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
@@ -5291,6 +5316,11 @@
    "reason": "malware",
    "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
    "version": "1.0.0"
+  },
+  "ihnkigbecoejomnjjpmencdaipdbebca": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/WhatsCluster/",
+   "version": "2.27.1"
   },
   "ihpdbailkcljcclemifagdnfmgpfnfbi": {
    "reason": "spyware",
@@ -6776,6 +6806,11 @@
    "source": "https://malext.io/reports/WaSteal/",
    "version": "5.1.1"
   },
+  "klhenjgomddjpjgpikblchjaenfhllod": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/WhatsCluster/",
+   "version": "2.4.5"
+  },
   "klieoamgkjdifblmnpeoeadgldlhglap": {
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
@@ -7533,6 +7568,11 @@
    "reason": "malware",
    "source": "https://malext.io/reports/WaSteal/",
    "version": "7.4.3.78"
+  },
+  "mahimennmegphkecbcnplihngaadappm": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/WhatsCluster/",
+   "version": "2.16.1"
   },
   "mahkbimdeidncehhgmifbfjgleepeili": {
    "reason": "malware",
@@ -8576,6 +8616,11 @@
    "reason": "malware",
    "source": "https://socket.dev/blog/chrome-vpn-extension-impersonation",
    "version": "1.0.0"
+  },
+  "npjnemfifigbnabdjpilgnclnbienanb": {
+   "reason": "malware",
+   "source": "https://malext.io/reports/WhatsCluster/",
+   "version": "2.27.1"
   },
   "npminpkniohlengkpngnepjllnfapelj": {
    "reason": "spyware",
